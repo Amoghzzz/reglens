@@ -5,22 +5,17 @@ import s from './reglens.module.css';
 import EmptyState from './EmptyState';
 import SourcePanel from './SourcePanel';
 import TurnView from './TurnView';
-import ProfileMenu, { loadProfile } from './ProfileMenu';
-import ChecklistView from './ChecklistView';
-import CalendarView from './CalendarView';
 import PolicyCheckView from './PolicyCheckView';
 import type { PanelState, ServerEvent, Turn } from './types';
 import { cx, friendlyError } from './format';
-import { ArrowIcon, CalendarIcon, DocCheckIcon, ListIcon, SealIcon, SearchIcon } from './icons';
-import { DEFAULT_PROFILE, isProfileSet, shortProfile, type Profile } from '../../lib/profile';
+import { ArrowIcon, DocCheckIcon, SealIcon, SearchIcon } from './icons';
 
-type View = 'ask' | 'checklist' | 'calendar' | 'policy';
+type View = 'policy' | 'ask';
 
+// The policy check comes first: it is what RegLens is for. Ask is for quick questions about the rules.
 const VIEWS: { id: View; label: string; Icon: (p: { className?: string }) => JSX.Element }[] = [
-  { id: 'ask', label: 'Ask', Icon: SearchIcon },
-  { id: 'checklist', label: 'Checklists', Icon: ListIcon },
-  { id: 'calendar', label: 'Calendar', Icon: CalendarIcon },
   { id: 'policy', label: 'Policy check', Icon: DocCheckIcon },
+  { id: 'ask', label: 'Ask the rules', Icon: SearchIcon },
 ];
 
 function newId() {
@@ -28,18 +23,14 @@ function newId() {
 }
 
 export default function ChatApp() {
-  const [view, setView] = useState<View>('ask');
+  const [view, setView] = useState<View>('policy');
   const [turns, setTurns] = useState<Turn[]>([]);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
   const [panel, setPanel] = useState<PanelState | null>(null);
-  const [profile, setProfile] = useState<Profile>(DEFAULT_PROFILE);
   const composerRef = useRef<HTMLTextAreaElement>(null);
   const latestRef = useRef<HTMLDivElement>(null);
   const lastCount = useRef(0);
-
-  // Read the saved profile after the first render (localStorage isn't available on the server).
-  useEffect(() => setProfile(loadProfile()), []);
 
   const update = useCallback((id: string, fn: (t: Turn) => Turn) => {
     setTurns((all) => all.map((t) => (t.id === id ? fn(t) : t)));
@@ -74,7 +65,6 @@ export default function ChatApp() {
         .filter((t) => t.status === 'done' && !t.isNotFound)
         .slice(-2)
         .map((t) => ({ question: t.standaloneQuestion || t.question, answer: t.answer }));
-      const profileLabel = isProfileSet(profile) ? shortProfile(profile) : undefined;
       setBusy(true);
       setInput('');
       setPanel(null);
@@ -91,7 +81,6 @@ export default function ChatApp() {
           results: [],
           steps: [],
           isFollowUp: history.length > 0,
-          profileLabel,
         },
       ]);
 
@@ -102,7 +91,7 @@ export default function ChatApp() {
         const res = await fetch('/api/ask', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ question: q, profile, history }),
+          body: JSON.stringify({ question: q, history }),
         });
 
         if (!res.ok || !res.body) {
@@ -145,6 +134,8 @@ export default function ChatApp() {
               searchQuery: event.searchQuery,
               standaloneQuestion: event.standaloneQuestion,
               cached: event.cached,
+              entities: event.entities,
+              entitiesCovered: event.entitiesCovered,
               supportPending: !event.isNotFound && event.citations.length > 0,
             }));
           } else if (event.type === 'support') {
@@ -176,7 +167,7 @@ export default function ChatApp() {
         composerRef.current?.focus({ preventScroll: true });
       }
     },
-    [busy, update, turns, profile],
+    [busy, update, turns],
   );
 
   const onSubmit = (e: FormEvent) => {
@@ -196,7 +187,6 @@ export default function ChatApp() {
     setTurns([]);
     setPanel(null);
     setInput('');
-    setView('ask');
   };
 
   const started = turns.length > 0;
@@ -225,7 +215,6 @@ export default function ChatApp() {
             ))}
           </nav>
           <span className={s.spacer} />
-          <ProfileMenu profile={profile} onChange={setProfile} />
           {started && view === 'ask' && (
             <button type="button" className={s.newButton} onClick={reset} disabled={busy}>
               New question
@@ -234,9 +223,7 @@ export default function ChatApp() {
         </div>
       </header>
 
-      {view === 'checklist' && <ChecklistView profile={profile} onOpen={openPanel} />}
-      {view === 'calendar' && <CalendarView profile={profile} onOpen={openPanel} />}
-      {view === 'policy' && <PolicyCheckView profile={profile} onOpen={openPanel} />}
+      {view === 'policy' && <PolicyCheckView onOpen={openPanel} onAsk={(q) => void ask(q)} />}
 
       {view === 'ask' &&
         (!started ? (

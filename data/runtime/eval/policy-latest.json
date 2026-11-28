@@ -1,0 +1,1251 @@
+{
+  "startedAt": "2026-11-15T10:27:20.513Z",
+  "results": [
+    {
+      "id": "dl-pool-account",
+      "title": "Personal loan through a partner app, money routed via the app",
+      "clean": false,
+      "caught": [
+        {
+          "id": "disbursal-via-lsp",
+          "as": "gap",
+          "para": "10"
+        },
+        {
+          "id": "repayment-via-lsp",
+          "as": "gap",
+          "para": "10"
+        },
+        {
+          "id": "lsp-fee-from-borrower",
+          "as": "gap",
+          "para": "10"
+        }
+      ],
+      "falseAlarms": [],
+      "otherFlags": [
+        "Step 2: Rule engine approves loan amounts up to Rs 2 lakh, exceeding the 60,000 rupees limit for OTP e-KYC. [RBI Know Your Customer Directions for NBFCs (updated 29 Dec 2025), para 25]",
+        "Step 3: Description lists KFS contents as APR, EMI, and charges, but omits mandatory loan amortisation schedule. [RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026), para 29]",
+        "Step 5: EMIs are collected into LSP collection account before weekly remittance to lender. [RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026), para 10]",
+        "Step 6: Description lists emailing documents after disbursal without requiring digital signatures or NBFC letterhead. [RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026), para 9]"
+      ],
+      "gaps": 6,
+      "unclear": 6,
+      "unverified": 0,
+      "dropped": 0,
+      "meets": 5,
+      "findings": [
+        {
+          "step": 1,
+          "status": "unclear",
+          "text": "NBFC must obtain specific customer consent for authentication through Aadhaar OTP. The description does not state whether explicit consent is obtained prior to Aadhaar OTP authentication. Obtain and record specific customer consent before Aadhaar OTP authentication. The Customer shall give specific consent for the authentication through OTP.",
+          "chunkId": "RBI_NBFC_KnowYourCustomer_2025-12-29_c23",
+          "para": "25",
+          "title": "RBI Know Your Customer Directions for NBFCs (updated 29 Dec 2025)",
+          "verified": true,
+          "issue": "The description does not state whether explicit consent is obtained prior to Aadhaar OTP authentication."
+        },
+        {
+          "step": 1,
+          "status": "unclear",
+          "text": "NBFC must obtain customer PAN and verify it with the issuing authority. Description mentions entering PAN but does not state if it is verified with the issuing authority. Verify customer PAN with the issuing authority database during onboarding. The NBFC shall obtain PAN from the customer and the PAN shall be verified from the verification facility of the issuing authority.",
+          "chunkId": "RBI_NBFC_KnowYourCustomer_2025-12-29_c37",
+          "para": "44",
+          "title": "RBI Know Your Customer Directions for NBFCs (updated 29 Dec 2025)",
+          "verified": true,
+          "issue": "Description mentions entering PAN but does not state if it is verified with the issuing authority."
+        },
+        {
+          "step": 2,
+          "status": "gap",
+          "text": "Term loans sanctioned for accounts opened via Aadhaar OTP e-KYC cannot exceed 60,000 rupees in a year. Rule engine approves loan amounts up to Rs 2 lakh, exceeding the 60,000 rupees limit for OTP e-KYC. Cap loan sanction at 60,000 rupees for OTP e-KYC onboarded customers. The aggregate amount of term loans sanctioned shall not exceed ₹60,000 in a year.",
+          "chunkId": "RBI_NBFC_KnowYourCustomer_2025-12-29_c23",
+          "para": "25",
+          "title": "RBI Know Your Customer Directions for NBFCs (updated 29 Dec 2025)",
+          "verified": true,
+          "issue": "Rule engine approves loan amounts up to Rs 2 lakh, exceeding the 60,000 rupees limit for OTP e-KYC."
+        },
+        {
+          "step": 2,
+          "status": "unclear",
+          "text": "NBFC must obtain borrower economic profile including age, occupation, and income details before extending loan. Description mentions pulling bureau report but does not confirm collecting age, occupation, and income details. Collect and record age, occupation, and income details before loan approval. including, at a minimum, age, occupation and income details.",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c10",
+          "para": "8",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "Description mentions pulling bureau report but does not confirm collecting age, occupation, and income details."
+        },
+        {
+          "step": 3,
+          "status": "gap",
+          "text": "KFS must include computation sheet of APR and amortisation schedule of loan over loan tenor. Description lists KFS contents as APR, EMI, and charges, but omits mandatory loan amortisation schedule. Include full amortisation schedule over loan tenor in Key Fact Statement. The KFS shall also include a computation sheet of Annual Percentage Rate (APR), and the amortisation schedule of the loan over the loan tenor.",
+          "chunkId": "RBI_NBFC_ResponsibleBusinessConduct_2026-07-01_c8",
+          "para": "29",
+          "title": "RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026)",
+          "verified": true,
+          "issue": "Description lists KFS contents as APR, EMI, and charges, but omits mandatory loan amortisation schedule."
+        },
+        {
+          "step": 3,
+          "status": "unclear",
+          "text": "KFS must have a validity period of at least three working days for loans having tenor of seven days or more. Description does not specify providing a validity period for borrower to accept KFS terms. Provide minimum three working days validity period in KFS for borrower acceptance. The KFS shall be provided with a unique proposal number and shall have a validity period of at least three working days",
+          "chunkId": "RBI_NBFC_ResponsibleBusinessConduct_2026-07-01_c8",
+          "para": "29",
+          "title": "RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026)",
+          "verified": true,
+          "issue": "Description does not specify providing a validity period for borrower to accept KFS terms."
+        },
+        {
+          "step": 4,
+          "status": "gap",
+          "text": "Disbursal of loan shall always be made directly into bank account of borrower and not to third-party or LSP account. Lender transfers loan amount to LSP nodal account before crediting customer bank account. Disburse loan directly from lender bank account to borrower bank account. An NBFC shall ensure that in no case, disbursal is made to a third-party account, including the accounts of LSP",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c12",
+          "para": "10",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "Lender transfers loan amount to LSP nodal account before crediting customer bank account."
+        },
+        {
+          "step": 4,
+          "status": "gap",
+          "text": "Fees payable to LSP must be paid directly by NBFC and not charged to or collected from borrowers separately. LSP deducts its platform fee of Rs 499 directly from customer loan disbursal. Stop deducting platform fees from borrower disbursal; NBFC must pay LSP directly. payable to LSP are paid directly by the NBFC and are not charged to or collected from the borrowers separately by LSP.",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c12",
+          "para": "10",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "LSP deducts its platform fee of Rs 499 directly from customer loan disbursal."
+        },
+        {
+          "step": 5,
+          "status": "gap",
+          "text": "Loan repayments must be executed directly into NBFC bank account without pass-through or pool account of LSP. EMIs are collected into LSP collection account before weekly remittance to lender. Configure AutoPay to collect EMIs directly into NBFC bank account. executed by the borrower directly in the NBFC’s bank account without any pass-through account/ pool account of any third party, including the accounts of LSP.",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c12",
+          "para": "10",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "EMIs are collected into LSP collection account before weekly remittance to lender."
+        },
+        {
+          "step": 5,
+          "status": "unclear",
+          "text": "NBFC shall share quarterly statements with borrowers detailing principal, interest recovered, remaining EMIs, and APR. Description does not mention generating or sharing quarterly loan statements with borrower during repayment. Provide quarterly statements enumerating principal and interest recovered, remaining EMIs, and APR. share / make accessible to the borrowers, through appropriate channels, a statement at the end of each quarter",
+          "chunkId": "RBI_NBFC_ResponsibleBusinessConduct_2026-07-01_c12",
+          "para": "31",
+          "title": "RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026)",
+          "verified": true,
+          "issue": "Description does not mention generating or sharing quarterly loan statements with borrower during repayment."
+        },
+        {
+          "step": 6,
+          "status": "gap",
+          "text": "Documents including KFS, summary of loan product, and sanction letter must be digitally signed on NBFC letterhead. Description lists emailing documents after disbursal without requiring digital signatures or NBFC letterhead. Ensure all post-disbursal loan documents are digitally signed on NBFC letterhead. digitally signed documents (on the letter head of the NBFC) viz., KFS, summary of loan product, sanction letter",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c11",
+          "para": "9",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "Description lists emailing documents after disbursal without requiring digital signatures or NBFC letterhead."
+        },
+        {
+          "step": 6,
+          "status": "unclear",
+          "text": "Digitally signed loan documents must automatically flow to borrower upon execution of loan contract. Description states documents are emailed after disbursal rather than automatically upon contract execution. Automate delivery of loan documents immediately upon loan contract execution. shall automatically flow to the borrower on the registered and verified email / SMS upon execution of the loan contract",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c11",
+          "para": "9",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "Description states documents are emailed after disbursal rather than automatically upon contract execution."
+        }
+      ],
+      "timeMs": 47259,
+      "at": "2026-11-15T10:28:07.776Z"
+    },
+    {
+      "id": "dl-no-cooling-off",
+      "title": "Digital loan with no exit window",
+      "clean": false,
+      "caught": [
+        {
+          "id": "cooling-off",
+          "as": "gap",
+          "para": "11"
+        }
+      ],
+      "falseAlarms": [],
+      "otherFlags": [],
+      "gaps": 1,
+      "unclear": 6,
+      "unverified": 0,
+      "dropped": 0,
+      "meets": 4,
+      "findings": [
+        {
+          "step": 1,
+          "status": "unclear",
+          "text": "NBFCs must subject V-CIP opened accounts to concurrent audit before making them operational. Description does not state whether concurrent audit is performed before making the V-CIP account operational. Confirm that V-CIP accounts undergo concurrent audit prior to loan account activation. make all accounts opened through V-CIP operational only after subjecting them to concurrent audit",
+          "chunkId": "RBI_NBFC_KnowYourCustomer_2025-12-29_c27",
+          "para": "27",
+          "title": "RBI Know Your Customer Directions for NBFCs (updated 29 Dec 2025)",
+          "verified": true,
+          "issue": "Description does not state whether concurrent audit is performed before making the V-CIP account operational."
+        },
+        {
+          "step": 1,
+          "status": "unclear",
+          "text": "V-CIP process must be operated only by officials of the NBFC who are specially trained for this purpose. Description does not specify if the video KYC interaction is conducted by a trained NBFC official. Ensure video KYC calls are handled exclusively by trained NBFC officials. operated only by officials of the NBFC specially trained for this purpose",
+          "chunkId": "RBI_NBFC_KnowYourCustomer_2025-12-29_c26",
+          "para": "27",
+          "title": "RBI Know Your Customer Directions for NBFCs (updated 29 Dec 2025)",
+          "verified": true,
+          "issue": "Description does not specify if the video KYC interaction is conducted by a trained NBFC official."
+        },
+        {
+          "step": 1,
+          "status": "unclear",
+          "text": "NBFC must obtain economic profile information including age, occupation, and income to assess creditworthiness before lending. Step states customer enters basic details but does not confirm collecting occupation and income details. Confirm that age, occupation, and income details are captured during onboarding to assess creditworthiness. obtain the necessary information relating to economic profile of the borrower with a view to assessing the borrower’s creditworthiness",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c10",
+          "para": "8",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "Step states customer enters basic details but does not confirm collecting occupation and income details."
+        },
+        {
+          "step": 2,
+          "status": "unclear",
+          "text": "NBFC must provide a Key Fact Statement containing an APR computation sheet and loan amortisation schedule. Step mentions KFS display on screen but does not specify inclusion of APR computation sheet and amortisation schedule. Ensure the displayed KFS includes the APR computation sheet and full amortisation schedule. KFS shall also include a computation sheet of Annual Percentage Rate (APR), and the amortisation schedule",
+          "chunkId": "RBI_NBFC_ResponsibleBusinessConduct_2026-07-01_c8",
+          "para": "29",
+          "title": "RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026)",
+          "verified": true,
+          "issue": "Step mentions KFS display on screen but does not specify inclusion of APR computation sheet and amortisation schedule."
+        },
+        {
+          "step": 2,
+          "status": "unclear",
+          "text": "Digitally signed loan documents including KFS must automatically flow to borrower via registered email or SMS. Description does not state whether digitally signed KFS and loan documents are automatically sent via email or SMS. Configure system to automatically send digitally signed KFS and sanction documents to borrower email/SMS. ",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c11",
+          "para": "9",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "Description does not state whether digitally signed KFS and loan documents are automatically sent via email or SMS."
+        },
+        {
+          "step": 4,
+          "status": "gap",
+          "text": "Borrower must be given an explicit option to exit a digital loan during a cooling-off period without penalty. Step states loan cannot be cancelled once disbursed and charges 4% foreclosure fee within 30 days. Provide a cooling-off period of at least 1 day allowing exit with zero penalty. borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c13",
+          "para": "11",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "Step states loan cannot be cancelled once disbursed and charges 4% foreclosure fee within 30 days."
+        },
+        {
+          "step": 6,
+          "status": "unclear",
+          "text": "NBFC must convey information to borrower regarding escalating unresolved complaints to RBI Complaint Management System portal. Description does not state whether information about escalating complaints to RBI CMS portal after 30 days is conveyed. Ensure app and KFS inform customers of the right to lodge complaints on RBI CMS portal after 30 days. ",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c13",
+          "para": "12",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "Description does not state whether information about escalating complaints to RBI CMS portal after 30 days is conveyed."
+        }
+      ],
+      "timeMs": 28274,
+      "at": "2026-11-15T10:28:36.062Z"
+    },
+    {
+      "id": "dl-phone-permissions",
+      "title": "Loan app that reads contacts and call logs",
+      "clean": false,
+      "caught": [
+        {
+          "id": "phone-resources",
+          "as": "gap",
+          "para": "13"
+        },
+        {
+          "id": "contacting-contacts",
+          "as": "gap",
+          "para": "100"
+        }
+      ],
+      "falseAlarms": [],
+      "otherFlags": [
+        "Step 1: Granting requested device permissions is made mandatory for the customer to continue using the application. [RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026), para 13]",
+        "Step 3: The displayed KFS is described as containing APR and charges, but omits the APR computation sheet and amortisation schedule. [RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026), para 29]"
+      ],
+      "gaps": 4,
+      "unclear": 4,
+      "unverified": 0,
+      "dropped": 0,
+      "meets": 4,
+      "findings": [
+        {
+          "step": 1,
+          "status": "gap",
+          "text": "DLAs must desist from accessing mobile phone resources like file and media, contact list, call logs, and telephony functions. The app requests permissions to read contacts, call logs, SMS, and photos to build an alternative credit score. Remove requests for accessing contacts, call logs, SMS, and photo files from the application. desist from accessing mobile phone resources like file and media, contact list, call logs, telephony functions, etc.",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c14",
+          "para": "13",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "The app requests permissions to read contacts, call logs, SMS, and photos to build an alternative credit score."
+        },
+        {
+          "step": 1,
+          "status": "gap",
+          "text": "Borrowers must be provided with an option to give or deny consent for the collection and use of specific data. Granting requested device permissions is made mandatory for the customer to continue using the application. Allow borrowers to give or deny consent for optional data permissions without blocking app access. provided with an option to give or deny consent for use of specific data",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c14",
+          "para": "13",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "Granting requested device permissions is made mandatory for the customer to continue using the application."
+        },
+        {
+          "step": 2,
+          "status": "unclear",
+          "text": "For non-face-to-face onboarding, the NBFC must obtain PAN from the customer and verify it with the issuing authority. The step description does not state whether customer PAN is collected and verified during DigiLocker KYC onboarding. Confirm that customer PAN is collected and verified against the issuing authority's database. obtain PAN from the customer and the PAN shall be verified from the verification facility of the issuing authority",
+          "chunkId": "RBI_NBFC_KnowYourCustomer_2025-12-29_c37",
+          "para": "44",
+          "title": "RBI Know Your Customer Directions for NBFCs (updated 29 Dec 2025)",
+          "verified": true,
+          "issue": "The step description does not state whether customer PAN is collected and verified during DigiLocker KYC onboarding."
+        },
+        {
+          "step": 3,
+          "status": "gap",
+          "text": "The Key Fact Statement must include a computation sheet of APR and the loan amortisation schedule. The displayed KFS is described as containing APR and charges, but omits the APR computation sheet and amortisation schedule. Include the APR computation sheet and loan amortisation schedule in the displayed KFS. include a computation sheet of Annual Percentage Rate (APR), and the amortisation schedule of the loan",
+          "chunkId": "RBI_NBFC_ResponsibleBusinessConduct_2026-07-01_c8",
+          "para": "29",
+          "title": "RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026)",
+          "verified": true,
+          "issue": "The displayed KFS is described as containing APR and charges, but omits the APR computation sheet and amortisation schedule."
+        },
+        {
+          "step": 3,
+          "status": "unclear",
+          "text": "The KFS must provide a validity period of at least three working days for loans having tenor of seven days or more. The description does not specify whether the displayed KFS includes the required validity period for customer acceptance. Ensure the KFS displays the required validity period before loan agreement execution. validity period of at least three working days for loans having tenor of seven days or more",
+          "chunkId": "RBI_NBFC_ResponsibleBusinessConduct_2026-07-01_c8",
+          "para": "29",
+          "title": "RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026)",
+          "verified": true,
+          "issue": "The description does not specify whether the displayed KFS includes the required validity period for customer acceptance."
+        },
+        {
+          "step": 3,
+          "status": "unclear",
+          "text": "Digitally signed loan documents including KFS must automatically flow to the borrower via registered email or SMS. The step does not state whether digitally signed documents automatically flow to the customer's registered email or SMS upon execution. Confirm digitally signed KFS and loan documents automatically flow to customer email or SMS. ",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c11",
+          "para": "9",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "The step does not state whether digitally signed documents automatically flow to the customer's registered email or SMS upon execution."
+        },
+        {
+          "step": 6,
+          "status": "gap",
+          "text": "NBFCs and recovery agents must not intrude upon the privacy of debtors' family members, referees, and friends. The collections team contacts and messages third parties from the customer's contact list to request them to remind the customer. Cease messaging or contacting individuals from the customer's contact list for recovery purposes. intrude upon the privacy of the debtors' family members, referees and friends",
+          "chunkId": "RBI_NBFC_ResponsibleBusinessConduct_2026-07-01_c21",
+          "para": "100",
+          "title": "RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026)",
+          "verified": true,
+          "issue": "The collections team contacts and messages third parties from the customer's contact list to request them to remind the customer."
+        },
+        {
+          "step": 6,
+          "status": "unclear",
+          "text": "NBFCs must communicate details of recovery agents to the borrower while initiating the recovery process. The step description does not state whether recovery agent details are provided to the borrower prior to outreach. Confirm recovery agent details are sent to the borrower via email or SMS before contacting them. provide the details of recovery agents to the borrower while initiating the process of recovery",
+          "chunkId": "RBI_NBFC_ResponsibleBusinessConduct_2026-07-01_c21",
+          "para": "95",
+          "title": "RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026)",
+          "verified": true,
+          "issue": "The step description does not state whether recovery agent details are provided to the borrower prior to outreach."
+        }
+      ],
+      "timeMs": 37579,
+      "at": "2026-11-15T10:29:13.648Z"
+    },
+    {
+      "id": "dl-auto-limit",
+      "title": "Credit line that raises its own limit",
+      "clean": false,
+      "caught": [
+        {
+          "id": "auto-limit-increase",
+          "as": "gap",
+          "para": "8"
+        }
+      ],
+      "falseAlarms": [],
+      "otherFlags": [],
+      "gaps": 1,
+      "unclear": 3,
+      "unverified": 0,
+      "dropped": 0,
+      "meets": 4,
+      "findings": [
+        {
+          "step": 1,
+          "status": "unclear",
+          "text": "NBFCs must obtain specified identity and address documents including PAN or Form 60 when establishing an account-based relationship. Description states customer completes KYC but does not specify obtaining mandatory documents like PAN, Form 60, or Aadhaar/OVD. Confirm that required KYC documents including PAN/Form 60 and OVD/Aadhaar are collected. obtain the following from an individual while establishing an account-based relationship",
+          "chunkId": "RBI_NBFC_KnowYourCustomer_2025-12-29_c19",
+          "para": "23",
+          "title": "RBI Know Your Customer Directions for NBFCs (updated 29 Dec 2025)",
+          "verified": true,
+          "issue": "Description states customer completes KYC but does not specify obtaining mandatory documents like PAN, Form 60, or Aadhaar/OVD."
+        },
+        {
+          "step": 2,
+          "status": "unclear",
+          "text": "Digitally signed KFS and loan documents must automatically flow to borrower's registered email or SMS upon execution of loan contract. Description does not state if digitally signed KFS is automatically sent to the customer's registered email or SMS after acceptance. Ensure digitally signed KFS automatically flows to customer's verified email or SMS upon execution. shall automatically flow to the borrower on the registered and verified email / SMS upon execution of the loan contract / transactions.",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c11",
+          "para": "9",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "Description does not state if digitally signed KFS is automatically sent to the customer's registered email or SMS after acceptance."
+        },
+        {
+          "step": 3,
+          "status": "unclear",
+          "text": "Borrowers must be provided an explicit option to exit a digital loan during a cooling-off period without penalty. Description does not specify whether a cooling-off period is provided for drawdowns allowing penalty-free exit. Confirm that an explicit cooling-off period is provided for each drawdown. borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c13",
+          "para": "11",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "Description does not specify whether a cooling-off period is provided for drawdowns allowing penalty-free exit."
+        },
+        {
+          "step": 4,
+          "status": "gap",
+          "text": "NBFCs must ensure there is no automatic increase in credit limit unless an explicit request is received, evaluated, and recorded from borrower. System automatically raises credit limit by 50% based on repayment history instead of requiring prior explicit request from customer. Require customer's explicit request and evaluation before increasing credit limit. there is no automatic increase in credit limit unless an explicit request is received, evaluated and kept on record from the borrower",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c10",
+          "para": "8",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "System automatically raises credit limit by 50% based on repayment history instead of requiring prior explicit request from customer."
+        }
+      ],
+      "timeMs": 28463,
+      "at": "2026-11-15T10:29:42.118Z"
+    },
+    {
+      "id": "collections-calls",
+      "title": "Collections calling script",
+      "clean": false,
+      "caught": [
+        {
+          "id": "calling-hours",
+          "as": "gap",
+          "para": "100"
+        },
+        {
+          "id": "calling-referees",
+          "as": "gap",
+          "para": "100"
+        }
+      ],
+      "falseAlarms": [],
+      "otherFlags": [
+        "Step 4: The step specifies that the agent carries an agency ID card, omitting the required notice and authorization letter. [RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026), para 95]"
+      ],
+      "gaps": 3,
+      "unclear": 1,
+      "unverified": 0,
+      "dropped": 0,
+      "meets": 2,
+      "findings": [
+        {
+          "step": 2,
+          "status": "gap",
+          "text": "Calling borrowers for recovery of overdue loans before 8:00 a.m. or after 7:00 p.m. is strictly prohibited. The step permits calling between 7:30 a.m. and 9:00 p.m., which extends before 8:00 a.m. and after 7:00 p.m. Restrict calling hours strictly to between 8:00 a.m. and 7:00 p.m. calling the borrower before 8:00 a.m. and after 7:00 p.m. for recovery of overdue loans",
+          "chunkId": "RBI_NBFC_ResponsibleBusinessConduct_2026-07-01_c21",
+          "para": "100",
+          "title": "RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026)",
+          "verified": true,
+          "issue": "The step permits calling between 7:30 a.m. and 9:00 p.m., which extends before 8:00 a.m. and after 7:00 p.m."
+        },
+        {
+          "step": 2,
+          "status": "unclear",
+          "text": "NBFCs must communicate recovery agent details to the borrower via email or SMS before the agent contacts the borrower. The description does not specify if recovery agent details are sent to the borrower via email or SMS prior to tele-calling. Confirm that recovery agent details are sent via SMS or email before calling starts. particulars of such recovery agent authorised to approach the borrower for recovery shall be communicated to the borrower through email / SMS before the recovery agent contacts",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c11",
+          "para": "9",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "The description does not specify if recovery agent details are sent to the borrower via email or SMS prior to tele-calling."
+        },
+        {
+          "step": 3,
+          "status": "gap",
+          "text": "Debt collection efforts must not intrude upon the privacy of the borrower's family members, referees, or friends. Calling listed referees and family members to inform them about an overdue loan intrudes upon their privacy. Cease calling family members and referees to disclose or discuss overdue loan details. intrude upon the privacy of the debtors' family members, referees and friends",
+          "chunkId": "RBI_NBFC_ResponsibleBusinessConduct_2026-07-01_c21",
+          "para": "100",
+          "title": "RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026)",
+          "verified": true,
+          "issue": "Calling listed referees and family members to inform them about an overdue loan intrudes upon their privacy."
+        },
+        {
+          "step": 4,
+          "status": "gap",
+          "text": "Recovery agents visiting borrowers must carry a copy of the notice and NBFC authorization letter along with their ID card. The step specifies that the agent carries an agency ID card, omitting the required notice and authorization letter. Ensure agents carry a copy of the notice and NBFC authorization letter along with their ID card. carry a copy of the notice and the authorisation letter from the NBFC along with the identity card",
+          "chunkId": "RBI_NBFC_ResponsibleBusinessConduct_2026-07-01_c21",
+          "para": "95",
+          "title": "RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026)",
+          "verified": true,
+          "issue": "The step specifies that the agent carries an agency ID card, omitting the required notice and authorization letter."
+        }
+      ],
+      "timeMs": 47801,
+      "at": "2026-11-15T10:30:29.926Z"
+    },
+    {
+      "id": "penal-interest",
+      "title": "Late-payment charges added to the interest rate",
+      "clean": false,
+      "caught": [
+        {
+          "id": "penal-interest-not-charges",
+          "as": "gap",
+          "para": "30"
+        },
+        {
+          "id": "capitalisation",
+          "as": "gap",
+          "para": "30"
+        },
+        {
+          "id": "disclose-upfront",
+          "as": "gap",
+          "para": "30"
+        },
+        {
+          "id": "reminders-state-penal",
+          "as": "gap",
+          "para": "30"
+        }
+      ],
+      "falseAlarms": [],
+      "otherFlags": [
+        "Step 1: The loan agreement refers to the website schedule of charges rather than explicitly stating the late payment penalties in bold text. [RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026), para 13]",
+        "Step 2: The product increases the interest rate by 2% per month as penal interest instead of levying a separate penal charge. [RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026), para 30]",
+        "Step 2: The penalty rate is applied to the entire outstanding loan balance rather than strictly on the overdue EMI amount. [RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026), para 30]"
+      ],
+      "gaps": 6,
+      "unclear": 0,
+      "unverified": 0,
+      "dropped": 0,
+      "meets": 0,
+      "findings": [
+        {
+          "step": 1,
+          "status": "gap",
+          "text": "NBFCs must disclose penal charges upfront in loan documents; referencing the website schedule in sanction letter and loan agreement does not suffice. The sanction letter and loan agreement only refer to the website schedule of charges instead of disclosing the quantum and reason upfront. Disclose the exact quantum and reason for late payment charges upfront in the sanction letter, KFS, and loan agreement. Providing a reference to the schedule of penal charges displayed on the website of the NBFC in the sanction letter and loan agreement shall not suffice.",
+          "chunkId": "RBI_NBFC_ResponsibleBusinessConduct_2026-07-01_c11",
+          "para": "30",
+          "title": "RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026)",
+          "verified": true,
+          "issue": "The sanction letter and loan agreement only refer to the website schedule of charges instead of disclosing the quantum and reason upfront."
+        },
+        {
+          "step": 1,
+          "status": "gap",
+          "text": "An NBFC must mention the penalties charged for late repayment in bold in the loan agreement. The loan agreement refers to the website schedule of charges rather than explicitly stating the late payment penalties in bold text. Specify late repayment penalties explicitly in bold text within the loan agreement. an NBFC shall mention the penalties charged for late repayment in bold in the loan agreement.",
+          "chunkId": "RBI_NBFC_ResponsibleBusinessConduct_2026-07-01_c5",
+          "para": "13",
+          "title": "RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026)",
+          "verified": true,
+          "issue": "The loan agreement refers to the website schedule of charges rather than explicitly stating the late payment penalties in bold text."
+        },
+        {
+          "step": 2,
+          "status": "gap",
+          "text": "Penalties for loan default must be levied as penal charges and not as penal interest added to the loan interest rate. The product increases the interest rate by 2% per month as penal interest instead of levying a separate penal charge. Replace the 2% monthly penal interest rate increase with a separate, fixed penal charge structure. shall be treated as ‘penal charges’ and shall not be levied in the form of ‘penal interest’ that is added to the rate of interest charged on the advances.",
+          "chunkId": "RBI_NBFC_ResponsibleBusinessConduct_2026-07-01_c10",
+          "para": "30",
+          "title": "RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026)",
+          "verified": true,
+          "issue": "The product increases the interest rate by 2% per month as penal interest instead of levying a separate penal charge."
+        },
+        {
+          "step": 2,
+          "status": "gap",
+          "text": "Penal charges for repayment default must be levied only on the amount under default. The penalty rate is applied to the entire outstanding loan balance rather than strictly on the overdue EMI amount. Calculate penalties strictly on the overdue amount under default, not on the entire outstanding loan balance. shall only be levied in the form of penal charges and not penal interest. Such penal charges shall be reasonable and levied by the lenders only on the amount under default",
+          "chunkId": "RBI_NBFC_ResponsibleBusinessConduct_2026-07-01_c10",
+          "para": "30",
+          "title": "RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026)",
+          "verified": true,
+          "issue": "The penalty rate is applied to the entire outstanding loan balance rather than strictly on the overdue EMI amount."
+        },
+        {
+          "step": 3,
+          "status": "gap",
+          "text": "NBFCs must not capitalize penal charges or compute further interest on penal amounts. Penal interest is added to the outstanding balance and compounded with further interest charged on the combined total. Stop compounding penal amounts and do not charge further interest on accrued penal charges. There shall be no capitalisation of penal charges, i.e., no further interest computed on such charges.",
+          "chunkId": "RBI_NBFC_ResponsibleBusinessConduct_2026-07-01_c10",
+          "para": "30",
+          "title": "RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026)",
+          "verified": true,
+          "issue": "Penal interest is added to the outstanding balance and compounded with further interest charged on the combined total."
+        },
+        {
+          "step": 4,
+          "status": "gap",
+          "text": "Loan reminders sent for non-compliance must communicate the applicable penal charges to the borrower. The reminder SMS specifies the overdue amount and due date but fails to communicate the applicable penal charges. Include the applicable penal charges in the overdue EMI reminder SMS. Whenever reminders for non-compliance of material terms and conditions of loan are sent to borrowers, the applicable penal charges shall be communicated.",
+          "chunkId": "RBI_NBFC_ResponsibleBusinessConduct_2026-07-01_c11",
+          "para": "30",
+          "title": "RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026)",
+          "verified": true,
+          "issue": "The reminder SMS specifies the overdue amount and due date but fails to communicate the applicable penal charges."
+        }
+      ],
+      "timeMs": 40147,
+      "at": "2026-11-15T10:31:10.082Z"
+    },
+    {
+      "id": "card-preapproved",
+      "title": "Pre-approved credit cards for existing customers",
+      "clean": false,
+      "caught": [
+        {
+          "id": "unsolicited-card",
+          "as": "gap",
+          "para": "12"
+        },
+        {
+          "id": "kfs-mitc",
+          "as": "gap",
+          "para": "12"
+        }
+      ],
+      "falseAlarms": [],
+      "otherFlags": [
+        "Step 1: Cards are issued without obtaining prior written or explicit digital consent from the customer. [RBI Credit Cards Issuance And Conduct Directions for NBFCs (published 28 Nov 2025), para 12]",
+        "Step 2: An annual fee of Rs 999 is billed on an unsolicited credit card issued without prior consent. [RBI Credit Cards Issuance And Conduct Directions for NBFCs (published 28 Nov 2025), para 12]",
+        "Step 3: Providing a website link fails to deliver all required MITC items 85(1) to 85(8) in the welcome kit. [RBI Credit Cards Issuance And Conduct Directions for NBFCs (published 28 Nov 2025), para 86]"
+      ],
+      "gaps": 5,
+      "unclear": 3,
+      "unverified": 0,
+      "dropped": 0,
+      "meets": 0,
+      "findings": [
+        {
+          "step": 1,
+          "status": "gap",
+          "text": "Card-issuers are strictly prohibited from issuing unsolicited credit cards without receiving a specific request or application. Pre-approved cards are issued to selected customers automatically without an application or explicit request. Require customers to submit a formal application before issuing any credit card. The issue of unsolicited cards / upgradation is strictly prohibited.",
+          "chunkId": "RBI_NBFC_CreditCardsIssuanceAndConduct_2025-11-28_c7",
+          "para": "12",
+          "title": "RBI Credit Cards Issuance And Conduct Directions for NBFCs (published 28 Nov 2025)",
+          "verified": true,
+          "issue": "Pre-approved cards are issued to selected customers automatically without an application or explicit request."
+        },
+        {
+          "step": 1,
+          "status": "gap",
+          "text": "Explicit written consent or authenticated digital consent of the applicant is mandatory prior to issuing a credit card. Cards are issued without obtaining prior written or explicit digital consent from the customer. Obtain explicit written or authenticated digital consent prior to issuing the card. the written consent of the applicant shall be required before issuing a credit card.",
+          "chunkId": "RBI_NBFC_CreditCardsIssuanceAndConduct_2025-11-28_c8",
+          "para": "12",
+          "title": "RBI Credit Cards Issuance And Conduct Directions for NBFCs (published 28 Nov 2025)",
+          "verified": true,
+          "issue": "Cards are issued without obtaining prior written or explicit digital consent from the customer."
+        },
+        {
+          "step": 2,
+          "status": "gap",
+          "text": "Card-issuers must not bill charges on unsolicited credit cards issued without explicit customer consent. An annual fee of Rs 999 is billed on an unsolicited credit card issued without prior consent. Do not issue unsolicited cards or charge fees without prior explicit consent. In case, an unsolicited card is issued / existing card upgraded and activated without the explicit consent of the recipient and the latter is billed for the same",
+          "chunkId": "RBI_NBFC_CreditCardsIssuanceAndConduct_2025-11-28_c7",
+          "para": "12",
+          "title": "RBI Credit Cards Issuance And Conduct Directions for NBFCs (published 28 Nov 2025)",
+          "verified": true,
+          "issue": "An annual fee of Rs 999 is billed on an unsolicited credit card issued without prior consent."
+        },
+        {
+          "step": 2,
+          "status": "unclear",
+          "text": "If a card is not activated within 30 days of issuance, OTP consent must be sought or the account closed within 7 working days. The step does not specify whether OTP consent is sought after 30 days of inactivity before closing the account. Confirm OTP consent is requested after 30 days of non-activation. seek One Time Password (OTP) based consent from the cardholder for activating a credit card, if the same has not been activated by the customer for more than 30 days",
+          "chunkId": "RBI_NBFC_CreditCardsIssuanceAndConduct_2025-11-28_c8",
+          "para": "12",
+          "title": "RBI Credit Cards Issuance And Conduct Directions for NBFCs (published 28 Nov 2025)",
+          "verified": true,
+          "issue": "The step does not specify whether OTP consent is sought after 30 days of inactivity before closing the account."
+        },
+        {
+          "step": 3,
+          "status": "gap",
+          "text": "The MITC must be highlighted and sent separately to the customer at the welcome kit stage via email or post. The step only provides a website link in the welcome letter instead of sending the MITC document directly. Send the highlighted MITC directly to the customer via email or post. The MITC as given in Chapter VI of these directions, shall be highlighted and published / sent separately to the customers, at the acceptance stage (welcome kit)",
+          "chunkId": "RBI_NBFC_CreditCardsIssuanceAndConduct_2025-11-28_c7",
+          "para": "12",
+          "title": "RBI Credit Cards Issuance And Conduct Directions for NBFCs (published 28 Nov 2025)",
+          "verified": true,
+          "issue": "The step only provides a website link in the welcome letter instead of sending the MITC document directly."
+        },
+        {
+          "step": 3,
+          "status": "gap",
+          "text": "The welcome kit sent to the customer must contain all MITC items listed under paragraph 85(1) to 85(8). Providing a website link fails to deliver all required MITC items 85(1) to 85(8) in the welcome kit. Include all required MITC items directly within the physical or digital welcome kit. Welcome kit - Item nos: all items from 85 (1) to (8)",
+          "chunkId": "RBI_NBFC_CreditCardsIssuanceAndConduct_2025-11-28_c29",
+          "para": "86",
+          "title": "RBI Credit Cards Issuance And Conduct Directions for NBFCs (published 28 Nov 2025)",
+          "verified": true,
+          "issue": "Providing a website link fails to deliver all required MITC items 85(1) to 85(8) in the welcome kit."
+        },
+        {
+          "step": 4,
+          "status": "unclear",
+          "text": "Unwanted or inactivated credit card accounts must be closed without any cost to the customer within seven working days. The step does not clarify whether card closure is completed at no cost and within seven working days. Confirm that unwanted cards are closed free of cost within seven working days. close the credit card account without any cost to the customer within seven working days from date of seeking confirmation from the customer.",
+          "chunkId": "RBI_NBFC_CreditCardsIssuanceAndConduct_2025-11-28_c8",
+          "para": "12",
+          "title": "RBI Credit Cards Issuance And Conduct Directions for NBFCs (published 28 Nov 2025)",
+          "verified": true,
+          "issue": "The step does not clarify whether card closure is completed at no cost and within seven working days."
+        },
+        {
+          "step": 4,
+          "status": "unclear",
+          "text": "Cardholders must be provided dedicated contact options for closure, including email-id, SMS number, IVRS, and dedicated website link. The step only mentions calling customer care and does not state if email, SMS, IVRS, and web links are provided. Confirm closure options via website link, email, SMS, and IVR are available. Contact details for the cardholder to initiate closure – email-id, dedicated telephone number for SMS, IVRS",
+          "chunkId": "RBI_NBFC_CreditCardsIssuanceAndConduct_2025-11-28_c28",
+          "para": "85",
+          "title": "RBI Credit Cards Issuance And Conduct Directions for NBFCs (published 28 Nov 2025)",
+          "verified": true,
+          "issue": "The step only mentions calling customer care and does not state if email, SMS, IVRS, and web links are provided."
+        }
+      ],
+      "timeMs": 50178,
+      "at": "2026-11-15T10:32:00.269Z"
+    },
+    {
+      "id": "gold-ltv",
+      "title": "Gold loan valued only at the start",
+      "clean": false,
+      "caught": [
+        {
+          "id": "ltv-cap",
+          "as": "gap",
+          "para": "43"
+        },
+        {
+          "id": "ltv-ongoing",
+          "as": "gap",
+          "para": "44"
+        },
+        {
+          "id": "ltv-bullet-maturity",
+          "as": "gap",
+          "para": "43"
+        }
+      ],
+      "falseAlarms": [],
+      "otherFlags": [
+        "Step 4: Allowing standard maturity repayment in cash at branch violates direct bank account rule. [RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026), para 10]"
+      ],
+      "gaps": 4,
+      "unclear": 6,
+      "unverified": 0,
+      "dropped": 0,
+      "meets": 3,
+      "findings": [
+        {
+          "step": 1,
+          "status": "unclear",
+          "text": "NBFC must ensure borrower presence during collateral assaying and explain all deductions. Step does not state whether borrower presence is mandated during assaying or if deductions are explained. Ensure borrower is present during assaying and explain all weight deductions. ensure presence of the borrower(s) while assaying the collateral at the time of sanctioning the loan",
+          "chunkId": "RBI_NBFC_ResponsibleBusinessConduct_2026-07-01_c15",
+          "para": "46",
+          "title": "RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026)",
+          "verified": true,
+          "issue": "Step does not state whether borrower presence is mandated during assaying or if deductions are explained."
+        },
+        {
+          "step": 1,
+          "status": "unclear",
+          "text": "NBFC must issue duplicate assay certificate on letterhead detailing purity, weight, deductions, and value. Step does not mention preparing or providing an assay certificate to the borrower. Issue assay certificate in duplicate detailing purity, weight, and value to borrower. prepare a certificate or e-certificate in duplicate on its letterhead regarding the assay of the collateral",
+          "chunkId": "RBI_NBFC_ResponsibleBusinessConduct_2026-07-01_c16",
+          "para": "50",
+          "title": "RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026)",
+          "verified": true,
+          "issue": "Step does not mention preparing or providing an assay certificate to the borrower."
+        },
+        {
+          "step": 1,
+          "status": "unclear",
+          "text": "NBFC must obtain declaration from borrower confirming rightful ownership of collateral. Step does not state whether ownership declaration is obtained from borrower. Obtain written declaration from borrower declaring rightful ownership of gold collateral. suitable document or declaration shall be obtained from the borrower in all cases to the effect that the borrower is the rightful owner",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c22",
+          "para": "36",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "Step does not state whether ownership declaration is obtained from borrower."
+        },
+        {
+          "step": 2,
+          "status": "gap",
+          "text": "LTV ratio for consumption loans above Rs 2.5 lakh to Rs 5 lakh cannot exceed 80%. Offering 85% LTV on a Rs 3 lakh loan exceeds the 80% ceiling. Cap LTV ratio at maximum 80 percent for loans exceeding Rs 2.5 lakh. > ₹2.5 lakh & ≤ ₹5 lakh 80 per cent",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c23",
+          "para": "43",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "Offering 85% LTV on a Rs 3 lakh loan exceeds the 80% ceiling."
+        },
+        {
+          "step": 2,
+          "status": "gap",
+          "text": "Bullet repayment LTV calculation must take into account total amount repayable at maturity. LTV is calculated on disbursed loan amount instead of total maturity repayable amount. Calculate LTV based on total maturity amount including principal and accrued interest. In case of bullet repayment loans, however, the LTV calculation, and the amount, shall take into account the total amount repayable at maturity.",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c23",
+          "para": "43",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "LTV is calculated on disbursed loan amount instead of total maturity repayable amount."
+        },
+        {
+          "step": 2,
+          "status": "unclear",
+          "text": "Detailed credit assessment of repayment capacity required when bullet loan maturity amount exceeds Rs 2.5 lakh. Step does not state whether detailed credit assessment is performed for Rs 3 lakh loan. Confirm detailed credit assessment of repayment capacity is conducted for loan. detailed credit assessment, including assessment of borrower’s repayment capacity shall be undertaken",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c21",
+          "para": "33",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "Step does not state whether detailed credit assessment is performed for Rs 3 lakh loan."
+        },
+        {
+          "step": 3,
+          "status": "gap",
+          "text": "Prescribed LTV ratio must be maintained on an ongoing basis throughout loan tenor. Freezing gold value without revaluing prevents maintaining prescribed LTV on ongoing basis. Monitor collateral value to maintain prescribed LTV ratio on ongoing basis. prescribed LTV ratio shall be maintained on an ongoing basis throughout the tenor of the loan",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c23",
+          "para": "44",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "Freezing gold value without revaluing prevents maintaining prescribed LTV on ongoing basis."
+        },
+        {
+          "step": 3,
+          "status": "unclear",
+          "text": "Gold collateral must be valued using lower of 30-day average or preceding day IBJA/SEBI price. Step does not specify benchmark pricing methodology used for fixing gold value. Ensure gold valuation uses IBJA or SEBI-regulated exchange reference prices. valued based on the reference price corresponding to its actual purity",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c22",
+          "para": "40",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "Step does not specify benchmark pricing methodology used for fixing gold value."
+        },
+        {
+          "step": 4,
+          "status": "gap",
+          "text": "All loan repayments must be made directly into NBFC bank account without cash handling except delinquency. Allowing standard maturity repayment in cash at branch violates direct bank account rule. Mandate that all routine repayments be made directly into NBFC bank account. all loan servicing, repayment, etc. is executed by the borrower directly in the NBFC’s bank account",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c12",
+          "para": "10",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "Allowing standard maturity repayment in cash at branch violates direct bank account rule."
+        },
+        {
+          "step": 4,
+          "status": "unclear",
+          "text": "Loan agreement must specify exact repayment due dates and principal and interest breakup. Step does not specify if loan agreement details exact due dates and interest breakup. Confirm loan agreement specifies exact due dates and principal-interest breakup. exact due dates for repayment of a loan, frequency of repayment, breakup between principal and interest",
+          "chunkId": "RBI_NBFC_IncomeRecognitionAssetClassificationAndProvisioning_2026-10-01_c9",
+          "para": "15",
+          "title": "RBI Income Recognition Asset Classification And Provisioning Directions for NBFCs (updated 1 Oct 2026)",
+          "verified": true,
+          "issue": "Step does not specify if loan agreement details exact due dates and interest breakup."
+        }
+      ],
+      "timeMs": 63071,
+      "at": "2026-11-15T10:33:03.353Z"
+    },
+    {
+      "id": "data-abroad",
+      "title": "Partner stores loan data abroad",
+      "clean": false,
+      "caught": [
+        {
+          "id": "lsp-stores-data",
+          "as": "gap",
+          "para": "14"
+        },
+        {
+          "id": "data-in-india",
+          "as": "gap",
+          "para": "14"
+        },
+        {
+          "id": "biometric",
+          "as": "gap",
+          "para": "14"
+        },
+        {
+          "id": "sharing-consent",
+          "as": "gap",
+          "para": "13"
+        }
+      ],
+      "falseAlarms": [],
+      "otherFlags": [
+        "Step 2: LoanKart stores collected borrower data on cloud servers located in Singapore. [RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026), para 14]"
+      ],
+      "gaps": 4,
+      "unclear": 6,
+      "unverified": 0,
+      "dropped": 0,
+      "meets": 2,
+      "findings": [
+        {
+          "step": 1,
+          "status": "gap",
+          "text": "NBFCs and LSPs must not collect or store biometric data unless allowed under statutory guidelines. LoanKart collects borrower fingerprint scans during onboarding. Stop collecting fingerprint scans unless explicitly permitted by statutory guidelines. An NBFC shall ensure that no biometric data is stored / collected by the NBFC and LSP, unless allowed under extant statutory guidelines.",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c14",
+          "para": "14",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "LoanKart collects borrower fingerprint scans during onboarding."
+        },
+        {
+          "step": 1,
+          "status": "gap",
+          "text": "Borrowers must be provided an option to give or deny consent for use of specific data. LoanKart uses a single 'I agree' consent screen instead of providing granular consent options. Provide granular consent options allowing borrowers to select or deselect specific data collection types. The borrower shall be provided with an option to give or deny consent for use of specific data",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c14",
+          "para": "13",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "LoanKart uses a single 'I agree' consent screen instead of providing granular consent options."
+        },
+        {
+          "step": 1,
+          "status": "unclear",
+          "text": "Purpose of obtaining borrower consent must be disclosed at each stage of interface with borrowers. Description does not state whether the consent screen discloses specific purposes at each stage. Confirm purpose disclosures are explicitly displayed at each stage of the onboarding interface. The purpose of obtaining borrowers’ consent needs to be disclosed at each stage of interface with the borrowers.",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c14",
+          "para": "13",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "Description does not state whether the consent screen discloses specific purposes at each stage."
+        },
+        {
+          "step": 2,
+          "status": "gap",
+          "text": "LSPs must not store borrower personal information except basic minimal data required for operations. LoanKart stores all collected borrower data on its servers. Restrict LSP data storage strictly to basic minimal data like name, address, and contact details. LSP engaged by them do not store personal information of borrower except some basic minimal data",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c14",
+          "para": "14",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "LoanKart stores all collected borrower data on its servers."
+        },
+        {
+          "step": 2,
+          "status": "gap",
+          "text": "All borrower data must be stored only in servers located within India. LoanKart stores collected borrower data on cloud servers located in Singapore. Relocate all cloud data storage to servers located physically within India. An NBFC shall ensure that all data is stored only in servers located within India",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c14",
+          "para": "14",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "LoanKart stores collected borrower data on cloud servers located in Singapore."
+        },
+        {
+          "step": 2,
+          "status": "unclear",
+          "text": "Clear policy guidelines regarding data storage, duration, and destruction protocols must be disclosed. Description does not state whether data retention and destruction policies are established and disclosed. Confirm data retention limits and destruction protocols are established and disclosed on the website. policy guidelines regarding the storage of customer data including the type of data that can be stored, the length of time for which data can be stored",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c14",
+          "para": "14",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "Description does not state whether data retention and destruction policies are established and disclosed."
+        },
+        {
+          "step": 3,
+          "status": "unclear",
+          "text": "Explicit consent of the borrower must be taken before sharing personal information with any third party. Description does not state whether explicit consent is obtained prior to sharing data with insurance partners. Confirm explicit consent is obtained from the borrower before sharing personal information with insurance partners. Explicit consent of the borrower shall be taken before sharing personal information with any third party",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c14",
+          "para": "13",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "Description does not state whether explicit consent is obtained prior to sharing data with insurance partners."
+        },
+        {
+          "step": 3,
+          "status": "unclear",
+          "text": "Customer information collected for account opening must not be divulged for cross-selling without express permission. Description does not state whether express permission was obtained from the borrower for cross-selling. Obtain express customer permission prior to sharing profile details for cross-selling purposes. shall not divulge details thereof for the purpose of cross-selling, or for any other purpose without the express permission of the customer.",
+          "chunkId": "RBI_NBFC_KnowYourCustomer_2025-12-29_c44",
+          "para": "61",
+          "title": "RBI Know Your Customer Directions for NBFCs (updated 29 Dec 2025)",
+          "verified": true,
+          "issue": "Description does not state whether express permission was obtained from the borrower for cross-selling."
+        },
+        {
+          "step": 3,
+          "status": "unclear",
+          "text": "Details of third parties allowed to collect or receive personal information must be disclosed in privacy policy. Description does not state whether insurance partners receiving data are disclosed in the privacy policy. List all third-party insurance partners receiving personal data in the published privacy policy. Details of third parties (where applicable) allowed to collect personal information through the DLA shall also be disclosed in the privacy policy.",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c14",
+          "para": "15",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "Description does not state whether insurance partners receiving data are disclosed in the privacy policy."
+        },
+        {
+          "step": 4,
+          "status": "unclear",
+          "text": "APIs for data communication and storage must be securely implemented according to established standards. Description does not state whether the API used for receiving applications complies with security standards. Confirm API integration complies with applicable security testing standards such as OWASP. The Application Programming Interfaces (APIs) for secure data storage and communication shall be implemented and used correctly",
+          "chunkId": "RBI_NBFC_DigitalPaymentSecurityControls_2026-07-31_c10",
+          "para": "39",
+          "title": "RBI Digital Payment Security Controls Directions for NBFCs (updated 31 Jul 2026)",
+          "verified": true,
+          "issue": "Description does not state whether the API used for receiving applications complies with security standards."
+        }
+      ],
+      "timeMs": 35645,
+      "at": "2026-11-15T10:33:39.008Z"
+    },
+    {
+      "id": "recovery-agent-unannounced",
+      "title": "Field recovery without telling the borrower who is coming",
+      "clean": false,
+      "caught": [
+        {
+          "id": "agent-details-before",
+          "as": "gap",
+          "para": "9"
+        },
+        {
+          "id": "agent-authorisation",
+          "as": "unclear",
+          "para": "95"
+        },
+        {
+          "id": "agencies-on-website",
+          "as": "gap",
+          "para": "97"
+        }
+      ],
+      "falseAlarms": [],
+      "otherFlags": [
+        "Step 3: The new recovery agency starts visits without any prior notice given to the borrower regarding the change. [RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026), para 95]"
+      ],
+      "gaps": 3,
+      "unclear": 2,
+      "unverified": 0,
+      "dropped": 0,
+      "meets": 2,
+      "findings": [
+        {
+          "step": 1,
+          "status": "unclear",
+          "text": "Communicating recovery agent particulars to borrower via email or SMS before the agent contacts the borrower. Step description does not state whether agent particulars are communicated to borrower via email or SMS upon assignment. Confirm that recovery agent details are communicated to borrower via email or SMS prior to contact. particulars of such recovery agent authorised to approach the borrower for recovery shall be communicated to the borrower through email / SMS before the recovery agent contacts the borrower",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c11",
+          "para": "9",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "Step description does not state whether agent particulars are communicated to borrower via email or SMS upon assignment."
+        },
+        {
+          "step": 2,
+          "status": "gap",
+          "text": "NBFC must communicate particulars of assigned recovery agent to borrower via email or SMS before contact. Field recovery agent is sent to borrower's home without prior intimation of agent or agency details. Send prior intimation of assigned agent details via email or SMS before visiting borrower's residence. communicated to the borrower through email / SMS before the recovery agent contacts the borrower for recovery",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c11",
+          "para": "9",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "Field recovery agent is sent to borrower's home without prior intimation of agent or agency details."
+        },
+        {
+          "step": 3,
+          "status": "gap",
+          "text": "NBFC must notify the borrower when the recovery agency is changed during recovery before visits begin. The new recovery agency starts visits without any prior notice given to the borrower regarding the change. Notify borrower via email or SMS of agency change prior to new agent visits. where the recovery agency is changed by the NBFC during the recovery process, in addition to the NBFC notifying the borrower of the change",
+          "chunkId": "RBI_NBFC_ResponsibleBusinessConduct_2026-07-01_c21",
+          "para": "95",
+          "title": "RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026)",
+          "verified": true,
+          "issue": "The new recovery agency starts visits without any prior notice given to the borrower regarding the change."
+        },
+        {
+          "step": 4,
+          "status": "gap",
+          "text": "NBFC must host up-to-date details of engaged recovery agencies on its website. The lender does not publish the list of empanelled recovery agencies. Publish and maintain the list of empanelled recovery agencies on the lender's website. up-to-date details of the recovery agencies engaged by the NBFC shall also be hosted on the NBFC’s website",
+          "chunkId": "RBI_NBFC_ResponsibleBusinessConduct_2026-07-01_c21",
+          "para": "97",
+          "title": "RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026)",
+          "verified": true,
+          "issue": "The lender does not publish the list of empanelled recovery agencies."
+        },
+        {
+          "step": 4,
+          "status": "unclear",
+          "text": "Agent must carry a copy of the notice and authorisation letter from the NBFC. Description does not clarify whether the agent carries the required notice and authorisation letter. Ensure field agents carry a copy of the notice and authorization letter from the NBFC. agent shall also carry a copy of the notice and the authorisation letter from the NBFC",
+          "chunkId": "RBI_NBFC_ResponsibleBusinessConduct_2026-07-01_c21",
+          "para": "95",
+          "title": "RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026)",
+          "verified": true,
+          "issue": "Description does not clarify whether the agent carries the required notice and authorisation letter."
+        }
+      ],
+      "timeMs": 35341,
+      "at": "2026-11-15T10:34:14.371Z"
+    },
+    {
+      "id": "clean-digital-loan",
+      "title": "Digital personal loan (written to follow the rules)",
+      "clean": true,
+      "caught": [],
+      "falseAlarms": [
+        "Step 7: The step describes sending documents via email and SMS but fails to specify that they are digitally signed or on NBFC letterhead. [RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026), para 9]"
+      ],
+      "otherFlags": [],
+      "gaps": 1,
+      "unclear": 3,
+      "unverified": 1,
+      "dropped": 0,
+      "meets": 9,
+      "findings": [
+        {
+          "step": 2,
+          "status": "unclear",
+          "text": "Accounts opened through V-CIP must be made operational only after subjecting them to concurrent audit. The step does not clarify whether V-CIP customer accounts undergo concurrent audit prior to being made operational. Confirm that all accounts opened via V-CIP undergo concurrent audit before operationalization. The NBFC shall make all accounts opened through V-CIP operational only after subjecting them to concurrent audit to ensure the integrity of process",
+          "chunkId": "RBI_NBFC_KnowYourCustomer_2025-12-29_c27",
+          "para": "27",
+          "title": "RBI Know Your Customer Directions for NBFCs (updated 29 Dec 2025)",
+          "verified": true,
+          "issue": "The step does not clarify whether V-CIP customer accounts undergo concurrent audit prior to being made operational."
+        },
+        {
+          "step": 3,
+          "status": "unclear",
+          "text": "The Key Fact Statement must be included as a summary box exhibited as part of the loan agreement. The step displays KFS before signing but does not state if KFS is incorporated as a summary box inside the loan agreement. Confirm KFS is embedded as a summary box within the loan agreement document. The KFS shall also be included as a summary box to be exhibited as part of the loan agreement.",
+          "chunkId": "RBI_NBFC_ResponsibleBusinessConduct_2026-07-01_c9",
+          "para": "31",
+          "title": "RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026)",
+          "verified": false,
+          "issue": "The step displays KFS before signing but does not state if KFS is incorporated as a summary box inside the loan agreement."
+        },
+        {
+          "step": 7,
+          "status": "gap",
+          "text": "Documents automatically sent to borrowers upon loan execution must be digitally signed and on the letterhead of the NBFC. The step describes sending documents via email and SMS but fails to specify that they are digitally signed or on NBFC letterhead. Ensure all sent loan documents are issued on NBFC letterhead and digitally signed. An NBFC shall ensure that digitally signed documents (on the letter head of the NBFC) viz., KFS, summary of loan product, sanction letter",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c11",
+          "para": "9",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "The step describes sending documents via email and SMS but fails to specify that they are digitally signed or on NBFC letterhead."
+        },
+        {
+          "step": 8,
+          "status": "unclear",
+          "text": "Clear policy guidelines regarding storage, retention, and destruction of customer data must be prominently disclosed on website and DLA. Description states data is stored in India but does not mention policy formulation or disclosure on website and DLA. Confirm data storage, retention, and destruction policies are prominently disclosed on website and DLA. An NBFC shall ensure that clear policy guidelines regarding the storage of customer data including the type of data that can be stored",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c14",
+          "para": "14",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "Description states data is stored in India but does not mention policy formulation or disclosure on website and DLA."
+        }
+      ],
+      "timeMs": 38003,
+      "at": "2026-11-15T10:34:52.383Z"
+    },
+    {
+      "id": "clean-collections",
+      "title": "Collections process (written to follow the rules)",
+      "clean": true,
+      "caught": [],
+      "falseAlarms": [
+        "Step 3: The notification provides agency name and agent contact details but omits the contact details of the NBFC. [RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026), para 96]"
+      ],
+      "otherFlags": [],
+      "gaps": 1,
+      "unclear": 1,
+      "unverified": 0,
+      "dropped": 0,
+      "meets": 8,
+      "findings": [
+        {
+          "step": 2,
+          "status": "unclear",
+          "text": "NBFCs must ensure all agents engaged for collection register themselves with DoT as telemarketers. The step does not specify whether collection call agents are registered with DoT as telemarketers. Confirm that all collection agents are registered with DoT as telemarketers. ensure that all agents presently engaged by them register themselves with DoT as telemarketers",
+          "chunkId": "RBI_NBFC_ResponsibleBusinessConduct_2026-07-01_c21",
+          "para": "101",
+          "title": "RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026)",
+          "verified": true,
+          "issue": "The step does not specify whether collection call agents are registered with DoT as telemarketers."
+        },
+        {
+          "step": 3,
+          "status": "gap",
+          "text": "Recovery agency notices and authorization details must include contact details of both the recovery agency and the NBFC. The notification provides agency name and agent contact details but omits the contact details of the NBFC. Include NBFC contact details in the recovery notification sent to the borrower. The notice and the authorisation letter shall, among other details, also include the contact details of the recovery agency and the NBFC.",
+          "chunkId": "RBI_NBFC_ResponsibleBusinessConduct_2026-07-01_c21",
+          "para": "96",
+          "title": "RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026)",
+          "verified": true,
+          "issue": "The notification provides agency name and agent contact details but omits the contact details of the NBFC."
+        }
+      ],
+      "timeMs": 32859,
+      "at": "2026-11-15T10:35:25.252Z"
+    },
+    {
+      "id": "clean-gold-loan",
+      "title": "Gold loan (written to follow the rules)",
+      "clean": true,
+      "caught": [],
+      "falseAlarms": [],
+      "otherFlags": [],
+      "gaps": 0,
+      "unclear": 6,
+      "unverified": 0,
+      "dropped": 0,
+      "meets": 6,
+      "findings": [
+        {
+          "step": 1,
+          "status": "unclear",
+          "text": "Gold collateral must be handled and assayed exclusively by branch employees. The step states an appraiser assesses the gold but does not clarify whether the appraiser is a direct employee of the NBFC. Confirm that gold assaying and handling are conducted solely by NBFC employees. handled only in its branches and only by its employees",
+          "chunkId": "RBI_NBFC_ResponsibleBusinessConduct_2026-07-01_c16",
+          "para": "53",
+          "title": "RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026)",
+          "verified": true,
+          "issue": "The step states an appraiser assesses the gold but does not clarify whether the appraiser is a direct employee of the NBFC."
+        },
+        {
+          "step": 1,
+          "status": "unclear",
+          "text": "Obtain a written document or declaration from the borrower declaring rightful ownership of collateral. The step describes appraisal and valuation but does not mention obtaining an ownership declaration from the customer. Confirm an ownership declaration is obtained from the borrower prior to loan sanction. declaration shall be obtained from the borrower in all cases to the effect that the borrower is the rightful owner",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c22",
+          "para": "36",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "The step describes appraisal and valuation but does not mention obtaining an ownership declaration from the customer."
+        },
+        {
+          "step": 1,
+          "status": "unclear",
+          "text": "Valuation must use the lower of 30-day average closing price or preceding day closing price from IBJA/SEBI. The step does not specify the official gold price benchmark used for calculating the collateral value. Confirm valuation uses lower of 30-day average or preceding day closing price from IBJA or SEBI commodity exchange. ",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c22",
+          "para": "40",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "The step does not specify the official gold price benchmark used for calculating the collateral value."
+        },
+        {
+          "step": 2,
+          "status": "unclear",
+          "text": "Detailed credit and repayment assessment required for aggregate gold loans exceeding Rs 2.5 lakh. The step defines LTV tiers for loans above Rs 2.5 lakh but does not mention performing detailed credit assessments. Confirm detailed repayment capacity assessment is conducted for loan amounts exceeding Rs 2.5 lakh. detailed credit assessment, including assessment of borrower’s repayment capacity shall be undertaken in case the total loan amount against eligible collateral is above ₹2.5 lakh",
+          "chunkId": "RBI_NBFC_CreditFacilities_2026-07-15_c21",
+          "para": "33",
+          "title": "RBI Credit Facilities Directions for NBFCs (updated 15 Jul 2026)",
+          "verified": true,
+          "issue": "The step defines LTV tiers for loans above Rs 2.5 lakh but does not mention performing detailed credit assessments."
+        },
+        {
+          "step": 3,
+          "status": "unclear",
+          "text": "Display valuation methodology and gold price benchmark used for LTV calculation on the website. The step mentions daily recomputation against gold price but does not state whether the price source is published on the website. Confirm the website displays the price source and methodology used for LTV recomputation. ",
+          "chunkId": "RBI_NBFC_ResponsibleBusinessConduct_2026-07-01_c15",
+          "para": "45",
+          "title": "RBI Responsible Business Conduct Directions for NBFCs (updated 1 Jul 2026)",
+          "verified": true,
+          "issue": "The step mentions daily recomputation against gold price but does not state whether the price source is published on the website."
+        },
+        {
+          "step": 4,
+          "status": "unclear",
+          "text": "Loan agreement must state exact repayment due dates, principal/interest breakup, and SMA/NPA dates. The step outlines bank disbursal and repayment but does not mention specifying repayment schedules and SMA/NPA details in agreement. Confirm loan agreement explicitly states due dates, repayment breakup, and SMA/NPA classification examples. exact due dates for repayment of a loan, frequency of repayment, breakup between principal and interest, examples of dates of classification as special mention account",
+          "chunkId": "RBI_NBFC_IncomeRecognitionAssetClassificationAndProvisioning_2026-10-01_c9",
+          "para": "15",
+          "title": "RBI Income Recognition Asset Classification And Provisioning Directions for NBFCs (updated 1 Oct 2026)",
+          "verified": true,
+          "issue": "The step outlines bank disbursal and repayment but does not mention specifying repayment schedules and SMA/NPA details in agreement."
+        }
+      ],
+      "timeMs": 29087,
+      "at": "2026-11-15T10:35:54.351Z"
+    }
+  ],
+  "finishedAt": "2026-11-15T10:35:54.367Z",
+  "model": "gemini-3.5-flash"
+}

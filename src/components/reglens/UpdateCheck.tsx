@@ -118,7 +118,7 @@ export default function UpdateCheck() {
       {extra.length > 0 && (
         <div className={s.updatesNote}>
           <button type="button" className={s.linkButton} onClick={() => setShowNew((v) => !v)}>
-            {showNew ? 'Hide' : 'Show'} {extra.length} NBFC Direction{extra.length === 1 ? '' : 's'} on the RBI site that RegLens
+            {showNew ? 'Hide' : 'Show'} {extra.length} Direction{extra.length === 1 ? '' : 's'} on the RBI site that RegLens
             does not cover
           </button>
           {showNew && (

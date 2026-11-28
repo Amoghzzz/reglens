@@ -22,7 +22,9 @@ export interface ChunkMetadata {
   /** Set for Directions read from their rbi.org.in web page; their pageRange is "web". */
   sourceUrl?: string;
   text: string;
-  textToEmbed: string;
+  /** Older indexes only: the text that was embedded. Newer ones keep just its fingerprint. */
+  textToEmbed?: string;
+  embedHash?: string;
   wordCount: number;
 }
 
@@ -32,18 +34,24 @@ export interface SearchResult {
   vectorScore: number;
   bm25Score: number;
   rank: number;
-  /** Why a passage was added beyond normal ranking: followed from a cross-reference, or the user's own Direction. */
-  via?: 'crossref' | 'profile';
+  /** Why a passage was added beyond normal ranking: followed from a cross-reference. */
+  via?: 'crossref';
+  /**
+   * Other kinds of entity whose Direction has the same paragraph, near word for word (the RBI issues one set of
+   * Directions per kind of entity, so most topics repeat). Only set when the search covered several kinds.
+   */
+  alsoIn?: string[];
 }
 
 let cachedChunks: ChunkMetadata[] | null = null;
 let cachedVectors: Float32Array | null = null;
 let cachedNorms: Float32Array | null = null;
-const VECTOR_DIM = 3072;
+/** Length of each stored vector, read from the files (768 after `npm run ingest`, 3072 in older indexes). */
+let VECTOR_DIM = 3072;
 
-export function loadSearchIndex(): { chunks: ChunkMetadata[]; vectors: Float32Array; norms: Float32Array } {
+export function loadSearchIndex(): { chunks: ChunkMetadata[]; vectors: Float32Array; norms: Float32Array; dim: number } {
   if (cachedChunks && cachedVectors && cachedNorms) {
-    return { chunks: cachedChunks, vectors: cachedVectors, norms: cachedNorms };
+    return { chunks: cachedChunks, vectors: cachedVectors, norms: cachedNorms, dim: VECTOR_DIM };
   }
 
   const chunksPath = path.resolve(process.cwd(), 'data/chunks.json');
@@ -64,6 +72,10 @@ export function loadSearchIndex(): { chunks: ChunkMetadata[]; vectors: Float32Ar
   );
 
   const count = cachedChunks!.length;
+  if (!count || cachedVectors.length % count !== 0) {
+    throw new Error('data/vectors.bin does not match data/chunks.json. Run `npm run ingest` again.');
+  }
+  VECTOR_DIM = cachedVectors.length / count;
   cachedNorms = new Float32Array(count);
 
   for (let i = 0; i < count; i++) {
@@ -76,7 +88,7 @@ export function loadSearchIndex(): { chunks: ChunkMetadata[]; vectors: Float32Ar
     cachedNorms[i] = Math.sqrt(sumSq) || 1e-9;
   }
 
-  return { chunks: cachedChunks!, vectors: cachedVectors, norms: cachedNorms };
+  return { chunks: cachedChunks!, vectors: cachedVectors, norms: cachedNorms, dim: VECTOR_DIM };
 }
 
 /**
@@ -207,21 +219,11 @@ function saveQueryCache(query: string, vec: number[]) {
   }
 }
 
-/** Makes sure the best passage from each named document (e.g. the user's own type of NBFC) is included. */
-function withIncludedDocs(picked: SearchResult[], sorted: SearchResult[], includeDocs?: string[]): SearchResult[] {
-  if (!includeDocs?.length) return picked;
-  const out = [...picked];
-  for (const name of includeDocs) {
-    if (out.some((r) => r.chunk.document.includes(name))) continue;
-    const best = sorted.find((r) => r.chunk.document.includes(name));
-    if (best) out.push({ ...best, via: 'profile' });
-  }
-  return out;
-}
-
 /** Finds chunks of a Direction (matched loosely by title) that contain the given paragraph numbers. */
-export function findParagraphChunks(titleHint: string, paras: string[]): ChunkMetadata[] {
-  const { chunks } = loadSearchIndex();
+export function findParagraphChunks(titleHint: string, paras: string[], entities?: string[]): ChunkMetadata[] {
+  const { chunks: all } = loadSearchIndex();
+  // A cross-reference points to the Direction for the same kind of entity as the passage it is in.
+  const chunks = entities?.length ? all.filter((c) => entities.includes(c.entity)) : all;
   const norm = (s: string) =>
     s.toLowerCase().replace(/\(.*?\)/g, ' ').replace(/\b(rbi|reserve bank of india|non-banking financial companies|directions?|master|for|nbfcs?|the|of|and|on)\b/g, ' ').replace(/[^a-z0-9]+/g, '');
   const want = norm(titleHint);
@@ -255,28 +257,80 @@ function bestPerDocument(sorted: SearchResult[], topK: number): SearchResult[] {
   return out;
 }
 
+/** Words that differ between the per-entity copies of the same Direction, ignored when comparing passages. */
+const ENTITY_WORDS =
+  /\b(?:nbfcs?|non[-\s]?banking financial compan(?:y|ies)|banks?|small finance|payments?|local area|regional rural|urban|rural|state|central|co-?operative|commercial|scheduled|housing finance compan(?:y|ies)|hfcs?|sfbs?|ucbs?|rrbs?|labs?|aifis?|arcs?|all india financial institutions?|asset reconstruction compan(?:y|ies)|credit information compan(?:y|ies)|regulated entit(?:y|ies)|res?)\b/g;
+
+function fingerprint(text: string): Set<string> {
+  const words = text.toLowerCase().replace(ENTITY_WORDS, ' ').match(/[a-z0-9]{3,}/g) ?? [];
+  return new Set(words);
+}
+
+function overlap(a: Set<string>, b: Set<string>): number {
+  if (!a.size || !b.size) return 0;
+  let both = 0;
+  for (const w of a) if (b.has(w)) both++;
+  return both / Math.min(a.size, b.size);
+}
+
 /**
- * Hybrid Search combining Vector Similarity & BM25 via Reciprocal Rank Fusion (RRF)
+ * When a search spans several kinds of entity, the same paragraph often comes back once per kind (the RBI's
+ * Directions for banks, NBFCs and co-operative banks repeat most topics). Keep the best-ranked copy and record the
+ * other kinds in `alsoIn`, so the answer gets distinct rules instead of eight copies of one.
  */
+function collapseCopies(sorted: SearchResult[], look = 80): SearchResult[] {
+  const head = sorted.slice(0, look);
+  const kept: { r: SearchResult; fp: Set<string> }[] = [];
+  for (const r of head) {
+    const fp = fingerprint(r.chunk.text);
+    const twin = kept.find((k) => k.r.chunk.entity !== r.chunk.entity && overlap(k.fp, fp) >= 0.85);
+    if (twin) {
+      const also = (twin.r.alsoIn ??= []);
+      if (!also.includes(r.chunk.entity)) also.push(r.chunk.entity);
+      continue;
+    }
+    kept.push({ r: { ...r, alsoIn: undefined }, fp });
+  }
+  return [...kept.map((k) => k.r), ...sorted.slice(look)];
+}
+
+export interface SearchOptions {
+  /** List questions: the top K passages plus the best passage from each other Direction. */
+  perDocument?: boolean;
+  /** Only search Directions for these kinds of entity (codes from lib/entities). Empty or missing: all. */
+  entities?: string[];
+  /** Upper limit on passages returned in perDocument mode. */
+  maxResults?: number;
+}
+
+/** Truncates a query vector to the stored length (Gemini embeddings keep their meaning when shortened). */
+function fitVector(vec: number[], dim: number): number[] {
+  return vec.length > dim ? vec.slice(0, dim) : vec;
+}
+
 /**
- * perDocument: return the top K passages plus the best passage from EACH other document.
- * Used for list / "all" questions, where the answer is spread across many Directions.
+ * Hybrid search: vector similarity and BM25 combined by Reciprocal Rank Fusion (RRF), optionally limited to some
+ * kinds of entity. Falls back to BM25 alone when the query cannot be embedded.
  */
 export async function hybridSearch(
   query: string,
   topK: number = 8,
   apiKey?: string,
-  options: { perDocument?: boolean; includeDocs?: string[] } = {}
+  options: SearchOptions = {},
 ): Promise<SearchResult[]> {
-  const { chunks, vectors, norms } = loadSearchIndex();
+  const { chunks, vectors, norms, dim } = loadSearchIndex();
   const bm25 = getBM25Index(chunks);
-  const count = chunks.length;
+  const allowed = options.entities?.length ? new Set(options.entities) : null;
+  const candidates: number[] = [];
+  for (let i = 0; i < chunks.length; i++) if (!allowed || allowed.has(chunks[i].entity)) candidates.push(i);
+  // A kind of entity RegLens has no Directions for yet: nothing to return (never another kind's rules instead).
+  if (!candidates.length) return [];
+  const multiEntity = new Set(candidates.map((i) => chunks[i].entity)).size > 1;
 
-  // 1. Vector Search
+  // 1. Query vector (cached on disk, since embedding calls use free-tier quota)
   let qVec: number[] | null = null;
   const cache = loadQueryCache();
   const normalizedQuery = query.trim().toLowerCase();
-
   if (cache[normalizedQuery]) {
     qVec = cache[normalizedQuery];
   } else {
@@ -285,96 +339,66 @@ export async function hybridSearch(
       try {
         const genAI = new GoogleGenerativeAI(key);
         const embeddingModel = genAI.getGenerativeModel({ model: EMBEDDING_MODEL_NAME });
-
         const embedRes = await embeddingModel.embedContent({
           content: { role: 'user', parts: [{ text: query }] },
-          taskType: TaskType.RETRIEVAL_QUERY
+          taskType: TaskType.RETRIEVAL_QUERY,
         });
-
         qVec = embedRes.embedding.values;
-        saveQueryCache(query, qVec);
+        saveQueryCache(query, fitVector(qVec, dim));
       } catch (err: any) {
         console.warn(`Vector embedding fallback to BM25 (${err.message || 'quota exceeded'}).`);
       }
     }
   }
 
-  // 2. BM25 Search
+  // 2. BM25
   const bm25Scores = bm25.score(query);
 
-  // If vector is available, do Hybrid RRF
-  if (qVec) {
+  let ranked: SearchResult[];
+  if (qVec && qVec.length >= dim) {
+    const q = fitVector(qVec, dim);
     let qNormSq = 0;
-    for (let d = 0; d < VECTOR_DIM; d++) qNormSq += qVec[d] * qVec[d];
+    for (let d = 0; d < dim; d++) qNormSq += q[d] * q[d];
     const qNorm = Math.sqrt(qNormSq) || 1e-9;
 
-    const vectorScores = new Float32Array(count);
-    for (let i = 0; i < count; i++) {
+    const vectorScores = new Map<number, number>();
+    for (const i of candidates) {
       let dot = 0;
-      const offset = i * VECTOR_DIM;
-      for (let d = 0; d < VECTOR_DIM; d++) {
-        dot += qVec[d] * vectors[offset + d];
-      }
-      vectorScores[i] = dot / (qNorm * norms[i]);
+      const offset = i * dim;
+      for (let d = 0; d < dim; d++) dot += q[d] * vectors[offset + d];
+      vectorScores.set(i, dot / (qNorm * norms[i]));
     }
-
-    const vectorRanked = Array.from({ length: count }, (_, i) => i)
-      .sort((a, b) => vectorScores[b] - vectorScores[a]);
-
-    const bm25Ranked = Array.from({ length: count }, (_, i) => i)
-      .sort((a, b) => bm25Scores[b] - bm25Scores[a]);
-
-    const vectorRankMap = new Map<number, number>();
-    const bm25RankMap = new Map<number, number>();
-
-    for (let rank = 0; rank < count; rank++) {
-      vectorRankMap.set(vectorRanked[rank], rank + 1);
-      bm25RankMap.set(bm25Ranked[rank], rank + 1);
-    }
+    const vRank = new Map<number, number>();
+    [...candidates].sort((a, b) => vectorScores.get(b)! - vectorScores.get(a)!).forEach((i, r) => vRank.set(i, r + 1));
+    const bRank = new Map<number, number>();
+    [...candidates].sort((a, b) => bm25Scores[b] - bm25Scores[a]).forEach((i, r) => bRank.set(i, r + 1));
 
     const RRF_K = 60;
-    const combined = Array.from({ length: count }, (_, i) => {
-      const vRank = vectorRankMap.get(i)!;
-      const bRank = bm25RankMap.get(i)!;
-      const rrfScore = (1 / (RRF_K + vRank)) + (1 / (RRF_K + bRank));
-
-      return {
-        chunk: chunks[i],
-        score: rrfScore,
-        vectorScore: vectorScores[i],
-        bm25Score: bm25Scores[i],
-        rank: 0
-      };
-    });
-
-    combined.sort((a, b) => b.score - a.score);
-    const topResults = withIncludedDocs(
-      options.perDocument ? bestPerDocument(combined, topK) : combined.slice(0, topK),
-      combined,
-      options.includeDocs
-    );
-    topResults.forEach((r, idx) => {
-      r.rank = idx + 1;
-    });
-    return topResults;
+    ranked = candidates.map((i) => ({
+      chunk: chunks[i],
+      score: 1 / (RRF_K + vRank.get(i)!) + 1 / (RRF_K + bRank.get(i)!),
+      vectorScore: vectorScores.get(i)!,
+      bm25Score: bm25Scores[i],
+      rank: 0,
+    }));
+  } else {
+    ranked = candidates.map((i) => ({ chunk: chunks[i], score: bm25Scores[i], vectorScore: 0, bm25Score: bm25Scores[i], rank: 0 }));
   }
+  ranked.sort((a, b) => b.score - a.score);
+  if (multiEntity) ranked = collapseCopies(ranked, options.perDocument ? 400 : 80);
 
-  // Fallback to BM25 if vector embedding quota is exceeded
-  const bm25Ranked = Array.from({ length: count }, (_, i) => ({
-    chunk: chunks[i],
-    score: bm25Scores[i],
-    vectorScore: 0,
-    bm25Score: bm25Scores[i],
-    rank: 0
-  })).sort((a, b) => b.score - a.score);
+  let top = options.perDocument ? bestPerDocument(ranked, topK) : ranked.slice(0, topK);
+  if (options.perDocument && options.maxResults) top = top.slice(0, options.maxResults);
+  top.forEach((r, idx) => (r.rank = idx + 1));
+  return top;
+}
 
-  const topResults = withIncludedDocs(
-    options.perDocument ? bestPerDocument(bm25Ranked, topK) : bm25Ranked.slice(0, topK),
-    bm25Ranked,
-    options.includeDocs
-  );
-  topResults.forEach((r, idx) => {
-    r.rank = idx + 1;
-  });
-  return topResults;
+/**
+ * Some Directions are published ahead of the date they take effect (for example commercial banks' new asset
+ * classification and provisioning rules from 1 April 2027), and one set is titled "Forthcoming Instructions".
+ * Returns a note for prompts when a chunk's rules are not in force yet, else ''.
+ */
+export function notInForceNote(chunk: ChunkMetadata, today = new Date().toISOString().slice(0, 10)): string {
+  if (/forthcoming/i.test(chunk.topic)) return 'NOT YET IN FORCE: forthcoming instructions, check each one\'s effective date';
+  return chunk.date > today ? `NOT YET IN FORCE: applies from ${chunk.date}` : '';
 }

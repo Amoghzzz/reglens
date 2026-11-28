@@ -3,9 +3,9 @@ import ChatApp from '../components/reglens/ChatApp';
 import { sans, serif } from './fonts';
 
 export const metadata: Metadata = {
-  title: 'RegLens: RBI rules for NBFCs, with verified citations',
+  title: 'RegLens: check journeys against RBI rules, with verified citations',
   description:
-    'Ask questions about RBI Master Directions for NBFCs. Every answer cites the exact paragraph, and every citation is checked against the source.',
+    'Check a product journey or policy against the RBI Master Directions for banks, NBFCs and other regulated entities. Every point cites the exact paragraph, and every citation is checked against the source.',
 };
 
 export default function Page() {

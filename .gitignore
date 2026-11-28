@@ -52,3 +52,6 @@ data/runtime/**/*.tmp
 
 # Sample pages saved by `npm run sync -- --probe-page --save`
 data/sync/sample-*.html
+
+# local scratch
+_to_delete/

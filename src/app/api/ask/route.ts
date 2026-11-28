@@ -1,7 +1,7 @@
 import type { NextRequest } from 'next/server';
 import { askQuestionStream, type DoneEvent, type HistoryTurn, type SupportResult } from '../../../lib/qa';
 import type { SearchResult } from '../../../lib/search';
-import { sanitizeProfile } from '../../../lib/profile';
+import { ENTITIES } from '../../../lib/entities';
 import { appendJsonl } from '../../../lib/store';
 
 // No route segment config (runtime / dynamic / maxDuration): this project has cacheComponents on,
@@ -35,6 +35,7 @@ function slim(r: SearchResult) {
     vectorScore: r.vectorScore,
     bm25Score: r.bm25Score,
     via: r.via,
+    alsoIn: r.alsoIn,
     chunk: {
       id: c.id,
       document: c.document,
@@ -76,7 +77,10 @@ export async function POST(req: NextRequest) {
   if (question.length > 500) {
     return Response.json({ error: 'Please keep questions under 500 characters.' }, { status: 400 });
   }
-  const profile = sanitizeProfile(body?.profile);
+  const known = new Set(ENTITIES.map((e) => e.code));
+  const entities = Array.isArray(body?.entities)
+    ? body.entities.map(String).filter((c: string) => known.has(c)).slice(0, 4)
+    : undefined;
   const history = cleanHistory(body?.history);
 
   const ip =
@@ -102,7 +106,7 @@ export async function POST(req: NextRequest) {
       let support: SupportResult[] | undefined;
       let error: string | undefined;
       try {
-        for await (const event of askQuestionStream(question, { profile, history })) {
+        for await (const event of askQuestionStream(question, { entities, history })) {
           if (event.type === 'done') {
             done = event;
             send({ ...event, retrievedResults: event.retrievedResults.map(slim) });
@@ -123,7 +127,7 @@ export async function POST(req: NextRequest) {
           at: new Date().toISOString(),
           question,
           standaloneQuestion: done?.standaloneQuestion,
-          profile,
+          entities: done?.entities,
           followUp: history.length > 0,
           searchMode: done?.searchMode,
           searchQuery: done?.searchQuery,

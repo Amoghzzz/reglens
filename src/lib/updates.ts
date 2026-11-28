@@ -1,8 +1,9 @@
-import { listDirections } from './obligations';
+import { listDirections } from './library';
 import { readJson, readProjectJson, writeJson } from './store';
+import { entityFromTitleHead, entityName } from './entities';
 
 /**
- * Update checker: reads the RBI's public Master Directions page and compares each NBFC-family Direction's
+ * Update checker: reads the RBI's public Master Directions page and compares each indexed Direction's
  * latest date with the version RegLens has indexed. It only reports; re-indexing a newer PDF is a manual step.
  */
 
@@ -13,7 +14,7 @@ const MAX_AGE_MS = 12 * 60 * 60 * 1000;
 export interface RbiEntry {
   id: string;
   title: string;
-  entity: string; // NBFC, HFC, CIC, MGC, SPD, NOFHC
+  entity: string; // a code from lib/entities: CB, SFB, UCB, NBFC, HFC, ARC ...
   subject: string; // e.g. "Governance"; empty for single-Direction types such as HFC
   date: string; // ISO: "Updated as on" date if given, else the date heading it is listed under
   dateSource: 'updated' | 'listed';
@@ -39,17 +40,9 @@ export interface UpdateReport {
   ok: boolean;
   error?: string;
   rows: UpdateRow[];
-  notIndexed: RbiEntry[]; // NBFC-family Directions on the RBI site that RegLens does not cover
+  notIndexed: RbiEntry[]; // Directions on the RBI site that RegLens does not cover
 }
 
-const ENTITY_NAMES: [RegExp, string][] = [
-  [/^non[-\s]?banking financial compan(?:y|ies)/i, 'NBFC'],
-  [/^housing finance compan(?:y|ies)/i, 'HFC'],
-  [/^core investment compan(?:y|ies)/i, 'CIC'],
-  [/^mortgage guarantee compan(?:y|ies)/i, 'MGC'],
-  [/^standalone primary dealers?/i, 'SPD'],
-  [/^non[-\s]?operative financial holding compan(?:y|ies)/i, 'NOFHC'],
-];
 
 const MONTHS: Record<string, number> = {
   jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12,
@@ -77,19 +70,19 @@ function decode(html: string): string {
     .trim();
 }
 
-/** Splits "Reserve Bank of India (Non-Banking Financial Companies – Governance) Directions, 2025" into entity and subject. */
+/**
+ * Splits "Reserve Bank of India (Small Finance Banks – Governance) Directions, 2025" into entity and subject. A few
+ * consolidated instructions are titled "Guidelines" instead of "Directions" (for example licensing), so both count.
+ */
 export function classifyTitle(title: string): { entity: string; subject: string } | null {
-  const m = title.match(/\(([^()]*(?:\([^()]*\)[^()]*)*)\)\s*(Supervisory\s+|Master\s+)?Directions?/i);
+  const m = title.match(/\(([^()]*(?:\([^()]*\)[^()]*)*)\)\s*(Supervisory\s+|Master\s+)?(?:Directions?|Guidelines)\b/i);
   if (!m) return null;
   const [head, ...rest] = m[1].split(/\s+[–—-]\s+/);
   const supervisory = /supervisory/i.test(m[2] ?? '');
-  for (const [re, entity] of ENTITY_NAMES) {
-    if (re.test(head.trim())) {
-      const subject = rest.join(' - ').trim();
-      return { entity, subject: supervisory ? `${subject} (Supervisory)`.trim() : subject };
-    }
-  }
-  return null;
+  const entity = entityFromTitleHead(head);
+  if (!entity) return null;
+  const subject = rest.join(' - ').trim();
+  return { entity, subject: supervisory ? `${subject} (Supervisory)`.trim() : subject };
 }
 
 /** Pulls every Master Direction link and its date from the RBI list page. */
@@ -142,7 +135,10 @@ export function similarity(a: string, b: string): number {
 
 /** "Governance Directions for NBFCs (updated …)" style titles: the subject RegLens uses for each Direction. */
 function indexedSubject(entity: string, shortTitle: string): string {
-  return entity === 'NBFC' ? shortTitle : '';
+  // Single-Direction types (HFC, CIC, MGC ...) are titled by the entity itself, so they have no subject.
+  // The same holds for any Direction whose title is just the entity's name (for example Credit Information Companies).
+  if (['HFC', 'CIC', 'MGC', 'SPD', 'NOFHC'].includes(entity)) return '';
+  return similarity(shortTitle, entityName(entity)) >= 0.8 ? '' : shortTitle;
 }
 
 export function compare(entries: RbiEntry[]): Pick<UpdateReport, 'rows' | 'notIndexed'> {
@@ -165,7 +161,7 @@ export function compare(entries: RbiEntry[]): Pick<UpdateReport, 'rows' | 'notIn
           ? subject || e.subject
             ? similarity(subject, e.subject)
             : 1
-          : e.entity === 'NBFC' && d.entity !== 'NBFC'
+          : e.entity === 'NBFC' && ['HFC', 'CIC', 'MGC', 'SPD', 'NOFHC'].includes(d.entity)
             ? similarity(d.shortTitle, e.subject)
             : 0;
       if (score > bestScore || (score === bestScore && best && e.date > best.date)) {
@@ -208,6 +204,39 @@ export async function fetchRbiList(timeoutMs = 25_000): Promise<string> {
   }
 }
 
+/**
+ * The main list page, plus any per-category list pages it links to (BS_ViewMasterDirections.aspx?did=...), in case
+ * the main page shows only some kinds of entity. Returns the HTML of every page that could be read.
+ */
+export async function fetchAllRbiLists(timeoutMs = 45_000, log: (m: string) => void = () => {}): Promise<string[]> {
+  const main = await fetchRbiList(timeoutMs);
+  const pages = [main];
+  const ids = Array.from(new Set(Array.from(main.matchAll(/BS_ViewMasterDirections\.aspx\?did=(\d+)/gi), (m) => m[1])));
+  for (const id of ids) {
+    try {
+      const res = await fetch(`${RBI_LIST_URL}?did=${id}`, { headers: BROWSER_HEADERS, signal: AbortSignal.timeout(timeoutMs) });
+      if (res.ok) pages.push(await res.text());
+      else log(`  list page did=${id}: status ${res.status}`);
+    } catch (err) {
+      log(`  list page did=${id}: ${(err as Error).message}`);
+    }
+    await new Promise((r) => setTimeout(r, 800));
+  }
+  return pages;
+}
+
+/** Parses several list pages and keeps each Direction once (its latest date). */
+export function parseRbiLists(pages: string[]): RbiEntry[] {
+  const byId = new Map<string, RbiEntry>();
+  for (const html of pages) {
+    for (const e of parseRbiList(html)) {
+      const prev = byId.get(e.id);
+      if (!prev || e.date > prev.date) byId.set(e.id, e);
+    }
+  }
+  return Array.from(byId.values());
+}
+
 export const BROWSER_HEADERS = {
   'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36',
   Accept: 'text/html,application/xhtml+xml,application/pdf',
@@ -220,7 +249,7 @@ export async function checkForUpdates(refresh = false): Promise<UpdateReport> {
 
   try {
     const entries = parseRbiList(await fetchRbiList());
-    if (!entries.length) throw new Error('Could not find any NBFC Master Directions on the RBI page. Its layout may have changed.');
+    if (!entries.length) throw new Error('Could not find any Master Directions on the RBI page. Its layout may have changed.');
     const report: UpdateReport = { checkedAt: new Date().toISOString(), ok: true, ...compare(entries) };
     writeJson(CACHE, report);
     return report;

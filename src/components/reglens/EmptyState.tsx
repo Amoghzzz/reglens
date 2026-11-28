@@ -6,7 +6,7 @@ import s from './reglens.module.css';
 import { EXAMPLES, TOPICS } from './directions';
 import { cx, formatDate } from './format';
 import { useDirections } from './tools';
-import { directionType } from '../../lib/profile';
+import { ENTITIES } from '../../lib/entities';
 import { ArrowIcon, BookIcon, ChevronIcon, SealIcon, ShieldIcon } from './icons';
 import UpdateCheck from './UpdateCheck';
 
@@ -21,8 +21,10 @@ export default function EmptyState({ input, setInput, onAsk, busy }: Props) {
   const [showCoverage, setShowCoverage] = useState(false);
   // The live list from the search index, so Directions added by the RBI sync show up here too.
   const { directions } = useDirections();
-  const core = directions.filter((d) => !directionType(d.document));
-  const typed = directions.filter((d) => directionType(d.document));
+  // Group the Directions by kind of entity, in the order of ENTITIES (banks, co-operative banks, NBFCs, others).
+  const groups = ENTITIES.map((e) => ({ entity: e, items: directions.filter((d) => d.entity === e.code) })).filter(
+    (g) => g.items.length,
+  );
   const latest = directions.reduce((m, d) => (d.date > m ? d.date : m), '');
 
   const submit = (e: FormEvent) => {
@@ -39,10 +41,10 @@ export default function EmptyState({ input, setInput, onAsk, busy }: Props) {
   return (
     <div className={s.hero}>
       <div className={s.heroInner}>
-        <h1 className={s.heroTitle}>Ask anything about RBI rules for NBFCs</h1>
+        <h1 className={s.heroTitle}>Ask anything about RBI rules</h1>
         <p className={s.heroLede}>
-          Plain-English answers from the RBI&apos;s Master Directions, with every claim linked to the exact paragraph
-          it came from.
+          Plain-English answers from the RBI&apos;s Master Directions for banks, NBFCs, co-operative banks and other
+          regulated entities, with every claim linked to the exact paragraph it came from.
         </p>
 
         <form className={s.searchBox} onSubmit={submit}>
@@ -108,7 +110,8 @@ export default function EmptyState({ input, setInput, onAsk, busy }: Props) {
             aria-expanded={showCoverage}
           >
             <span>
-              <strong>{directions.length ? `${directions.length} Master Directions` : 'RBI Master Directions'}</strong> for NBFCs
+              <strong>{directions.length ? `${directions.length} Master Directions` : 'RBI Master Directions'}</strong>
+              {groups.length ? ` for ${groups.length} kind${groups.length === 1 ? '' : 's'} of regulated entity` : ''}
               {latest ? `, latest version ${formatDate(latest)}` : ''}
             </span>
             <span className={s.coverageAction}>
@@ -118,28 +121,21 @@ export default function EmptyState({ input, setInput, onAsk, busy }: Props) {
           </button>
           {showCoverage && (
             <div className={s.coverageBody}>
-              <div>
-                <h2 className={s.coverageGroup}>Rules for all NBFCs</h2>
-                <ul className={s.coverageList}>
-                  {core.map((d) => (
-                    <li key={d.document} className={s.coverageItem}>
-                      <span>{d.shortTitle}</span>
-                      <span className={s.coverageDate}>{formatDate(d.date)}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h2 className={s.coverageGroup}>Specific types of NBFC</h2>
-                <ul className={s.coverageList}>
-                  {typed.map((d) => (
-                    <li key={d.document} className={s.coverageItem}>
-                      <span>{d.shortTitle}</span>
-                      <span className={s.coverageDate}>{formatDate(d.date)}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {groups.map(({ entity, items }) => (
+                <div key={entity.code}>
+                  <h2 className={s.coverageGroup}>
+                    {entity.name} ({items.length})
+                  </h2>
+                  <ul className={s.coverageList}>
+                    {items.map((d) => (
+                      <li key={d.document} className={s.coverageItem}>
+                        <span>{d.shortTitle.replace(/\s+for\s+.*$/i, '')}</span>
+                        <span className={s.coverageDate}>{formatDate(d.date)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
               <UpdateCheck />
             </div>
           )}

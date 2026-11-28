@@ -1,5 +1,7 @@
 import fs from 'fs';
 import path from 'path';
+import crypto from 'crypto';
+import { titleSuffixFor } from '../src/lib/entities';
 import dotenv from 'dotenv';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { EMBEDDING_MODEL_NAME, getEmbeddingModel } from '../src/lib/embeddings';
@@ -85,7 +87,8 @@ export function formatReadableTitle(filename: string): string {
   const isUpdated = dateStr !== '2025-11-28';
   const dateLabel = isUpdated ? `updated ${formattedDate}` : `published ${formattedDate}`;
 
-  return `${regulator} ${topic} Directions for ${entity}s (${dateLabel})`;
+  // NBFC-family titles keep their original form ("for NBFCs", "for HFCs") so their embeddings stay valid.
+  return `${regulator} ${topic} Directions for ${titleSuffixFor(entity)} (${dateLabel})`;
 }
 
 export function isFootnote(line: string): Footnote | null {
@@ -422,24 +425,40 @@ export function saveIndexAtomically(outputPath: string, chunks: DocumentChunk[])
   fs.renameSync(tempPath, outputPath);
 }
 
-const VECTOR_DIM = 3072;
+/**
+ * Length of the vectors the app searches. Gemini embeddings are trained so that their first 768 numbers keep most of
+ * the meaning (the app normalises them), which keeps data/vectors.bin about a quarter of the size: this matters once
+ * every kind of regulated entity is indexed (several thousand chunks). Older 3072-long embeddings are shortened.
+ */
+export const SEARCH_DIM = 768;
+
+/** Short fingerprint of the text a chunk was embedded from, so an unchanged chunk can reuse its embedding. */
+export function embedHash(text: string): string {
+  return crypto.createHash('sha1').update(text).digest('hex').slice(0, 16);
+}
+
+function fit(vec: number[]): number[] {
+  return vec.length > SEARCH_DIM ? vec.slice(0, SEARCH_DIM) : vec;
+}
 
 /** Embeddings from the committed search files (data/chunks.json + data/vectors.bin), keyed by chunk id. */
-export function loadCommittedEmbeddings(dataDir: string): Map<string, { text: string; embedding: number[] }> {
-  const out = new Map<string, { text: string; embedding: number[] }>();
+export function loadCommittedEmbeddings(dataDir: string): Map<string, { hash: string; embedding: number[] }> {
+  const out = new Map<string, { hash: string; embedding: number[] }>();
   const chunksPath = path.join(dataDir, 'chunks.json');
   const vectorsPath = path.join(dataDir, 'vectors.bin');
   if (!fs.existsSync(chunksPath) || !fs.existsSync(vectorsPath)) return out;
   try {
-    const chunks: { id: string; textToEmbed: string }[] = JSON.parse(fs.readFileSync(chunksPath, 'utf8'));
+    const chunks: { id: string; textToEmbed?: string; embedHash?: string }[] = JSON.parse(fs.readFileSync(chunksPath, 'utf8'));
     const buf = fs.readFileSync(vectorsPath);
     const vectors = new Float32Array(buf.buffer, buf.byteOffset, buf.byteLength / 4);
-    if (vectors.length !== chunks.length * VECTOR_DIM) {
+    if (!chunks.length || vectors.length % chunks.length !== 0) {
       console.warn('data/vectors.bin does not match data/chunks.json; ignoring it.');
       return out;
     }
+    const dim = vectors.length / chunks.length;
     chunks.forEach((c, i) => {
-      out.set(c.id, { text: c.textToEmbed, embedding: Array.from(vectors.subarray(i * VECTOR_DIM, (i + 1) * VECTOR_DIM)) });
+      const hash = c.embedHash ?? (c.textToEmbed ? embedHash(c.textToEmbed) : '');
+      out.set(c.id, { hash, embedding: fit(Array.from(vectors.subarray(i * dim, (i + 1) * dim))) });
     });
   } catch (e) {
     console.warn('Could not read the committed search files:', e);
@@ -448,15 +467,24 @@ export function loadCommittedEmbeddings(dataDir: string): Map<string, { text: st
 }
 
 /** Writes the files the app searches: chunk text and metadata (chunks.json) and the embeddings (vectors.bin). */
-export function writeSearchFiles(dataDir: string, chunks: DocumentChunk[]) {
-  const done = chunks.filter((c) => Array.isArray(c.embedding) && c.embedding.length === VECTOR_DIM);
-  if (done.length !== chunks.length) {
-    console.warn(`Not writing search files: ${chunks.length - done.length} chunks have no embedding yet.`);
-    return;
+export function writeSearchFiles(dataDir: string, all: DocumentChunk[], opts: { partial?: boolean } = {}) {
+  const has = (c: DocumentChunk) => Array.isArray(c.embedding) && c.embedding.length >= SEARCH_DIM;
+  let chunks = all;
+  if (all.some((c) => !has(c))) {
+    if (!opts.partial) {
+      console.warn(`Not writing search files: ${all.filter((c) => !has(c)).length} chunks have no embedding yet.`);
+      return;
+    }
+    // Only documents whose every chunk is embedded; the rest join on a later run.
+    const incomplete = new Set(all.filter((c) => !has(c)).map((c) => c.document));
+    chunks = all.filter((c) => !incomplete.has(c.document));
+    const docs = new Set(chunks.map((c) => c.document)).size;
+    console.log(`Writing search files with the ${docs} documents embedded so far (${incomplete.size} still to do).`);
   }
-  const vectors = new Float32Array(chunks.length * VECTOR_DIM);
-  chunks.forEach((c, i) => vectors.set(c.embedding!, i * VECTOR_DIM));
-  const meta = chunks.map(({ embedding, ...rest }) => rest);
+  const vectors = new Float32Array(chunks.length * SEARCH_DIM);
+  chunks.forEach((c, i) => vectors.set(fit(c.embedding!), i * SEARCH_DIM));
+  // The app never needs the embedded text (contextLine + text), only a fingerprint of it for the next ingest.
+  const meta = chunks.map(({ embedding, textToEmbed, ...rest }) => ({ ...rest, embedHash: embedHash(textToEmbed) }));
   const chunksPath = path.join(dataDir, 'chunks.json');
   const vectorsPath = path.join(dataDir, 'vectors.bin');
   fs.writeFileSync(`${chunksPath}.tmp`, JSON.stringify(meta), 'utf8');
@@ -519,10 +547,13 @@ export function printRandomChunks(chunks: DocumentChunk[], count = 3) {
   });
 }
 
+/** Pause between batches. Grows after each rate-limit refusal so the run settles under the per-minute limit. */
+let batchPauseMs = 400;
+
 export async function embedBatchWithRetry(
   model: any,
   texts: string[],
-  maxRetries = 5
+  maxRetries = 10
 ): Promise<{ embeddings?: number[][]; dailyQuotaExceeded?: boolean; error?: any }> {
   let attempt = 0;
   while (true) {
@@ -535,34 +566,29 @@ export async function embedBatchWithRetry(
       return { embeddings: res.embeddings.map((e: any) => e.values) };
     } catch (error: any) {
       attempt++;
-      const msg = (error?.message || '').toLowerCase();
-      const isDailyQuota =
-        msg.includes('daily') ||
-        msg.includes('per-day') ||
-        msg.includes('quota exceeded for quota metric') ||
-        msg.includes('generatecontent requests per day');
-
-      if (isDailyQuota) {
-        return { dailyQuotaExceeded: true, error };
-      }
-
+      const raw = String(error?.message || '');
+      const msg = raw.toLowerCase();
       const isRateLimit =
-        error?.status === 429 ||
-        msg.includes('429') ||
-        msg.includes('resource_exhausted') ||
-        msg.includes('rate limit');
+        error?.status === 429 || msg.includes('429') || msg.includes('resource_exhausted') || msg.includes('rate limit') || msg.includes('quota');
+      if (!isRateLimit) throw error;
 
-      if (isRateLimit && attempt <= maxRetries) {
-        const waitTimeSec = Math.min(Math.pow(2, attempt) * 5, 60);
-        console.warn(
-          `\n[Gemini Rate Limit] 429 received. Backing off for ${waitTimeSec}s before retrying (Attempt ${attempt}/${maxRetries})...`
-        );
-        await new Promise(resolve => setTimeout(resolve, waitTimeSec * 1000));
-      } else if (isRateLimit && attempt > maxRetries) {
+      // Only the daily allowance ends the run; per-minute limits pass if we wait.
+      if (/per ?day|perday|daily/i.test(raw)) {
+        console.warn(`\n[Gemini] Daily limit: ${raw.slice(0, 240)}`);
         return { dailyQuotaExceeded: true, error };
-      } else {
-        throw error;
       }
+      if (attempt > maxRetries) {
+        console.warn(`\n[Gemini] Still refused after ${maxRetries} waits: ${raw.slice(0, 240)}`);
+        return { dailyQuotaExceeded: true, error };
+      }
+      // Wait at least a full minute (the per-minute window), or longer if Gemini says so.
+      const hinted = Number(raw.match(/retry in ([\d.]+)s/i)?.[1] ?? raw.match(/"retryDelay":"(\d+)s"/)?.[1] ?? 0);
+      const waitTimeSec = Math.max(60, Math.ceil(hinted) + 2);
+      batchPauseMs = Math.min(batchPauseMs + 2000, 15000);
+      console.warn(
+        `\n[Gemini Rate Limit] 429 received. Waiting ${waitTimeSec}s before retrying (attempt ${attempt}/${maxRetries}); pausing ${(batchPauseMs / 1000).toFixed(1)}s between batches from now on.`
+      );
+      await new Promise(resolve => setTimeout(resolve, waitTimeSec * 1000));
     }
   }
 }
@@ -593,12 +619,15 @@ async function main() {
   const planOnly = process.argv.includes('--plan');
   const fromCommitted = process.argv.includes('--from-committed') || planOnly;
   const existingEmbeddingsMap = new Map<string, number[]>();
+  // chunk id -> fingerprint of the text its stored embedding was made from
+  const seededText = new Map<string, string>();
   if (!fromCommitted && fs.existsSync(outputPath)) {
     try {
       const existingData: DocumentChunk[] = JSON.parse(fs.readFileSync(outputPath, 'utf8'));
       for (const item of existingData) {
         if (item.id && Array.isArray(item.embedding) && item.embedding.length > 0) {
-          existingEmbeddingsMap.set(item.id, item.embedding);
+          existingEmbeddingsMap.set(item.id, fit(item.embedding));
+          if (item.textToEmbed) seededText.set(item.id, embedHash(item.textToEmbed));
         }
       }
       if (existingEmbeddingsMap.size > 0) {
@@ -611,14 +640,19 @@ async function main() {
 
   // 1b. No index.json (for example in the scheduled GitHub run): reuse the embeddings in the committed search
   // files, but only for chunks whose text is unchanged, so only new or changed documents use embedding quota.
-  const seededText = new Map<string, string>();
-  if (existingEmbeddingsMap.size === 0) {
+  // Also fill in from them any chunk data/index.json lacks (for example Directions the weekly sync added and embedded
+  // in GitHub Actions), so those are not embedded a second time.
+  {
+    const before = existingEmbeddingsMap.size;
     const seeded = loadCommittedEmbeddings(dataDir);
-    for (const [id, { text, embedding }] of seeded) {
+    for (const [id, { hash, embedding }] of seeded) {
+      if (existingEmbeddingsMap.has(id)) continue;
       existingEmbeddingsMap.set(id, embedding);
-      seededText.set(id, text);
+      if (hash) seededText.set(id, hash);
     }
-    if (seeded.size > 0) console.log(`Reusing ${seeded.size} embeddings from data/chunks.json and data/vectors.bin.\n`);
+    const seededCount = existingEmbeddingsMap.size - before;
+    const seeded_ = { size: seededCount };
+    if (seeded_.size > 0) console.log(`Reusing ${seeded_.size} embeddings from data/chunks.json and data/vectors.bin.\n`);
   }
 
   // 2. Read and parse PDFs with continuous text across pages
@@ -651,8 +685,9 @@ async function main() {
 
     // Restore existing embeddings if resuming
     for (const chunk of docChunks) {
+      // Reuse an embedding only if the chunk's text is unchanged (a re-chunked or updated Direction is re-embedded).
       const seededFor = seededText.get(chunk.id);
-      if (existingEmbeddingsMap.has(chunk.id) && (seededFor === undefined || seededFor === chunk.textToEmbed)) {
+      if (existingEmbeddingsMap.has(chunk.id) && (seededFor === undefined || seededFor === embedHash(chunk.textToEmbed))) {
         chunk.embedding = existingEmbeddingsMap.get(chunk.id);
       }
     }
@@ -661,7 +696,13 @@ async function main() {
   }
 
   const completedChunks = allChunks.filter(c => Array.isArray(c.embedding) && c.embedding.length > 0);
-  const pendingChunks = allChunks.filter(c => !Array.isArray(c.embedding) || c.embedding.length === 0);
+  // Embed whole documents in priority order (the kinds of entity people ask about most first), so that when the
+  // daily quota stops a run, the documents finished so far can already go into the search files.
+  const ORDER = ['NBFC', 'HFC', 'CIC', 'MGC', 'SPD', 'NOFHC', 'CB', 'SFB', 'UCB', 'PB', 'RRB', 'RCB', 'LAB', 'AIFI', 'ARC', 'CICO'];
+  const rank = (e: string) => (ORDER.indexOf(e) < 0 ? ORDER.length : ORDER.indexOf(e));
+  const pendingChunks = allChunks
+    .filter(c => !Array.isArray(c.embedding) || c.embedding.length === 0)
+    .sort((a, b) => rank(a.entity) - rank(b.entity) || a.document.localeCompare(b.document));
   const spanningChunks = allChunks.filter(c => c.spansPages);
 
   console.log(`\n===============================================================`);
@@ -730,14 +771,15 @@ async function main() {
       console.warn(`  You can resume anytime by re-running: npm run ingest`);
       console.warn(`===============================================================\n`);
       saveIndexAtomically(outputPath, allChunks);
-      printRandomChunks(allChunks, 3);
+      // Locally, put every fully embedded document into the search files now, so the app can use them.
       // In the scheduled run, a half-built index must not be committed, so fail the job instead.
+      if (!process.env.CI) writeSearchFiles(dataDir, allChunks, { partial: true });
       process.exit(process.env.CI ? 2 : 0);
     }
 
     if (result.embeddings) {
       for (let j = 0; j < batch.length; j++) {
-        batch[j].embedding = result.embeddings[j];
+        batch[j].embedding = fit(result.embeddings[j]);
       }
     }
 
@@ -750,8 +792,8 @@ async function main() {
       `\r[Batch ${batchCount}/${totalBatches}] Progress: ${nowEmbedded}/${allChunks.length} chunks (${pct}%) saved to index.json`
     );
 
-    // Rate-limiting delay between requests (400ms)
-    await new Promise(resolve => setTimeout(resolve, 400));
+    // Pause between requests (grows after rate-limit refusals; see embedBatchWithRetry)
+    await new Promise(resolve => setTimeout(resolve, batchPauseMs));
   }
 
   console.log(`\n\n✓ All embeddings successfully generated with ${EMBEDDING_MODEL_NAME}!`);
@@ -771,7 +813,7 @@ async function main() {
   console.log(`  Pages Processed     : ${totalPagesProcessed}`);
   console.log(`  Chunks Generated    : ${allChunks.length}`);
   console.log(`  Time Taken          : ${timeTakenStr}`);
-  console.log(`  Embedding Model     : ${EMBEDDING_MODEL_NAME} (dimension: ${allChunks[0]?.embedding?.length || 3072})`);
+  console.log(`  Embedding Model     : ${EMBEDDING_MODEL_NAME} (stored dimension: ${SEARCH_DIM})`);
   console.log(`  Index Saved To      : data/index.json (${sizeMb} MB)`);
   console.log(`===============================================================\n`);
 

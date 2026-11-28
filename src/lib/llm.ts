@@ -1,4 +1,4 @@
-import { GoogleGenerativeAI } from '@google/generative-ai';
+import { GoogleGenerativeAI, type Part } from '@google/generative-ai';
 
 /**
  * Shared Gemini helpers.
@@ -14,7 +14,7 @@ export const FALLBACK_MODEL_NAME = 'gemini-2.5-flash';
 
 /**
  * Free-tier budget: Flash allows about 20 requests a day, Flash-Lite about 500. So Flash writes the answer and
- * Flash-Lite does the helper work (rewriting questions, checking claims, extracting checklists). If a model is out
+ * Flash-Lite does the helper work (rewriting questions, checking claims, splitting journeys into steps). If a model is out
  * of quota the call moves down the chain. REGLENS_MODEL forces one model first for everything (the eval uses it so
  * every question is answered by the same model).
  */
@@ -121,7 +121,7 @@ export async function withFallbacks<T>(
 
 /** One-shot text generation with fallbacks. Returns the text and the model that produced it. */
 export async function generateText(
-  prompt: string,
+  prompt: string | (string | Part)[],
   opts: { apiKey?: string; thinking?: ThinkingLevel; json?: boolean; maxOutputTokens?: number; role?: ModelRole } = {},
 ): Promise<{ text: string; model: string; finishReason?: string }> {
   const genAI = new GoogleGenerativeAI(getKey(opts.apiKey));
@@ -139,7 +139,7 @@ export async function generateText(
 
 /** Generates JSON and parses it, tolerating code fences or stray text around the JSON. */
 export async function generateJson<T>(
-  prompt: string,
+  prompt: string | (string | Part)[],
   opts: { apiKey?: string; thinking?: ThinkingLevel; maxOutputTokens?: number; role?: ModelRole } = {},
 ): Promise<{ data: T; model: string }> {
   const { text, model } = await generateText(prompt, { ...opts, json: true });

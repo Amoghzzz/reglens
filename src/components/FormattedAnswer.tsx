@@ -54,7 +54,7 @@ export function FormattedAnswer({
                 Not found in the indexed RBI NBFC Directions
               </h4>
               <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
-                The indexed 35 RBI Master Directions for Non-Banking Financial Companies do not contain regulatory provisions answering this query. RegLens only answers from the regulatory documents in the index.
+                The indexed RBI Master Directions do not contain regulatory provisions answering this query. RegLens only answers from the regulatory documents in the index.
               </p>
               <div className="pt-2">
                 <span className="inline-block rounded-md bg-zinc-200/60 dark:bg-zinc-800/60 px-2 py-0.5 text-[11px] font-medium text-zinc-600 dark:text-zinc-400">

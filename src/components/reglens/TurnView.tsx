@@ -22,6 +22,7 @@ import {
   pageSuffix,
 } from './format';
 import { EXAMPLES } from './directions';
+import { entityName, entityShort } from '../../lib/entities';
 import { BookIcon, CautionIcon, CheckIcon, ChevronIcon, CopyIcon, FlagIcon, PrintIcon, SealIcon, SparkIcon, ThumbIcon } from './icons';
 
 interface Props {
@@ -33,6 +34,9 @@ interface Props {
 export default function TurnView({ turn, onOpen, onAsk }: Props) {
   const [active, setActive] = useState<number | null>(null);
   const done = turn.status === 'done';
+  const forLabel = turn.entities?.length ? turn.entities.map(entityName).join(', ') : '';
+  // The question named no kind of entity and the rules came from several kinds' Directions: offer to narrow it.
+  const narrowTo = !turn.entities?.length && (turn.entitiesCovered?.length ?? 0) > 1 ? turn.entitiesCovered! : [];
   const full = turn.answer.replace(LEGAL_NOTICE, '').trim();
   // While streaming, hide a citation that has started but not finished ("[RBI Credit Fac...").
   const partial = done ? full : full.replace(/\[[^\]\n]*$/, '').trimEnd();
@@ -118,7 +122,6 @@ export default function TurnView({ turn, onOpen, onAsk }: Props) {
           )}
         >
           {renderLine(block.lines[0])}
-          {block.section === 'applies' && turn.profileLabel && <span className={s.subheadNote}> ({turn.profileLabel})</span>}
         </h3>
       );
     }
@@ -185,14 +188,14 @@ export default function TurnView({ turn, onOpen, onAsk }: Props) {
   return (
     <section className={s.turn} aria-busy={turn.status === 'streaming'}>
       <h2 className={s.question}>{turn.question}</h2>
-      {(turn.isFollowUp || turn.profileLabel) && (
+      {(turn.isFollowUp || forLabel) && (
         <p className={s.context}>
           {turn.isFollowUp && turn.standaloneQuestion && turn.standaloneQuestion !== turn.question && (
             <span>
               Follow-up, read as: <q>{turn.standaloneQuestion}</q>
             </span>
           )}
-          {turn.profileLabel && <span className={s.contextProfile}>Answered for: {turn.profileLabel}</span>}
+          {forLabel && <span className={s.contextProfile}>Rules for: {forLabel}</span>}
         </p>
       )}
 
@@ -305,6 +308,24 @@ export default function TurnView({ turn, onOpen, onAsk }: Props) {
         </div>
       )}
 
+      {done && !turn.isNotFound && narrowTo.length > 0 && (
+        <div className={s.narrow}>
+          <p className={s.narrowLabel}>These rules come from the Directions for several kinds of entity. Ask for one:</p>
+          <div className={s.filterRow}>
+            {narrowTo.slice(0, 8).map((code) => (
+              <button
+                key={code}
+                type="button"
+                className={s.filterChip}
+                onClick={() => onAsk(`${turn.standaloneQuestion || turn.question} (for ${entityName(code)})`)}
+              >
+                {entityShort(code)}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* How the answer was found */}
       {done && turn.results.length > 0 && turn.notFoundReason !== 'off_topic' && (
         <details className={s.trace}>
@@ -326,7 +347,9 @@ export default function TurnView({ turn, onOpen, onAsk }: Props) {
                         {paraRange(r.chunk) || 'Introduction'}, {pageLabel(r.chunk.pageRange)}
                         {used && <span className={s.traceUsed}>, cited in the answer</span>}
                         {r.via === 'crossref' && <span className={s.traceVia}>, followed from a cross-reference</span>}
-                        {r.via === 'profile' && <span className={s.traceVia}>, from your type of NBFC</span>}
+                        {r.alsoIn?.length ? (
+                          <span className={s.traceVia}>, same text for {r.alsoIn.map(entityShort).join(', ')}</span>
+                        ) : null}
                       </span>
                     </span>
                     <span className={s.traceMeter}>
@@ -363,16 +386,24 @@ export default function TurnView({ turn, onOpen, onAsk }: Props) {
 
 function NotFound({ turn, onAsk }: { turn: Turn; onAsk: (q: string) => void }) {
   const offTopic = turn.notFoundReason === 'off_topic';
+  // Asked about a kind of entity whose Directions are not indexed yet (no passages were searched at all).
+  const notIndexed = !offTopic && !!turn.entities?.length && turn.results.length === 0;
   const suggestions = EXAMPLES.slice(0, 3);
   return (
     <div className={s.notice}>
       <p className={s.noticeTitle}>
-        {offTopic ? 'RegLens only answers questions about RBI rules for NBFCs' : "This isn't covered in the Directions RegLens has read"}
+        {offTopic
+          ? 'RegLens only answers questions about RBI rules'
+          : notIndexed
+            ? `RegLens hasn't indexed the Directions for ${turn.entities!.map(entityName).join(' and ')} yet`
+            : "This isn't covered in the Directions RegLens has read"}
       </p>
       <p className={s.noticeBody}>
         {offTopic
-          ? "This question looks like it's about something else, so RegLens hasn't tried to answer it. It's built for one job: finding what the RBI's Master Directions say about NBFCs, and showing you exactly where they say it."
-          : 'RegLens searched all the RBI Master Directions for NBFCs it covers and found nothing that answers this, so it won\u2019t guess. The answer may be in other RBI documents, such as circulars or monetary policy announcements, which RegLens doesn\u2019t cover yet.'}
+          ? "This question looks like it's about something else, so RegLens hasn't tried to answer it. It's built for one job: finding what the RBI's Master Directions say, and showing you exactly where they say it."
+          : notIndexed
+            ? 'RegLens answers only from the official text, and it does not have the Master Directions for this kind of entity yet. It will not answer from another kind of entity\u2019s rules, since they can differ.'
+            : 'RegLens searched the RBI Master Directions it covers and found nothing that answers this, so it won\u2019t guess. The answer may be in other RBI documents, such as circulars or monetary policy announcements, which RegLens doesn\u2019t cover yet.'}
       </p>
       <p className={s.noticeSub}>{offTopic ? 'Questions RegLens can answer' : 'Questions the Directions do answer'}</p>
       <ul className={s.suggestions}>
@@ -428,7 +459,7 @@ function AnswerActions({ turn }: { turn: Turn }) {
         <button
           type="button"
           className={s.actionButton}
-          onClick={() => setPopupBlocked(!printMemo(turn, turn.profileLabel))}
+          onClick={() => setPopupBlocked(!printMemo(turn, turn.entities?.map(entityName).join(', ')))}
         >
           <PrintIcon />
           Save as PDF memo

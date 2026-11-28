@@ -214,7 +214,7 @@ export function ChatInterface() {
                 </span>
               </div>
               <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                Answers from 35 RBI Master Directions for NBFCs (updated to Oct 2026). Information only, not legal advice.
+                Answers from the RBI Master Directions for every kind of regulated entity. Information only, not legal advice.
               </p>
             </div>
           </div>
@@ -249,7 +249,7 @@ export function ChatInterface() {
                   RBI Master Directions Compliance Assistant
                 </h2>
                 <p className="text-sm text-zinc-500 dark:text-zinc-400 max-w-lg mx-auto">
-                  Ask specific questions about exposure limits, gold loans, liquidity, capital adequacy, or governance across all 35 RBI Master Directions for NBFCs.
+                  Ask specific questions about exposure limits, gold loans, liquidity, capital adequacy, or governance across the RBI Master Directions for banks, co-operative banks, NBFCs and other regulated entities.
                 </p>
               </div>
 
@@ -373,7 +373,7 @@ export function ChatInterface() {
 
           <div className="flex items-center justify-between text-[11px] text-zinc-400 px-1">
             <span>Press Enter to send, Shift + Enter for new line</span>
-            <span>Grounding: 35 RBI Master Directions • Rate limit: 10/hr</span>
+            <span>Grounding: RBI Master Directions • Rate limit: 20/hr</span>
           </div>
         </div>
       </footer>

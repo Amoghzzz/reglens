@@ -1,7 +1,6 @@
 import { askQuestion, type QAResult } from './qa';
 import { quotaInfo, sleep } from './llm';
 import { readJson, readProjectJson, writeJson } from './store';
-import { sanitizeProfile, type Profile } from './profile';
 
 /**
  * Evaluation: runs the test questions in data/eval/questions.json through the full pipeline and scores
@@ -21,7 +20,8 @@ export interface EvalQuestion {
   expectedParas?: string[];
   minDirectionsCited?: number;
   expectNotFound?: boolean;
-  profile?: Partial<Profile>;
+  /** Kinds of entity to answer for (codes from lib/entities), as if chosen in the app. */
+  entities?: string[];
 }
 
 export interface EvalResult {
@@ -151,7 +151,7 @@ export async function runEvaluation(opts: { only?: string[]; fresh?: boolean; on
       let r;
       for (let attempt = 0; ; attempt++) {
         try {
-          r = await askQuestion(q.question, { profile: q.profile ? sanitizeProfile(q.profile) : undefined, skipCache: true });
+          r = await askQuestion(q.question, { entities: q.entities, skipCache: true });
           break;
         } catch (err) {
           const quota = quotaInfo(err);

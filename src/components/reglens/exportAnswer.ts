@@ -47,7 +47,7 @@ export function answerAsText(turn: Turn): string {
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /** Opens a clean, print-ready memo in a new window and starts the browser's Print / Save as PDF dialog. */
-export function printMemo(turn: Turn, profileLabel?: string): boolean {
+export function printMemo(turn: Turn, forLabel?: string): boolean {
   const { blocks, notes, lineText } = prepare(turn);
   const body = blocks
     .map((b) => {
@@ -84,8 +84,8 @@ export function printMemo(turn: Turn, profileLabel?: string): boolean {
   .muted { color: #6b7685; } .warn { color: #b45309; font-weight: 600; font-family: system-ui, sans-serif; font-size: 9pt; }
   footer { margin-top: 24px; border-top: 1px solid #ddd; padding-top: 8px; font: 8.5pt system-ui, sans-serif; color: #6b7685; }
 </style></head><body>
-<header><div class="brand">RegLens · RBI Master Directions for NBFCs</div>
-<div class="meta">Prepared ${esc(date)}${profileLabel ? ` · For: ${esc(profileLabel)}` : ''}</div>
+<header><div class="brand">RegLens · RBI Master Directions</div>
+<div class="meta">Prepared ${esc(date)}${forLabel ? ` · For: ${esc(forLabel)}` : ''}</div>
 <h1>${esc(turn.question)}</h1></header>
 ${body}
 ${notes.length ? `<h2>Sources</h2><ol class="sources">${sources}</ol>` : ''}

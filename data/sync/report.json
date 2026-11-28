@@ -1,77 +1,3832 @@
 {
-  "at": "2026-11-09T17:35:07.614Z",
+  "at": "2026-11-14T14:34:13.808Z",
   "dryRun": false,
   "actions": [
     {
       "kind": "added",
       "entry": {
-        "id": "13589",
-        "title": "Reserve Bank of India (Non-Banking Financial Companies - Internal Audit Function) Directions, 2026",
-        "entity": "NBFC",
-        "subject": "Internal Audit Function",
-        "date": "2026-07-31",
+        "id": "13271",
+        "title": "Reserve Bank of India (Commercial Banks - Internal Ombudsman) Directions, 2026",
+        "entity": "CB",
+        "subject": "Internal Ombudsman",
+        "date": "2026-01-14",
         "dateSource": "listed",
-        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13589",
-        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/464MD4F5E2EE83BB848DFB6B3475F8B91F45B.PDF"
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13271",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/380MD14012026DAD56B73DC944F02AEA4530EC779AD7F.PDF"
       },
-      "file": "RBI_NBFC_InternalAuditFunction_2026-07-31.txt"
+      "file": "RBI_CB_InternalOmbudsman_2026-01-14.txt"
     },
     {
       "kind": "added",
       "entry": {
-        "id": "13590",
-        "title": "Reserve Bank of India (Non-Banking Financial Companies – Fraud Risk Management) Directions, 2026",
-        "entity": "NBFC",
+        "id": "13272",
+        "title": "Reserve Bank of India (Small Finance Banks - Internal Ombudsman) Directions, 2026",
+        "entity": "SFB",
+        "subject": "Internal Ombudsman",
+        "date": "2026-01-14",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13272",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/381MD140120267212A1D4EF8349448E9416EF8F2D19B5.PDF"
+      },
+      "file": "RBI_SFB_InternalOmbudsman_2026-01-14.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13273",
+        "title": "Reserve Bank of India (Payments Banks - Internal Ombudsman) Directions, 2026",
+        "entity": "PB",
+        "subject": "Internal Ombudsman",
+        "date": "2026-01-14",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13273",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NOT3821EAEF90E037B4061A91775A5525510C3.PDF"
+      },
+      "file": "RBI_PB_InternalOmbudsman_2026-01-14.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13276",
+        "title": "Reserve Bank of India (Credit Information Companies - Internal Ombudsman) Directions, 2026",
+        "entity": "CICO",
+        "subject": "Internal Ombudsman",
+        "date": "2026-01-14",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13276",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NOT38578CF3B232A694DBEAB2A9CE71848DCA1.PDF"
+      },
+      "file": "RBI_CICO_InternalOmbudsman_2026-01-14.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13729",
+        "title": "Reserve Bank of India (Commercial Banks – Credit Valuation Adjustment Framework) Directions, 2026",
+        "entity": "CB",
+        "subject": "Credit Valuation Adjustment Framework",
+        "date": "2026-10-07",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13729",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/474MD4DC544D5A93B4A8CA3ECBF1AD165EA13.PDF"
+      },
+      "file": "RBI_CB_CreditValuationAdjustmentFramework_2026-10-07.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13705",
+        "title": "Reserve Bank of India (Commercial Banks - Minimum Capital Requirements for Market Risk) Directions, 2026",
+        "entity": "CB",
+        "subject": "Minimum Capital Requirements for Market Risk",
+        "date": "2026-09-21",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13705",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/472MDACBA450D67234F52BA2983DA6AED9DFC.PDF"
+      },
+      "file": "RBI_CB_MinimumCapitalRequirementsForMarketRisk_2026-09-21.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13399",
+        "title": "Reserve Bank of India (Commercial Banks - Capital Charge for Credit Risk – Standardised Approach) Directions, 2026 (Effective from April 1, 2027)",
+        "entity": "CB",
+        "subject": "Capital Charge for Credit Risk - Standardised Approach",
+        "date": "2026-04-27",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13399",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/397MD7DCC951F9F014A738C60E0FBC1A73D70.PDF"
+      },
+      "file": "RBI_CB_CapitalChargeForCreditRiskStandardisedApproach_2026-04-27.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13400",
+        "title": "Reserve Bank of India (Commercial Banks - Asset Classification, Provisioning and Income Recognition) Directions, 2026",
+        "entity": "CB",
+        "subject": "Asset Classification, Provisioning and Income Recognition",
+        "date": "2027-04-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13400",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/MD39857992A3DBE7946619F0F76DF81E472CF.PDF"
+      },
+      "file": "RBI_CB_AssetClassificationProvisioningAndIncomeRecognition_2027-04-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13319",
+        "title": "Reserve Bank of India (Commercial Banks – Prudential Norms on Declaration of Dividend and Remittances of Profits) Directions, 2026",
+        "entity": "CB",
+        "subject": "Prudential Norms on Declaration of Dividend and Remittances of Profits",
+        "date": "2026-03-10",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13319",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/387MD1003202698CBFA3D29254532B33C97C231B6F7D8.PDF"
+      },
+      "file": "RBI_CB_PrudentialNormsOnDeclarationOfDividendAndRemittancesOfProfits_2026-03-10.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13136",
+        "title": "Reserve Bank of India (Commercial Banks – Miscellaneous) Directions, 2025 (Updated as on October 19, 2026)",
+        "entity": "CB",
+        "subject": "Miscellaneous",
+        "date": "2026-10-19",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13136",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/174MD.PDF"
+      },
+      "file": "RBI_CB_Miscellaneous_2026-10-19.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13137",
+        "title": "Reserve Bank of India (Commercial Banks – Forthcoming Instructions) Directions, 2025",
+        "entity": "CB",
+        "subject": "Forthcoming Instructions",
+        "date": "2026-10-19",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13137",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/173MD.PDF"
+      },
+      "file": "RBI_CB_ForthcomingInstructions_2026-10-19.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13138",
+        "title": "Reserve Bank of India (Commercial Banks - Climate Finance and Management of Climate Change Risks) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "CB",
+        "subject": "Climate Finance and Management of Climate Change Risks",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13138",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/172MD.PDF"
+      },
+      "file": "RBI_CB_ClimateFinanceAndManagementOfClimateChangeRisks_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13139",
+        "title": "Reserve Bank of India (Commercial Banks – Managing Risks in Outsourcing) Directions, 2025",
+        "entity": "CB",
+        "subject": "Managing Risks in Outsourcing",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13139",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/171MD.PDF"
+      },
+      "file": "RBI_CB_ManagingRisksInOutsourcing_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13140",
+        "title": "Reserve Bank of India (Commercial Banks - Responsible Business Conduct) Directions, 2025 (Updated as on October 1, 2026)",
+        "entity": "CB",
+        "subject": "Responsible Business Conduct",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13140",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/170MD.PDF"
+      },
+      "file": "RBI_CB_ResponsibleBusinessConduct_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13141",
+        "title": "Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025 (Updated as on October 1, 2026)",
+        "entity": "CB",
+        "subject": "Know Your Customer",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13141",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/169MD.PDF"
+      },
+      "file": "RBI_CB_KnowYourCustomer_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13143",
+        "title": "Reserve Bank of India (Commercial Banks - Financial Statements: Presentation and Disclosures) Directions, 2025 (Updated as on July 01, 2026)",
+        "entity": "CB",
+        "subject": "Financial Statements: Presentation and Disclosures",
+        "date": "2026-07-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13143",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/167MD.PDF"
+      },
+      "file": "RBI_CB_FinancialStatementsPresentationAndDisclosures_2026-07-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13144",
+        "title": "Reserve Bank of India (Commercial Banks – Treatment of Wilful Defaulters and Large Defaulters) Directions, 2025",
+        "entity": "CB",
+        "subject": "Treatment of Wilful Defaulters and Large Defaulters",
+        "date": "2026-07-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13144",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/166MD.PDF"
+      },
+      "file": "RBI_CB_TreatmentOfWilfulDefaultersAndLargeDefaulters_2026-07-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13145",
+        "title": "Reserve Bank of India (Commercial Banks – Resolution of Stressed Assets) Directions, 2025 (Updated as on October 1, 2026)",
+        "entity": "CB",
+        "subject": "Resolution of Stressed Assets",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13145",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/165MD.PDF"
+      },
+      "file": "RBI_CB_ResolutionOfStressedAssets_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13146",
+        "title": "Reserve Bank of India (Commercial Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "CB",
+        "subject": "Income Recognition, Asset Classification and Provisioning",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13146",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/164MD.PDF"
+      },
+      "file": "RBI_CB_IncomeRecognitionAssetClassificationAndProvisioning_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13147",
+        "title": "Reserve Bank of India (Commercial Banks – Asset Liability Management) Directions, 2025",
+        "entity": "CB",
+        "subject": "Asset Liability Management",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13147",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/163MD.PDF"
+      },
+      "file": "RBI_CB_AssetLiabilityManagement_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13148",
+        "title": "Reserve Bank of India (Commercial Banks – Classification, Valuation and Operation of Investment Portfolio) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "CB",
+        "subject": "Classification, Valuation and Operation of Investment Portfolio",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13148",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/162MD.PDF"
+      },
+      "file": "RBI_CB_ClassificationValuationAndOperationOfInvestmentPortfolio_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13149",
+        "title": "Reserve Bank of India (Commercial Banks – Interest Rates on Advances) Directions, 2025",
+        "entity": "CB",
+        "subject": "Interest Rates on Advances",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13149",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/161MD.PDF"
+      },
+      "file": "RBI_CB_InterestRatesOnAdvances_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13150",
+        "title": "Reserve Bank of India (Commercial Banks – Securitisation Transactions) Directions, 2025",
+        "entity": "CB",
+        "subject": "Securitisation Transactions",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13150",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/160MD.PDF"
+      },
+      "file": "RBI_CB_SecuritisationTransactions_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13151",
+        "title": "Reserve Bank of India (Commercial Banks - Transfer and Distribution of Credit Risk) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "CB",
+        "subject": "Transfer and Distribution of Credit Risk",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13151",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/159MD.PDF"
+      },
+      "file": "RBI_CB_TransferAndDistributionOfCreditRisk_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13152",
+        "title": "Reserve Bank of India (Commercial Banks - Concentration Risk Management) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "CB",
+        "subject": "Concentration Risk Management",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13152",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/158MD.PDF"
+      },
+      "file": "RBI_CB_ConcentrationRiskManagement_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13153",
+        "title": "Reserve Bank of India (Commercial Banks – Credit Risk Management) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "CB",
+        "subject": "Credit Risk Management",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13153",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/157MD.PDF"
+      },
+      "file": "RBI_CB_CreditRiskManagement_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13154",
+        "title": "Reserve Bank of India (Commercial Banks – Credit Information Reporting) Directions, 2025 (Updated as on July 01, 2026)",
+        "entity": "CB",
+        "subject": "Credit Information Reporting",
+        "date": "2026-07-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13154",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/156MD.PDF"
+      },
+      "file": "RBI_CB_CreditInformationReporting_2026-07-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13155",
+        "title": "Reserve Bank of India (Commercial Banks – Credit Cards and Debit Cards: Issuance and Conduct) Directions, 2025 (Updated as on October 1, 2026)",
+        "entity": "CB",
+        "subject": "Credit Cards and Debit Cards: Issuance and Conduct",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13155",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/155MD.PDF"
+      },
+      "file": "RBI_CB_CreditCardsAndDebitCardsIssuanceAndConduct_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13156",
+        "title": "Reserve Bank of India (Commercial Banks – Credit Facilities) Directions, 2025 (Updated as on October 1, 2026)",
+        "entity": "CB",
+        "subject": "Credit Facilities",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13156",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/154MD.PDF"
+      },
+      "file": "RBI_CB_CreditFacilities_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13157",
+        "title": "Reserve Bank of India (Commercial Banks – Interest Rate on Deposits) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "CB",
+        "subject": "Interest Rate on Deposits",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13157",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/153MD.PDF"
+      },
+      "file": "RBI_CB_InterestRateOnDeposits_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13158",
+        "title": "Reserve Bank of India (Commercial Banks – Resource Raising Norms) Directions, 2025",
+        "entity": "CB",
+        "subject": "Resource Raising Norms",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13158",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/152MD.PDF"
+      },
+      "file": "RBI_CB_ResourceRaisingNorms_2026-10-01.txt"
+    },
+    {
+      "kind": "failed",
+      "entry": {
+        "id": "13159",
+        "title": "Reserve Bank of India (Commercial Banks - Prudential Norms on Capital Adequacy) Directions, 2025 (Updated as on October 07, 2026)",
+        "entity": "CB",
+        "subject": "Prudential Norms on Capital Adequacy",
+        "date": "2026-10-07",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13159",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/151MD.PDF"
+      },
+      "reason": "the page has too little Direction text (1 words, 0 paragraphs)"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13160",
+        "title": "Reserve Bank of India (Commercial Banks – Cash Reserve Ratio and Statutory Liquidity Ratio) Directions, 2025 (Updated as on October 09, 2026)",
+        "entity": "CB",
+        "subject": "Cash Reserve Ratio and Statutory Liquidity Ratio",
+        "date": "2026-10-09",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13160",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/150MD.PDF"
+      },
+      "file": "RBI_CB_CashReserveRatioAndStatutoryLiquidityRatio_2026-10-09.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13161",
+        "title": "Reserve Bank of India (Commercial Banks - Governance) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "CB",
+        "subject": "Governance",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13161",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/149MD.PDF"
+      },
+      "file": "RBI_CB_Governance_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13162",
+        "title": "Reserve Bank of India (Commercial Banks – Undertaking of Financial Services) Directions, 2025 (Updated as on October 05, 2026)",
+        "entity": "CB",
+        "subject": "Undertaking of Financial Services",
+        "date": "2026-10-05",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13162",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/148MD.PDF"
+      },
+      "file": "RBI_CB_UndertakingOfFinancialServices_2026-10-05.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13163",
+        "title": "Reserve Bank of India (Commercial Banks – Digital Banking Channels Authorisation) Directions, 2025",
+        "entity": "CB",
+        "subject": "Digital Banking Channels Authorisation",
+        "date": "2026-10-05",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13163",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/380MD.PDF"
+      },
+      "file": "RBI_CB_DigitalBankingChannelsAuthorisation_2026-10-05.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13164",
+        "title": "Reserve Bank of India (Commercial Banks - Branch Authorisation) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "CB",
+        "subject": "Branch Authorisation",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13164",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/147MD.PDF"
+      },
+      "file": "RBI_CB_BranchAuthorisation_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13165",
+        "title": "Reserve Bank of India (Commercial Banks – Voluntary Amalgamation) Directions, 2025",
+        "entity": "CB",
+        "subject": "Voluntary Amalgamation",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13165",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/146MD.PDF"
+      },
+      "file": "RBI_CB_VoluntaryAmalgamation_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13166",
+        "title": "Reserve Bank of India (Commercial Banks – Acquisition and Holding of Shares or Voting Rights) Directions, 2025 (Updated as on October 1, 2026)",
+        "entity": "CB",
+        "subject": "Acquisition and Holding of Shares or Voting Rights",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13166",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/145MD.PDF"
+      },
+      "file": "RBI_CB_AcquisitionAndHoldingOfSharesOrVotingRights_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13328",
+        "title": "Reserve Bank of India (Small Finance Banks – Prudential Norms on Declaration of Dividend) Directions, 2026",
+        "entity": "SFB",
+        "subject": "Prudential Norms on Declaration of Dividend",
+        "date": "2026-03-10",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13328",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/391MD10032026DEA2C866625C478D9F4CC695FCA60B68.PDF"
+      },
+      "file": "RBI_SFB_PrudentialNormsOnDeclarationOfDividend_2026-03-10.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13105",
+        "title": "Reserve Bank of India (Small Finance Banks – Miscellaneous) Directions, 2025 (Updated as on October 19, 2026)",
+        "entity": "SFB",
+        "subject": "Miscellaneous",
+        "date": "2026-10-19",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13105",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/204MD.PDF"
+      },
+      "file": "RBI_SFB_Miscellaneous_2026-10-19.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13106",
+        "title": "Reserve Bank of India (Small Finance Banks – Climate Finance and Management of Climate Change Risks) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "SFB",
+        "subject": "Climate Finance and Management of Climate Change Risks",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13106",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/203MD.PDF"
+      },
+      "file": "RBI_SFB_ClimateFinanceAndManagementOfClimateChangeRisks_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13107",
+        "title": "Reserve Bank of India (Small Finance Banks – Managing Risks in Outsourcing) Directions, 2025",
+        "entity": "SFB",
+        "subject": "Managing Risks in Outsourcing",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13107",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/202MD.PDF"
+      },
+      "file": "RBI_SFB_ManagingRisksInOutsourcing_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13108",
+        "title": "Reserve Bank of India (Small Finance Banks – Responsible Business Conduct) Directions, 2025 (Updated as on October 1, 2026)",
+        "entity": "SFB",
+        "subject": "Responsible Business Conduct",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13108",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/201MD.PDF"
+      },
+      "file": "RBI_SFB_ResponsibleBusinessConduct_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13109",
+        "title": "Reserve Bank of India (Small Finance Banks – Know Your Customer) Directions, 2025 (Updated as on October 1, 2026)",
+        "entity": "SFB",
+        "subject": "Know Your Customer",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13109",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/200MD.PDF"
+      },
+      "file": "RBI_SFB_KnowYourCustomer_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13111",
+        "title": "Reserve Bank of India (Small Finance Banks - Financial Statements: Presentation and Disclosures) Directions, 2025 (Updated as on July 01, 2026)",
+        "entity": "SFB",
+        "subject": "Financial Statements: Presentation and Disclosures",
+        "date": "2026-07-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13111",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/198MD.PDF"
+      },
+      "file": "RBI_SFB_FinancialStatementsPresentationAndDisclosures_2026-07-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13112",
+        "title": "Reserve Bank of India (Small Finance Banks – Treatment of Wilful Defaulters and Large Defaulters) Directions, 2025",
+        "entity": "SFB",
+        "subject": "Treatment of Wilful Defaulters and Large Defaulters",
+        "date": "2026-07-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13112",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/197MD.PDF"
+      },
+      "file": "RBI_SFB_TreatmentOfWilfulDefaultersAndLargeDefaulters_2026-07-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13113",
+        "title": "Reserve Bank of India (Small Finance Banks – Resolution of Stressed Assets) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "SFB",
+        "subject": "Resolution of Stressed Assets",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13113",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/196MD.PDF"
+      },
+      "file": "RBI_SFB_ResolutionOfStressedAssets_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13114",
+        "title": "Reserve Bank of India (Small Finance Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "SFB",
+        "subject": "Income Recognition, Asset Classification and Provisioning",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13114",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/195MD.PDF"
+      },
+      "file": "RBI_SFB_IncomeRecognitionAssetClassificationAndProvisioning_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13115",
+        "title": "Reserve Bank of India (Small Finance Banks – Asset Liability Management) Directions, 2025",
+        "entity": "SFB",
+        "subject": "Asset Liability Management",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13115",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/194MD.PDF"
+      },
+      "file": "RBI_SFB_AssetLiabilityManagement_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13116",
+        "title": "Reserve Bank of India (Small Finance Banks – Classification, Valuation and Operation of Investment Portfolio) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "SFB",
+        "subject": "Classification, Valuation and Operation of Investment Portfolio",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13116",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/193MD.PDF"
+      },
+      "file": "RBI_SFB_ClassificationValuationAndOperationOfInvestmentPortfolio_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13117",
+        "title": "Reserve Bank of India (Small Finance Banks – Interest Rates on Advances) Directions, 2025",
+        "entity": "SFB",
+        "subject": "Interest Rates on Advances",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13117",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/192MD.PDF"
+      },
+      "file": "RBI_SFB_InterestRatesOnAdvances_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13118",
+        "title": "Reserve Bank of India (Small Finance Banks – Securitisation Transactions) Directions, 2025",
+        "entity": "SFB",
+        "subject": "Securitisation Transactions",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13118",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/191MD.PDF"
+      },
+      "file": "RBI_SFB_SecuritisationTransactions_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13119",
+        "title": "Reserve Bank of India (Small Finance Banks – Transfer and Distribution of Credit Risk) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "SFB",
+        "subject": "Transfer and Distribution of Credit Risk",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13119",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/190MD.PDF"
+      },
+      "file": "RBI_SFB_TransferAndDistributionOfCreditRisk_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13120",
+        "title": "Reserve Bank of India (Small Finance Banks - Concentration Risk Management) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "SFB",
+        "subject": "Concentration Risk Management",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13120",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/189MD.PDF"
+      },
+      "file": "RBI_SFB_ConcentrationRiskManagement_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13121",
+        "title": "Reserve Bank of India (Small Finance Banks – Credit Risk Management) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "SFB",
+        "subject": "Credit Risk Management",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13121",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/188MD.PDF"
+      },
+      "file": "RBI_SFB_CreditRiskManagement_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13122",
+        "title": "Reserve Bank of India (Small Finance Banks – Credit Information Reporting) Directions, 2025 (Updated as on July 01, 2026)",
+        "entity": "SFB",
+        "subject": "Credit Information Reporting",
+        "date": "2026-07-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13122",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/187MD.PDF"
+      },
+      "file": "RBI_SFB_CreditInformationReporting_2026-07-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13123",
+        "title": "Reserve Bank of India (Small Finance Banks – Credit Cards and Debit Cards: Issuance and Conduct) Directions, 2025 (Updated as on October 1, 2026)",
+        "entity": "SFB",
+        "subject": "Credit Cards and Debit Cards: Issuance and Conduct",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13123",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/186MD.PDF"
+      },
+      "file": "RBI_SFB_CreditCardsAndDebitCardsIssuanceAndConduct_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13124",
+        "title": "Reserve Bank of India (Small Finance Banks – Credit Facilities) Directions, 2025 (Updated as on October 1, 2026)",
+        "entity": "SFB",
+        "subject": "Credit Facilities",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13124",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/185MD.PDF"
+      },
+      "file": "RBI_SFB_CreditFacilities_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13125",
+        "title": "Reserve Bank of India (Small Finance Banks – Interest Rate on Deposits) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "SFB",
+        "subject": "Interest Rate on Deposits",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13125",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/184MD.PDF"
+      },
+      "file": "RBI_SFB_InterestRateOnDeposits_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13126",
+        "title": "Reserve Bank of India (Small Finance Banks - Resource Raising Norms) Directions, 2025",
+        "entity": "SFB",
+        "subject": "Resource Raising Norms",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13126",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/183MD.PDF"
+      },
+      "file": "RBI_SFB_ResourceRaisingNorms_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13127",
+        "title": "Reserve Bank of India (Small Finance Banks – Prudential Norms on Capital Adequacy) Directions, 2025 (Updated as on October 7, 2026)",
+        "entity": "SFB",
+        "subject": "Prudential Norms on Capital Adequacy",
+        "date": "2026-10-07",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13127",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/182MD.PDF"
+      },
+      "file": "RBI_SFB_PrudentialNormsOnCapitalAdequacy_2026-10-07.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13128",
+        "title": "Reserve Bank of India (Small Finance Banks – Cash Reserve Ratio and Statutory Liquidity Ratio) Directions, 2025 (Updated as on October 09, 2026)",
+        "entity": "SFB",
+        "subject": "Cash Reserve Ratio and Statutory Liquidity Ratio",
+        "date": "2026-10-09",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13128",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/181MD.PDF"
+      },
+      "file": "RBI_SFB_CashReserveRatioAndStatutoryLiquidityRatio_2026-10-09.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13129",
+        "title": "Reserve Bank of India (Small Finance Banks - Governance) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "SFB",
+        "subject": "Governance",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13129",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/180MD.PDF"
+      },
+      "file": "RBI_SFB_Governance_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13130",
+        "title": "Reserve Bank of India (Small Finance Banks – Undertaking of Financial Services) Directions, 2025 (Updated as on October 05, 2026)",
+        "entity": "SFB",
+        "subject": "Undertaking of Financial Services",
+        "date": "2026-10-05",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13130",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/179MD.PDF"
+      },
+      "file": "RBI_SFB_UndertakingOfFinancialServices_2026-10-05.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13131",
+        "title": "Reserve Bank of India (Small Finance Banks – Digital Banking Channels Authorisation) Directions, 2025",
+        "entity": "SFB",
+        "subject": "Digital Banking Channels Authorisation",
+        "date": "2026-10-05",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13131",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/381MD.PDF"
+      },
+      "file": "RBI_SFB_DigitalBankingChannelsAuthorisation_2026-10-05.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13132",
+        "title": "Reserve Bank of India (Small Finance Banks - Branch Authorisation) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "SFB",
+        "subject": "Branch Authorisation",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13132",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/178MD.PDF"
+      },
+      "file": "RBI_SFB_BranchAuthorisation_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13133",
+        "title": "Reserve Bank of India (Small Finance Banks - Voluntary Amalgamation) Directions, 2025",
+        "entity": "SFB",
+        "subject": "Voluntary Amalgamation",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13133",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/177MD.PDF"
+      },
+      "file": "RBI_SFB_VoluntaryAmalgamation_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13134",
+        "title": "Reserve Bank of India (Small Finance Banks – Acquisition and Holding of Shares or Voting Rights) Directions, 2025 (Updated as on October 1, 2026)",
+        "entity": "SFB",
+        "subject": "Acquisition and Holding of Shares or Voting Rights",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13134",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/176MD.PDF"
+      },
+      "file": "RBI_SFB_AcquisitionAndHoldingOfSharesOrVotingRights_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13135",
+        "title": "Reserve Bank of India (Small Finance Banks – Licensing) Guidelines, 2025",
+        "entity": "SFB",
+        "subject": "Licensing",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13135",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/175MD.PDF"
+      },
+      "file": "RBI_SFB_Licensing_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13321",
+        "title": "Reserve Bank of India (Payments Banks – Prudential Norms on Declaration of Dividend) Directions, 2026",
+        "entity": "PB",
+        "subject": "Prudential Norms on Declaration of Dividend",
+        "date": "2026-03-10",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13321",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/388MD10032026C9C28BA2FD904454A24EE40607D82CC7.PDF"
+      },
+      "file": "RBI_PB_PrudentialNormsOnDeclarationOfDividend_2026-03-10.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13087",
+        "title": "Reserve Bank of India (Payments Banks – Miscellaneous) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "PB",
+        "subject": "Miscellaneous",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13087",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/221MD.PDF"
+      },
+      "file": "RBI_PB_Miscellaneous_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13088",
+        "title": "Reserve Bank of India (Payments Banks – Managing Risks in Outsourcing) Directions, 2025",
+        "entity": "PB",
+        "subject": "Managing Risks in Outsourcing",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13088",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/220MD.PDF"
+      },
+      "file": "RBI_PB_ManagingRisksInOutsourcing_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13089",
+        "title": "Reserve Bank of India (Payments Banks - Responsible Business Conduct) Directions, 2025 (Updated as on October 1, 2026)",
+        "entity": "PB",
+        "subject": "Responsible Business Conduct",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13089",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/219MD.PDF"
+      },
+      "file": "RBI_PB_ResponsibleBusinessConduct_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13090",
+        "title": "Reserve Bank of India (Payments Banks – Know Your Customer) Directions, 2025 (Updated as on October 1, 2026)",
+        "entity": "PB",
+        "subject": "Know Your Customer",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13090",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/218MD.PDF"
+      },
+      "file": "RBI_PB_KnowYourCustomer_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13092",
+        "title": "Reserve Bank of India (Payments Banks – Financial Statements: Presentation and Disclosures) Directions, 2025 (Updated as on April 1, 2026)",
+        "entity": "PB",
+        "subject": "Financial Statements: Presentation and Disclosures",
+        "date": "2026-04-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13092",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/216MD.PDF"
+      },
+      "file": "RBI_PB_FinancialStatementsPresentationAndDisclosures_2026-04-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13093",
+        "title": "Reserve Bank of India (Payments Banks – Asset Liability Management) Directions, 2025",
+        "entity": "PB",
+        "subject": "Asset Liability Management",
+        "date": "2026-04-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13093",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/215MD.PDF"
+      },
+      "file": "RBI_PB_AssetLiabilityManagement_2026-04-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13094",
+        "title": "Reserve Bank of India (Payments Banks – Classification, Valuation and Operation of Investment Portfolio) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "PB",
+        "subject": "Classification, Valuation and Operation of Investment Portfolio",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13094",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/214MD.PDF"
+      },
+      "file": "RBI_PB_ClassificationValuationAndOperationOfInvestmentPortfolio_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13095",
+        "title": "Reserve Bank of India (Payments Banks – Debit Cards: Issuance and Conduct) Directions, 2025 (Updated as on October 1, 2026)",
+        "entity": "PB",
+        "subject": "Debit Cards: Issuance and Conduct",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13095",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/213MD.PDF"
+      },
+      "file": "RBI_PB_DebitCardsIssuanceAndConduct_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13096",
+        "title": "Reserve Bank of India (Payments Banks – Interest Rate on Deposits) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "PB",
+        "subject": "Interest Rate on Deposits",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13096",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/212MD.PDF"
+      },
+      "file": "RBI_PB_InterestRateOnDeposits_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13097",
+        "title": "Reserve Bank of India (Payments Banks – Prudential Norms on Capital Adequacy) Directions, 2025 (updated as on October 7, 2026)",
+        "entity": "PB",
+        "subject": "Prudential Norms on Capital Adequacy",
+        "date": "2026-10-07",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13097",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/211MD.PDF"
+      },
+      "file": "RBI_PB_PrudentialNormsOnCapitalAdequacy_2026-10-07.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13098",
+        "title": "Reserve Bank of India (Payments Banks – Cash Reserve Ratio and Statutory Liquidity Ratio) Directions, 2025 (Updated as on October 09, 2026)",
+        "entity": "PB",
+        "subject": "Cash Reserve Ratio and Statutory Liquidity Ratio",
+        "date": "2026-10-09",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13098",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/210MD.PDF"
+      },
+      "file": "RBI_PB_CashReserveRatioAndStatutoryLiquidityRatio_2026-10-09.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13099",
+        "title": "Reserve Bank of India (Payments Banks - Governance) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "PB",
+        "subject": "Governance",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13099",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/209MD.PDF"
+      },
+      "file": "RBI_PB_Governance_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13100",
+        "title": "Reserve Bank of India (Payments Banks – Undertaking of Financial Services) Directions, 2025 (Updated as on December 05, 2025)",
+        "entity": "PB",
+        "subject": "Undertaking of Financial Services",
+        "date": "2025-12-05",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13100",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/208MD.PDF"
+      },
+      "file": "RBI_PB_UndertakingOfFinancialServices_2025-12-05.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13101",
+        "title": "Reserve Bank of India (Payments Banks – Digital Banking Channels Authorisation) Directions, 2025",
+        "entity": "PB",
+        "subject": "Digital Banking Channels Authorisation",
+        "date": "2025-12-05",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13101",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/382MD.PDF"
+      },
+      "file": "RBI_PB_DigitalBankingChannelsAuthorisation_2025-12-05.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13102",
+        "title": "Reserve Bank of India (Payments Banks - Branch Authorisation) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "PB",
+        "subject": "Branch Authorisation",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13102",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/207MD.PDF"
+      },
+      "file": "RBI_PB_BranchAuthorisation_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13103",
+        "title": "Reserve Bank of India (Payments Banks – Voluntary Amalgamation) Directions, 2025",
+        "entity": "PB",
+        "subject": "Voluntary Amalgamation",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13103",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/206MD.PDF"
+      },
+      "file": "RBI_PB_VoluntaryAmalgamation_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13104",
+        "title": "Reserve Bank of India (Payments Banks – Acquisition and Holding of Shares or Voting Rights) Directions, 2025 (Updated as on October 1, 2026)",
+        "entity": "PB",
+        "subject": "Acquisition and Holding of Shares or Voting Rights",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13104",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/205MD.PDF"
+      },
+      "file": "RBI_PB_AcquisitionAndHoldingOfSharesOrVotingRights_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13324",
+        "title": "Reserve Bank of India (Local Area Banks – Prudential Norms on Declaration of Dividend) Directions, 2026",
+        "entity": "LAB",
+        "subject": "Prudential Norms on Declaration of Dividend",
+        "date": "2026-03-10",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13324",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/389MD100320260CC22242233B4A46883801B79C02FE8B.PDF"
+      },
+      "file": "RBI_LAB_PrudentialNormsOnDeclarationOfDividend_2026-03-10.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13061",
+        "title": "Reserve Bank of India (Local Area Banks – Miscellaneous) Directions, 2025 (Updated as on October 05, 2026)",
+        "entity": "LAB",
+        "subject": "Miscellaneous",
+        "date": "2026-10-05",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13061",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/246MD.PDF"
+      },
+      "file": "RBI_LAB_Miscellaneous_2026-10-05.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13062",
+        "title": "Reserve Bank of India (Local Area Banks – Managing Risks in Outsourcing) Directions, 2025",
+        "entity": "LAB",
+        "subject": "Managing Risks in Outsourcing",
+        "date": "2026-10-05",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13062",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/245MD.PDF"
+      },
+      "file": "RBI_LAB_ManagingRisksInOutsourcing_2026-10-05.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13063",
+        "title": "Reserve Bank of India (Local Area Banks - Responsible Business Conduct) Directions, 2025 (Updated as on October 1, 2026)",
+        "entity": "LAB",
+        "subject": "Responsible Business Conduct",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13063",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/244MD.PDF"
+      },
+      "file": "RBI_LAB_ResponsibleBusinessConduct_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13064",
+        "title": "Reserve Bank of India (Local Area Banks – Know Your Customer) Directions, 2025 (Updated as on October 1, 2026)",
+        "entity": "LAB",
+        "subject": "Know Your Customer",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13064",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/243MD.PDF"
+      },
+      "file": "RBI_LAB_KnowYourCustomer_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13066",
+        "title": "Reserve Bank of India (Local Area Banks – Financial Statements: Presentation and Disclosures) Directions, 2025 (Updated as on May 18, 2026)",
+        "entity": "LAB",
+        "subject": "Financial Statements: Presentation and Disclosures",
+        "date": "2026-05-18",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13066",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/241MD.PDF"
+      },
+      "file": "RBI_LAB_FinancialStatementsPresentationAndDisclosures_2026-05-18.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13067",
+        "title": "Reserve Bank of India (Local Area Banks – Treatment of Wilful Defaulters and Large Defaulters) Directions, 2025",
+        "entity": "LAB",
+        "subject": "Treatment of Wilful Defaulters and Large Defaulters",
+        "date": "2026-05-18",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13067",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/240MD.PDF"
+      },
+      "file": "RBI_LAB_TreatmentOfWilfulDefaultersAndLargeDefaulters_2026-05-18.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13068",
+        "title": "Reserve Bank of India (Local Area Banks – Resolution of Stressed Assets) Directions, 2025 (Updated as on October 1, 2026)",
+        "entity": "LAB",
+        "subject": "Resolution of Stressed Assets",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13068",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/239MD.PDF"
+      },
+      "file": "RBI_LAB_ResolutionOfStressedAssets_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13069",
+        "title": "Reserve Bank of India (Local Area Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025 (Updated as on October 1, 2026)",
+        "entity": "LAB",
+        "subject": "Income Recognition, Asset Classification and Provisioning",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13069",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/238MD.PDF"
+      },
+      "file": "RBI_LAB_IncomeRecognitionAssetClassificationAndProvisioning_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13070",
+        "title": "Reserve Bank of India (Local Area Banks – Asset Liability Management) Directions, 2025",
+        "entity": "LAB",
+        "subject": "Asset Liability Management",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13070",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/237MD.PDF"
+      },
+      "file": "RBI_LAB_AssetLiabilityManagement_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13071",
+        "title": "Reserve Bank of India (Local Area Banks – Classification, Valuation and Operation of Investment Portfolio) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "LAB",
+        "subject": "Classification, Valuation and Operation of Investment Portfolio",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13071",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/236MD.PDF"
+      },
+      "file": "RBI_LAB_ClassificationValuationAndOperationOfInvestmentPortfolio_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13072",
+        "title": "Reserve Bank of India (Local Area Banks – Interest Rates on Advances) Directions, 2025",
+        "entity": "LAB",
+        "subject": "Interest Rates on Advances",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13072",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/235MD.PDF"
+      },
+      "file": "RBI_LAB_InterestRatesOnAdvances_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13073",
+        "title": "Reserve Bank of India (Local Area Banks – Transfer and Distribution of Credit Risk) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "LAB",
+        "subject": "Transfer and Distribution of Credit Risk",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13073",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/234MD.PDF"
+      },
+      "file": "RBI_LAB_TransferAndDistributionOfCreditRisk_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13074",
+        "title": "Reserve Bank of India (Local Area Banks – Concentration Risk Management) Directions, 2025",
+        "entity": "LAB",
+        "subject": "Concentration Risk Management",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13074",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/233MD.PDF"
+      },
+      "file": "RBI_LAB_ConcentrationRiskManagement_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13075",
+        "title": "Reserve Bank of India (Local Area Banks – Credit Risk Management) Directions, 2025 (Updated as on July 01, 2026)",
+        "entity": "LAB",
+        "subject": "Credit Risk Management",
+        "date": "2026-07-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13075",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/232MD.PDF"
+      },
+      "file": "RBI_LAB_CreditRiskManagement_2026-07-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13076",
+        "title": "Reserve Bank of India (Local Area Banks – Credit Information Reporting) Directions, 2025 (Updated as on July 01, 2026)",
+        "entity": "LAB",
+        "subject": "Credit Information Reporting",
+        "date": "2026-07-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13076",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/231MD.PDF"
+      },
+      "file": "RBI_LAB_CreditInformationReporting_2026-07-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13077",
+        "title": "Reserve Bank of India (Local Area Banks – Debit Cards: Issuance and Conduct) Directions, 2025 (Updated as on October 1, 2026)",
+        "entity": "LAB",
+        "subject": "Debit Cards: Issuance and Conduct",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13077",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/230MD.PDF"
+      },
+      "file": "RBI_LAB_DebitCardsIssuanceAndConduct_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13078",
+        "title": "Reserve Bank of India (Local Area Banks – Credit Facilities) Directions, 2025 (Updated as on April 01, 2026)",
+        "entity": "LAB",
+        "subject": "Credit Facilities",
+        "date": "2026-04-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13078",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/229MD.PDF"
+      },
+      "file": "RBI_LAB_CreditFacilities_2026-04-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13079",
+        "title": "Reserve Bank of India (Local Area Banks – Interest Rate on Deposits) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "LAB",
+        "subject": "Interest Rate on Deposits",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13079",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/228MD.PDF"
+      },
+      "file": "RBI_LAB_InterestRateOnDeposits_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13080",
+        "title": "Reserve Bank of India (Local Area Banks – Prudential Norms on Capital Adequacy) Directions, 2025",
+        "entity": "LAB",
+        "subject": "Prudential Norms on Capital Adequacy",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13080",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/227MD.PDF"
+      },
+      "file": "RBI_LAB_PrudentialNormsOnCapitalAdequacy_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13081",
+        "title": "Reserve Bank of India (Local Area Banks – Cash Reserve Ratio and Statutory Liquidity Ratio) Directions, 2025 (Updated as on October 09, 2026)",
+        "entity": "LAB",
+        "subject": "Cash Reserve Ratio and Statutory Liquidity Ratio",
+        "date": "2026-10-09",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13081",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/226MD.PDF"
+      },
+      "file": "RBI_LAB_CashReserveRatioAndStatutoryLiquidityRatio_2026-10-09.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13082",
+        "title": "Reserve Bank of India (Local Area Banks - Governance) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "LAB",
+        "subject": "Governance",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13082",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/225MD.PDF"
+      },
+      "file": "RBI_LAB_Governance_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13083",
+        "title": "Reserve Bank of India (Local Area Banks – Digital Banking Channels Authorisation) Directions, 2025",
+        "entity": "LAB",
+        "subject": "Digital Banking Channels Authorisation",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13083",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/383MD.PDF"
+      },
+      "file": "RBI_LAB_DigitalBankingChannelsAuthorisation_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13084",
+        "title": "Reserve Bank of India (Local Area Banks - Branch Authorisation) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "LAB",
+        "subject": "Branch Authorisation",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13084",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/224MD.PDF"
+      },
+      "file": "RBI_LAB_BranchAuthorisation_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13085",
+        "title": "Reserve Bank of India (Local Area Banks – Voluntary Amalgamation) Directions, 2025",
+        "entity": "LAB",
+        "subject": "Voluntary Amalgamation",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13085",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/223MD.PDF"
+      },
+      "file": "RBI_LAB_VoluntaryAmalgamation_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13086",
+        "title": "Reserve Bank of India (Local Area Banks – Acquisition and Holding of Shares or Voting Rights) Directions, 2025 (Updated as on October 1, 2026)",
+        "entity": "LAB",
+        "subject": "Acquisition and Holding of Shares or Voting Rights",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13086",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/222MD.PDF"
+      },
+      "file": "RBI_LAB_AcquisitionAndHoldingOfSharesOrVotingRights_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13327",
+        "title": "Reserve Bank of India (Regional Rural Banks – Prudential Norms on Declaration of Dividend) Directions, 2026",
+        "entity": "RRB",
+        "subject": "Prudential Norms on Declaration of Dividend",
+        "date": "2026-03-10",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13327",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/390MD10032026A83919BF58A2481BB8240A89F25F285E.PDF"
+      },
+      "file": "RBI_RRB_PrudentialNormsOnDeclarationOfDividend_2026-03-10.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13038",
+        "title": "Reserve Bank of India (Regional Rural Banks – Miscellaneous) Directions, 2025",
+        "entity": "RRB",
+        "subject": "Miscellaneous",
+        "date": "2025-11-28",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13038",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/268MD4759833478EF4A88898144BF91E4EE1B.PDF"
+      },
+      "file": "RBI_RRB_Miscellaneous_2025-11-28.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13039",
+        "title": "Reserve Bank of India (Regional Rural Banks – Responsible Business Conduct) Directions, 2025 (Updated as on July 1, 2026)",
+        "entity": "RRB",
+        "subject": "Responsible Business Conduct",
+        "date": "2026-07-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13039",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/267MD96B7D24557AC47BFB051A5301120FFBB.PDF"
+      },
+      "file": "RBI_RRB_ResponsibleBusinessConduct_2026-07-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13040",
+        "title": "Reserve Bank of India (Regional Rural Banks – Know Your Customer) Directions, 2025 (Updated as on September 18, 2026)",
+        "entity": "RRB",
+        "subject": "Know Your Customer",
+        "date": "2026-09-18",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13040",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/266MDB4BD80DE4B394A50808E81ACC3A2358E.PDF"
+      },
+      "file": "RBI_RRB_KnowYourCustomer_2026-09-18.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13041",
+        "title": "Reserve Bank of India (Regional Rural Banks – Financial Statements: Presentation and Disclosures) Directions, 2025 (Updated as on April 1, 2026)",
+        "entity": "RRB",
+        "subject": "Financial Statements: Presentation and Disclosures",
+        "date": "2026-04-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13041",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/265MD4C8ABA19A5194D39A7AD1071676C3060.PDF"
+      },
+      "file": "RBI_RRB_FinancialStatementsPresentationAndDisclosures_2026-04-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13042",
+        "title": "Reserve Bank of India (Regional Rural Banks – Treatment of Wilful Defaulters and Large Defaulters) Directions, 2025",
+        "entity": "RRB",
+        "subject": "Treatment of Wilful Defaulters and Large Defaulters",
+        "date": "2026-04-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13042",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/264MDC9E9F8DD7A7D4A0D8C7661B8589E8605.PDF"
+      },
+      "file": "RBI_RRB_TreatmentOfWilfulDefaultersAndLargeDefaulters_2026-04-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13043",
+        "title": "Reserve Bank of India (Regional Rural Banks – Resolution of Stressed Assets) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "RRB",
+        "subject": "Resolution of Stressed Assets",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13043",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/263MD.PDF"
+      },
+      "file": "RBI_RRB_ResolutionOfStressedAssets_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13044",
+        "title": "Reserve Bank of India (Regional Rural Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "RRB",
+        "subject": "Income Recognition, Asset Classification and Provisioning",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13044",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/262MD.PDF"
+      },
+      "file": "RBI_RRB_IncomeRecognitionAssetClassificationAndProvisioning_2026-10-01.txt"
+    },
+    {
+      "kind": "failed",
+      "entry": {
+        "id": "13045",
+        "title": "Reserve Bank of India (Regional Rural Banks – Asset Liability Management) Directions, 2025",
+        "entity": "RRB",
+        "subject": "Asset Liability Management",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13045",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/261MD.PDF"
+      },
+      "reason": "the page has too little Direction text (3092 words, 0 paragraphs)"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13046",
+        "title": "Reserve Bank of India (Regional Rural Banks – Classification, Valuation and Operation of Investment Portfolio) Directions, 2025 (Updated as on May 18, 2026)",
+        "entity": "RRB",
+        "subject": "Classification, Valuation and Operation of Investment Portfolio",
+        "date": "2026-05-18",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13046",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/260MD.PDF"
+      },
+      "file": "RBI_RRB_ClassificationValuationAndOperationOfInvestmentPortfolio_2026-05-18.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13047",
+        "title": "Reserve Bank of India (Regional Rural Banks – Interest Rates on Advances) Directions, 2025",
+        "entity": "RRB",
+        "subject": "Interest Rates on Advances",
+        "date": "2026-05-18",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13047",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/259MD.PDF"
+      },
+      "file": "RBI_RRB_InterestRatesOnAdvances_2026-05-18.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13048",
+        "title": "Reserve Bank of India (Regional Rural Banks – Transfer and Distribution of Credit Risk) Directions, 2025",
+        "entity": "RRB",
+        "subject": "Transfer and Distribution of Credit Risk",
+        "date": "2026-05-18",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13048",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/258MD.PDF"
+      },
+      "file": "RBI_RRB_TransferAndDistributionOfCreditRisk_2026-05-18.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13049",
+        "title": "Reserve Bank of India (Regional Rural Banks – Concentration Risk Management) Directions, 2025",
+        "entity": "RRB",
+        "subject": "Concentration Risk Management",
+        "date": "2026-05-18",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13049",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/257MD.PDF"
+      },
+      "file": "RBI_RRB_ConcentrationRiskManagement_2026-05-18.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13050",
+        "title": "Reserve Bank of India (Regional Rural Banks – Credit Risk Management) Directions, 2025 (updated as on July 01, 2026)",
+        "entity": "RRB",
+        "subject": "Credit Risk Management",
+        "date": "2026-07-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13050",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/256MD.PDF"
+      },
+      "file": "RBI_RRB_CreditRiskManagement_2026-07-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13051",
+        "title": "Reserve Bank of India (Regional Rural Banks – Credit Information Reporting) Directions, 2025 (Updated as on July 01, 2026)",
+        "entity": "RRB",
+        "subject": "Credit Information Reporting",
+        "date": "2026-07-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13051",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/255MD.PDF"
+      },
+      "file": "RBI_RRB_CreditInformationReporting_2026-07-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13052",
+        "title": "Reserve Bank of India (Regional Rural Banks – Credit Cards and Debit Cards: Issuance and Conduct) Directions, 2025",
+        "entity": "RRB",
+        "subject": "Credit Cards and Debit Cards: Issuance and Conduct",
+        "date": "2026-07-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13052",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/254MD.PDF"
+      },
+      "file": "RBI_RRB_CreditCardsAndDebitCardsIssuanceAndConduct_2026-07-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13053",
+        "title": "Reserve Bank of India (Regional Rural Banks – Credit Facilities) Directions, 2025 (Updated as on April 01, 2026)",
+        "entity": "RRB",
+        "subject": "Credit Facilities",
+        "date": "2026-04-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13053",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/253MD.PDF"
+      },
+      "file": "RBI_RRB_CreditFacilities_2026-04-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13054",
+        "title": "Reserve Bank of India (Regional Rural Banks – Interest Rate on Deposits) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "RRB",
+        "subject": "Interest Rate on Deposits",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13054",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/252MD.PDF"
+      },
+      "file": "RBI_RRB_InterestRateOnDeposits_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13055",
+        "title": "Reserve Bank of India (Regional Rural Banks - Prudential Norms on Capital Adequacy) Directions, 2025 (Updated as on June 16, 2026)",
+        "entity": "RRB",
+        "subject": "Prudential Norms on Capital Adequacy",
+        "date": "2026-06-16",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13055",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/251MD.PDF"
+      },
+      "file": "RBI_RRB_PrudentialNormsOnCapitalAdequacy_2026-06-16.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13056",
+        "title": "Reserve Bank of India (Regional Rural Banks – Cash Reserve Ratio and Statutory Liquidity Ratio) Directions, 2025 (Updated as on October 09, 2026)",
+        "entity": "RRB",
+        "subject": "Cash Reserve Ratio and Statutory Liquidity Ratio",
+        "date": "2026-10-09",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13056",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/250MD.PDF"
+      },
+      "file": "RBI_RRB_CashReserveRatioAndStatutoryLiquidityRatio_2026-10-09.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13057",
+        "title": "Reserve Bank of India (Regional Rural Banks – Governance) Directions, 2025",
+        "entity": "RRB",
+        "subject": "Governance",
+        "date": "2026-10-09",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13057",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/249MD.PDF"
+      },
+      "file": "RBI_RRB_Governance_2026-10-09.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13058",
+        "title": "Reserve Bank of India (Regional Rural Banks – Undertaking of Financial Services) Directions, 2025 (Updated as on October 05, 2026)",
+        "entity": "RRB",
+        "subject": "Undertaking of Financial Services",
+        "date": "2026-10-05",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13058",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/248MD.PDF"
+      },
+      "file": "RBI_RRB_UndertakingOfFinancialServices_2026-10-05.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13059",
+        "title": "Reserve Bank of India (Regional Rural Banks – Digital Banking Channels Authorisation) Directions, 2025",
+        "entity": "RRB",
+        "subject": "Digital Banking Channels Authorisation",
+        "date": "2026-10-05",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13059",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/384MD.PDF"
+      },
+      "file": "RBI_RRB_DigitalBankingChannelsAuthorisation_2026-10-05.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13060",
+        "title": "Reserve Bank of India (Regional Rural Banks – Branch Authorisation) Directions, 2025",
+        "entity": "RRB",
+        "subject": "Branch Authorisation",
+        "date": "2026-10-05",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13060",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/247MD.PDF"
+      },
+      "file": "RBI_RRB_BranchAuthorisation_2026-10-05.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13011",
+        "title": "Reserve Bank of India (Urban Co-operative Banks – Miscellaneous) Directions, 2025",
+        "entity": "UCB",
+        "subject": "Miscellaneous",
+        "date": "2025-11-28",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13011",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/294MDA514F8EED7554D9F8B8DC461B55E4956.PDF"
+      },
+      "file": "RBI_UCB_Miscellaneous_2025-11-28.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13012",
+        "title": "Reserve Bank of India (Urban Co-operative Banks – Managing Risks in Outsourcing) Directions, 2025",
+        "entity": "UCB",
+        "subject": "Managing Risks in Outsourcing",
+        "date": "2025-11-28",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13012",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/293MD6D08F6482DFE4A22AF441AD601136473.PDF"
+      },
+      "file": "RBI_UCB_ManagingRisksInOutsourcing_2025-11-28.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13013",
+        "title": "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Updated as on July 1, 2026)",
+        "entity": "UCB",
+        "subject": "Responsible Business Conduct",
+        "date": "2026-07-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13013",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/292MD76099C95D4BD4139A4EBCDA2F50BEFA2.PDF"
+      },
+      "file": "RBI_UCB_ResponsibleBusinessConduct_2026-07-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13014",
+        "title": "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (Updated as on September 18, 2026)",
+        "entity": "UCB",
+        "subject": "Know Your Customer",
+        "date": "2026-09-18",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13014",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/291MDE108E59AC43D4C13B2D06598B296C877.PDF"
+      },
+      "file": "RBI_UCB_KnowYourCustomer_2026-09-18.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13015",
+        "title": "Reserve Bank of India (Urban Co-operative Banks – Prudential Norms on Declaration of Dividends) Directions, 2025",
+        "entity": "UCB",
+        "subject": "Prudential Norms on Declaration of Dividends",
+        "date": "2026-09-18",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13015",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/290MD616350878BDB425AB674BD8F44CECA6F.PDF"
+      },
+      "file": "RBI_UCB_PrudentialNormsOnDeclarationOfDividends_2026-09-18.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13016",
+        "title": "Reserve Bank of India (Urban Co-operative Banks – Financial Statements: Presentation and Disclosures) Directions, 2025 (Updated as on October 1, 2026)",
+        "entity": "UCB",
+        "subject": "Financial Statements: Presentation and Disclosures",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13016",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/289MDA4C31A1342334925BEA8860F1C07A2E2.PDF"
+      },
+      "file": "RBI_UCB_FinancialStatementsPresentationAndDisclosures_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13017",
+        "title": "Reserve Bank of India (Urban Co-operative Banks – Treatment of Wilful Defaulters and Large Defaulters) Directions, 2025",
+        "entity": "UCB",
+        "subject": "Treatment of Wilful Defaulters and Large Defaulters",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13017",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/288MDFF01AB60686C42C3A362F83E87392224.PDF"
+      },
+      "file": "RBI_UCB_TreatmentOfWilfulDefaultersAndLargeDefaulters_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13018",
+        "title": "Reserve Bank of India (Urban Co-operative Banks – Resolution of Stressed Assets) Directions, 2025 (Updated as on October 1, 2026)",
+        "entity": "UCB",
+        "subject": "Resolution of Stressed Assets",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13018",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/287MDF9C64E970EA74C16A6FEAB59052A0F72.PDF"
+      },
+      "file": "RBI_UCB_ResolutionOfStressedAssets_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13019",
+        "title": "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "UCB",
+        "subject": "Income Recognition, Asset Classification and Provisioning",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13019",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/286MD85DCC2671BCB41DC8B0714812DAB799A.PDF"
+      },
+      "file": "RBI_UCB_IncomeRecognitionAssetClassificationAndProvisioning_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13020",
+        "title": "Reserve Bank of India (Urban Co-operative Banks – Asset Liability Management) Directions, 2025",
+        "entity": "UCB",
+        "subject": "Asset Liability Management",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13020",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/285MDF435283E73444E45A54EC8764ABCC848.PDF"
+      },
+      "file": "RBI_UCB_AssetLiabilityManagement_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13021",
+        "title": "Reserve Bank of India (Urban Co-operative Banks – Classification, Valuation and Operation of Investment Portfolio) Directions, 2025 (Updated as on September 2, 2026)",
+        "entity": "UCB",
+        "subject": "Classification, Valuation and Operation of Investment Portfolio",
+        "date": "2026-09-02",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13021",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/284MD47AE1D934ED549E2AEB98E30D3A85A57.PDF"
+      },
+      "file": "RBI_UCB_ClassificationValuationAndOperationOfInvestmentPortfolio_2026-09-02.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13022",
+        "title": "Reserve Bank of India (Urban Co-operative Banks – Interest Rates on Advances) Directions, 2025",
+        "entity": "UCB",
+        "subject": "Interest Rates on Advances",
+        "date": "2026-09-02",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13022",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/283MDC3CE849D1EE047478359BA164A180EB2.PDF"
+      },
+      "file": "RBI_UCB_InterestRatesOnAdvances_2026-09-02.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13023",
+        "title": "Reserve Bank of India (Urban Co-operative Banks – Transfer and Distribution of Credit Risk) Directions, 2025",
+        "entity": "UCB",
+        "subject": "Transfer and Distribution of Credit Risk",
+        "date": "2026-09-02",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13023",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/282MD963601BD314543AD8105FDAFACD3AA91.PDF"
+      },
+      "file": "RBI_UCB_TransferAndDistributionOfCreditRisk_2026-09-02.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13024",
+        "title": "Reserve Bank of India (Urban Co-operative Banks - Concentration Risk Management) Directions, 2025 (Updated as on October 1, 2026)",
+        "entity": "UCB",
+        "subject": "Concentration Risk Management",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13024",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/281MD5AD018D50ACD4B10AF51DD504AD3DDB3.PDF"
+      },
+      "file": "RBI_UCB_ConcentrationRiskManagement_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13025",
+        "title": "Reserve Bank of India (Urban Co-operative Banks – Credit Risk Management) Directions, 2025 (Updated as on July 01, 2026)",
+        "entity": "UCB",
+        "subject": "Credit Risk Management",
+        "date": "2026-07-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13025",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/280MD71ABEC5E655C4CE7816646F849E5CB29.PDF"
+      },
+      "file": "RBI_UCB_CreditRiskManagement_2026-07-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13026",
+        "title": "Reserve Bank of India (Urban Co-operative Banks – Credit Information Reporting) Directions, 2025 (Updated as on July 01, 2026)",
+        "entity": "UCB",
+        "subject": "Credit Information Reporting",
+        "date": "2026-07-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13026",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/279MD3334DC0D4F8F43068FA37F74DED62382.PDF"
+      },
+      "file": "RBI_UCB_CreditInformationReporting_2026-07-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13027",
+        "title": "Reserve Bank of India (Urban Co-operative Banks – Credit Cards and Debit Cards: Issuance and Conduct) Directions, 2025",
+        "entity": "UCB",
+        "subject": "Credit Cards and Debit Cards: Issuance and Conduct",
+        "date": "2026-07-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13027",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/278MD2C704B1C34BF4E1BB8F6B710190D4E6C.PDF"
+      },
+      "file": "RBI_UCB_CreditCardsAndDebitCardsIssuanceAndConduct_2026-07-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13028",
+        "title": "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025 (Updated as on October 1, 2026)",
+        "entity": "UCB",
+        "subject": "Credit Facilities",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13028",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/277MDFF00147367D64F02899A3A756CDA9093.PDF"
+      },
+      "file": "RBI_UCB_CreditFacilities_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13029",
+        "title": "Reserve Bank of India (Urban Co-operative Banks – Interest Rate on Deposits) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "UCB",
+        "subject": "Interest Rate on Deposits",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13029",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/276MD926CB0F1D85C4C7981A81F01AAEE0D13.PDF"
+      },
+      "file": "RBI_UCB_InterestRateOnDeposits_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13030",
+        "title": "Reserve Bank of India (Urban Co-operative Banks - Prudential Norms on Capital Adequacy) Directions, 2025 (Updated as on June 16, 2026)",
+        "entity": "UCB",
+        "subject": "Prudential Norms on Capital Adequacy",
+        "date": "2026-06-16",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13030",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/275MD3D20366A706C4C13B4FA21A3DC0451A1.PDF"
+      },
+      "file": "RBI_UCB_PrudentialNormsOnCapitalAdequacy_2026-06-16.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13031",
+        "title": "Reserve Bank of India (Urban Co-operative Banks – Cash Reserve Ratio and Statutory Liquidity Ratio) Directions, 2025 (Updated as on October 09, 2026)",
+        "entity": "UCB",
+        "subject": "Cash Reserve Ratio and Statutory Liquidity Ratio",
+        "date": "2026-10-09",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13031",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/274MD3A0AEE03DF1B4F39BB0F0B91BFC73A05.PDF"
+      },
+      "file": "RBI_UCB_CashReserveRatioAndStatutoryLiquidityRatio_2026-10-09.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13032",
+        "title": "Reserve Bank of India (Urban Co-operative Banks - Governance) Directions, 2025 (Updated as on May 25, 2026)",
+        "entity": "UCB",
+        "subject": "Governance",
+        "date": "2026-05-25",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13032",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/273MD1E2C8ADF7F3D4881933547E0AAABCFA4.PDF"
+      },
+      "file": "RBI_UCB_Governance_2026-05-25.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13033",
+        "title": "Reserve Bank of India (Urban Co-operative Banks – Undertaking of Financial Services) Directions, 2025 (Updated as on October 05, 2026)",
+        "entity": "UCB",
+        "subject": "Undertaking of Financial Services",
+        "date": "2026-10-05",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13033",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/272MD6C9694D129BC4A769CBCD6B206A345B5.PDF"
+      },
+      "file": "RBI_UCB_UndertakingOfFinancialServices_2026-10-05.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13034",
+        "title": "Reserve Bank of India (Urban Co-operative Banks – Digital Banking Channels Authorisation) Directions, 2025",
+        "entity": "UCB",
+        "subject": "Digital Banking Channels Authorisation",
+        "date": "2026-10-05",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13034",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/385MDE9EEBCE5D5EA40C5AD9FD122507E94F8.PDF"
+      },
+      "file": "RBI_UCB_DigitalBankingChannelsAuthorisation_2026-10-05.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13036",
+        "title": "Reserve Bank of India (Urban Co-operative Banks – Voluntary Amalgamation) Directions, 2025",
+        "entity": "UCB",
+        "subject": "Voluntary Amalgamation",
+        "date": "2026-10-05",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13036",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/270MD0F410014D53F4900814935480D096DDA.PDF"
+      },
+      "file": "RBI_UCB_VoluntaryAmalgamation_2026-10-05.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13203",
+        "title": "Reserve Bank of India (Urban Co-operative Banks – Licensing, Scheduling and Regulatory Classification) Guidelines, 2025",
+        "entity": "UCB",
+        "subject": "Licensing, Scheduling and Regulatory Classification",
+        "date": "2026-10-05",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13203",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/269MDB68791ED3DA4407596FC88446FC24DF3.PDF"
+      },
+      "file": "RBI_UCB_LicensingSchedulingAndRegulatoryClassification_2026-10-05.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13204",
+        "title": "Reserve Bank of India (Urban Co-operative Banks - Branch Authorisation) Directions, 2025",
+        "entity": "UCB",
+        "subject": "Branch Authorisation",
+        "date": "2026-10-05",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13204",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/271MD5F6E28F2C5AF4B92AE44048FD3C21405.PDF"
+      },
+      "file": "RBI_UCB_BranchAuthorisation_2026-10-05.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13205",
+        "title": "Reserve Bank of India (Rural Co-operative Banks - Branch Authorisation) Directions, 2025",
+        "entity": "RCB",
+        "subject": "Branch Authorisation",
+        "date": "2025-11-28",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13205",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/296MD3B084D4247B940E782DCF35DE02806CB.PDF"
+      },
+      "file": "RBI_RCB_BranchAuthorisation_2025-11-28.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13202",
+        "title": "Reserve Bank of India (Rural Co-operative Banks – Miscellaneous) Directions, 2025",
+        "entity": "RCB",
+        "subject": "Miscellaneous",
+        "date": "2025-11-28",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13202",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/319MDD6043B8B7A0A49CFA8C29881AE174DD6.PDF"
+      },
+      "file": "RBI_RCB_Miscellaneous_2025-11-28.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12986",
+        "title": "Reserve Bank of India (Rural Co-operative Banks – Managing Risks in Outsourcing) Directions, 2025",
+        "entity": "RCB",
+        "subject": "Managing Risks in Outsourcing",
+        "date": "2025-11-28",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12986",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/318MDE0794991DA36479EAF4267E99E78C5D4.PDF"
+      },
+      "file": "RBI_RCB_ManagingRisksInOutsourcing_2025-11-28.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12987",
+        "title": "Reserve Bank of India (Rural Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Updated as on July 1, 2026)",
+        "entity": "RCB",
+        "subject": "Responsible Business Conduct",
+        "date": "2026-07-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12987",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/317MD887462600A924B8CB0DD389AC78041C5.PDF"
+      },
+      "file": "RBI_RCB_ResponsibleBusinessConduct_2026-07-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12988",
+        "title": "Reserve Bank of India (Rural Co-operative Banks – Know Your Customer) Directions, 2025 (Updated as on September 18, 2026)",
+        "entity": "RCB",
+        "subject": "Know Your Customer",
+        "date": "2026-09-18",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12988",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/316MDC827AC45BD1248DFB272637379D4128C.PDF"
+      },
+      "file": "RBI_RCB_KnowYourCustomer_2026-09-18.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12989",
+        "title": "Reserve Bank of India (Rural Co-operative Banks – Prudential Norms on Declaration of Dividends) Directions, 2025",
+        "entity": "RCB",
+        "subject": "Prudential Norms on Declaration of Dividends",
+        "date": "2026-09-18",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12989",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/315MDD4D6D28D4BD84F84A93DBB459D696D04.PDF"
+      },
+      "file": "RBI_RCB_PrudentialNormsOnDeclarationOfDividends_2026-09-18.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12990",
+        "title": "Reserve Bank of India (Rural Co-operative Banks – Financial Statements: Presentation and Disclosures) Directions, 2025 (Updated as on April 1, 2026)",
+        "entity": "RCB",
+        "subject": "Financial Statements: Presentation and Disclosures",
+        "date": "2026-04-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12990",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/314MD105FDB4D92954DC8A332FDDD468727E2.PDF"
+      },
+      "file": "RBI_RCB_FinancialStatementsPresentationAndDisclosures_2026-04-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12991",
+        "title": "Reserve Bank of India (Rural Co-operative Banks – Treatment of Wilful Defaulters and Large Defaulters) Directions, 2025",
+        "entity": "RCB",
+        "subject": "Treatment of Wilful Defaulters and Large Defaulters",
+        "date": "2026-04-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12991",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/313MD02F712F901B74064B5DFB5389AAF4635.PDF"
+      },
+      "file": "RBI_RCB_TreatmentOfWilfulDefaultersAndLargeDefaulters_2026-04-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12992",
+        "title": "Reserve Bank of India (Rural Co-operative Banks – Resolution of Stressed Assets) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "RCB",
+        "subject": "Resolution of Stressed Assets",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12992",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/312MDED63664A2FAD47AAA2AF35B21B42D891.PDF"
+      },
+      "file": "RBI_RCB_ResolutionOfStressedAssets_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12993",
+        "title": "Reserve Bank of India (Rural Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "RCB",
+        "subject": "Income Recognition, Asset Classification and Provisioning",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12993",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/311MD325E093FC9B14A5E8D968E2BFC9A7CE2.PDF"
+      },
+      "file": "RBI_RCB_IncomeRecognitionAssetClassificationAndProvisioning_2026-10-01.txt"
+    },
+    {
+      "kind": "failed",
+      "entry": {
+        "id": "12994",
+        "title": "Reserve Bank of India (Rural Co-operative Banks – Asset Liability Management) Directions, 2025",
+        "entity": "RCB",
+        "subject": "Asset Liability Management",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12994",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/310MDB3001389A9CC4E929E5C95170219D08C.PDF"
+      },
+      "reason": "the page has too little Direction text (3399 words, 0 paragraphs)"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12995",
+        "title": "Reserve Bank of India (Rural Co-operative Banks – Classification, Valuation and Operation of Investment Portfolio) Directions, 2025 (Updated as on May 18, 2026)",
+        "entity": "RCB",
+        "subject": "Classification, Valuation and Operation of Investment Portfolio",
+        "date": "2026-05-18",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12995",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/309MDA721C4C88C1C47618967DEE0A5DD8ECF.PDF"
+      },
+      "file": "RBI_RCB_ClassificationValuationAndOperationOfInvestmentPortfolio_2026-05-18.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12996",
+        "title": "Reserve Bank of India (Rural Co-operative Banks – Interest Rates on Advances) Directions, 2025",
+        "entity": "RCB",
+        "subject": "Interest Rates on Advances",
+        "date": "2026-05-18",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12996",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/308MD5EFEC2756D6C49D89939321BFA1112ED.PDF"
+      },
+      "file": "RBI_RCB_InterestRatesOnAdvances_2026-05-18.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12997",
+        "title": "Reserve Bank of India (Rural Co-operative Banks – Transfer and Distribution of Credit Risk) Directions, 2025",
+        "entity": "RCB",
+        "subject": "Transfer and Distribution of Credit Risk",
+        "date": "2026-05-18",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12997",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/307MDA2E3C66F4060495EB4262788206D4624.PDF"
+      },
+      "file": "RBI_RCB_TransferAndDistributionOfCreditRisk_2026-05-18.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12998",
+        "title": "Reserve Bank of India (Rural Co-operative Banks – Concentration Risk Management) Directions, 2025",
+        "entity": "RCB",
+        "subject": "Concentration Risk Management",
+        "date": "2026-05-18",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12998",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/306MD1B2E712A2C85493B9597D742B7D0723D.PDF"
+      },
+      "file": "RBI_RCB_ConcentrationRiskManagement_2026-05-18.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12999",
+        "title": "Reserve Bank of India (Rural Co-operative Banks – Credit Risk Management) Directions, 2025 (Updated as on July 01, 2026)",
+        "entity": "RCB",
+        "subject": "Credit Risk Management",
+        "date": "2026-07-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12999",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/305MDBAA8E20812664CD58C98C7436D919C49.PDF"
+      },
+      "file": "RBI_RCB_CreditRiskManagement_2026-07-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13000",
+        "title": "Reserve Bank of India (Rural Co-operative Banks – Credit Information Reporting) Directions, 2025 (Updated as on July 01, 2026)",
+        "entity": "RCB",
+        "subject": "Credit Information Reporting",
+        "date": "2026-07-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13000",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/304MDB8CFC8C99FB2410A82F9022648786BD0.PDF"
+      },
+      "file": "RBI_RCB_CreditInformationReporting_2026-07-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13001",
+        "title": "Reserve Bank of India (Rural Co-operative Banks – Debit Cards: Issuance and Conduct) Directions, 2025",
+        "entity": "RCB",
+        "subject": "Debit Cards: Issuance and Conduct",
+        "date": "2026-07-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13001",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/303MD6394576E32E84D3FA6634CBA70F0291A.PDF"
+      },
+      "file": "RBI_RCB_DebitCardsIssuanceAndConduct_2026-07-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13002",
+        "title": "Reserve Bank of India (Rural Co-operative Banks – Credit Facilities) Directions, 2025 (Updated as on April 01, 2026)",
+        "entity": "RCB",
+        "subject": "Credit Facilities",
+        "date": "2026-04-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13002",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/302MD9447AEE4C3A543AA970CAF17ECD0E440.PDF"
+      },
+      "file": "RBI_RCB_CreditFacilities_2026-04-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13003",
+        "title": "Reserve Bank of India (Rural Co-operative Banks – Interest Rate on Deposits) Directions, 2025 (Updated as on August 25, 2026)",
+        "entity": "RCB",
+        "subject": "Interest Rate on Deposits",
+        "date": "2026-08-25",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13003",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/301MD61FDD3EB323E49EEA9A1DFCE704E5BF9.PDF"
+      },
+      "file": "RBI_RCB_InterestRateOnDeposits_2026-08-25.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13004",
+        "title": "Reserve Bank of India (Rural Co-operative Banks – Prudential Norms on Capital Adequacy) Directions, 2025 (Updated as on May 15, 2026)",
+        "entity": "RCB",
+        "subject": "Prudential Norms on Capital Adequacy",
+        "date": "2026-05-15",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13004",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/300MDF58DB7A7A9564C0CA00ABE5D6A0A07F1.PDF"
+      },
+      "file": "RBI_RCB_PrudentialNormsOnCapitalAdequacy_2026-05-15.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13005",
+        "title": "Reserve Bank of India (Rural Co-operative Banks – Cash Reserve Ratio and Statutory Liquidity Ratio) Directions, 2025 (Updated as on October 09, 2026)",
+        "entity": "RCB",
+        "subject": "Cash Reserve Ratio and Statutory Liquidity Ratio",
+        "date": "2026-10-09",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13005",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/299MDEC55794FB96E4E52A5B5D0893EBE36F6.PDF"
+      },
+      "file": "RBI_RCB_CashReserveRatioAndStatutoryLiquidityRatio_2026-10-09.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13006",
+        "title": "Reserve Bank of India (Rural Co-operative Banks - Governance) Directions, 2025 (Updated as on May 25, 2026)",
+        "entity": "RCB",
+        "subject": "Governance",
+        "date": "2026-05-25",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13006",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/298MD47439C1E67454650A666D90BDDE73AC3.PDF"
+      },
+      "file": "RBI_RCB_Governance_2026-05-25.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13007",
+        "title": "Reserve Bank of India (Rural Co-operative Banks – Undertaking of Financial Services) Directions, 2025 (Updated as on October 05, 2026)",
+        "entity": "RCB",
+        "subject": "Undertaking of Financial Services",
+        "date": "2026-10-05",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13007",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/297MD8B97C3B046D84D0BAA969029B3B4F39F.PDF"
+      },
+      "file": "RBI_RCB_UndertakingOfFinancialServices_2026-10-05.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13008",
+        "title": "Reserve Bank of India (Rural Co-operative Banks – Digital Banking Channels Authorisation) Directions, 2025",
+        "entity": "RCB",
+        "subject": "Digital Banking Channels Authorisation",
+        "date": "2026-10-05",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13008",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/386MD2EA5A2249DB94541B485F19F9D6CEC6C.PDF"
+      },
+      "file": "RBI_RCB_DigitalBankingChannelsAuthorisation_2026-10-05.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13010",
+        "title": "Reserve Bank of India (Rural Co-operative Banks - Voluntary Amalgamation) Directions, 2025",
+        "entity": "RCB",
+        "subject": "Voluntary Amalgamation",
+        "date": "2026-10-05",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13010",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/295MD1EAD13C6D93B44E98AB6A4353542054E.PDF"
+      },
+      "file": "RBI_RCB_VoluntaryAmalgamation_2026-10-05.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12966",
+        "title": "Reserve Bank of India (All India Financial Institutions – Miscellaneous) Directions, 2025",
+        "entity": "AIFI",
+        "subject": "Miscellaneous",
+        "date": "2025-11-28",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12966",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/338MD82DA791B78C840DA9CE556AD2F6A099E.PDF"
+      },
+      "file": "RBI_AIFI_Miscellaneous_2025-11-28.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12967",
+        "title": "Reserve Bank of India (All India Financial Institutions – Managing Risks in Outsourcing) Directions, 2025",
+        "entity": "AIFI",
+        "subject": "Managing Risks in Outsourcing",
+        "date": "2025-11-28",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12967",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/337MD82046EB95DF047E7B6D4977E1D1B344E.PDF"
+      },
+      "file": "RBI_AIFI_ManagingRisksInOutsourcing_2025-11-28.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12968",
+        "title": "Reserve Bank of India (All India Financial Institutions – Responsible Business Conduct) Directions, 2025 (Updated as on July 1, 2026)",
+        "entity": "AIFI",
+        "subject": "Responsible Business Conduct",
+        "date": "2026-07-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12968",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/336MDE82A669C159C41D09B212DDF2908364A.PDF"
+      },
+      "file": "RBI_AIFI_ResponsibleBusinessConduct_2026-07-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12969",
+        "title": "Reserve Bank of India (All India Financial Institutions – Know Your Customer) Directions, 2025 (Updated as on December 29, 2025)",
+        "entity": "AIFI",
+        "subject": "Know Your Customer",
+        "date": "2025-12-29",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12969",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/335MDB36143CAC69041858F40094B961AD8D1.PDF"
+      },
+      "file": "RBI_AIFI_KnowYourCustomer_2025-12-29.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12970",
+        "title": "Reserve Bank of India (All India Financial Institutions – Financial Statements: Presentation and Disclosures) Directions, 2025 (Updated as on April 1, 2026)",
+        "entity": "AIFI",
+        "subject": "Financial Statements: Presentation and Disclosures",
+        "date": "2026-04-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12970",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/334MDBA729BB698594DF88D0C0F8AD14D6051.PDF"
+      },
+      "file": "RBI_AIFI_FinancialStatementsPresentationAndDisclosures_2026-04-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12971",
+        "title": "Reserve Bank of India (All India Financial Institutions – Treatment of Wilful Defaulters and Large Defaulters) Directions, 2025",
+        "entity": "AIFI",
+        "subject": "Treatment of Wilful Defaulters and Large Defaulters",
+        "date": "2026-04-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12971",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/333MD5058C30FAE2B4BF7A6FA46FBF5BA1860.PDF"
+      },
+      "file": "RBI_AIFI_TreatmentOfWilfulDefaultersAndLargeDefaulters_2026-04-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12972",
+        "title": "Reserve Bank of India (All India Financial Institutions – Resolution of Stressed Assets) Directions, 2025 (Updated as on October 1, 2026)",
+        "entity": "AIFI",
+        "subject": "Resolution of Stressed Assets",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12972",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/332MD172466A0BC46438DB5E53C03F90E5D97.PDF"
+      },
+      "file": "RBI_AIFI_ResolutionOfStressedAssets_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12973",
+        "title": "Reserve Bank of India (All India Financial Institutions – Income Recognition, Asset Classification and Provisioning) Directions, 2025 (Updated as on October 01, 2026)",
+        "entity": "AIFI",
+        "subject": "Income Recognition, Asset Classification and Provisioning",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12973",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/331MD8F94924174D045A9A61DB7472C935BBB.PDF"
+      },
+      "file": "RBI_AIFI_IncomeRecognitionAssetClassificationAndProvisioning_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12974",
+        "title": "Reserve Bank of India (All India Financial Institutions – Asset Liability Management) Directions, 2025",
+        "entity": "AIFI",
+        "subject": "Asset Liability Management",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12974",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/330MD8EE03EACE9C840B78782487A56262606.PDF"
+      },
+      "file": "RBI_AIFI_AssetLiabilityManagement_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12975",
+        "title": "Reserve Bank of India (All India Financial Institutions – Classification, Valuation and Operation of Investment Portfolio) Directions, 2025 (Updated as on September 22, 2026)",
+        "entity": "AIFI",
+        "subject": "Classification, Valuation and Operation of Investment Portfolio",
+        "date": "2026-09-22",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12975",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/329MDB471ED6596B74577A0D9BC3296ECC859.PDF"
+      },
+      "file": "RBI_AIFI_ClassificationValuationAndOperationOfInvestmentPortfolio_2026-09-22.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12976",
+        "title": "Reserve Bank of India (All India Financial Institutions – Securitisation Transactions) Directions, 2025",
+        "entity": "AIFI",
+        "subject": "Securitisation Transactions",
+        "date": "2026-09-22",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12976",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/328MDCA89E7AD35574A5E8A94F83F329293A2.PDF"
+      },
+      "file": "RBI_AIFI_SecuritisationTransactions_2026-09-22.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12977",
+        "title": "Reserve Bank of India (All India Financial Institutions – Transfer and Distribution of Credit Risk) Directions, 2025",
+        "entity": "AIFI",
+        "subject": "Transfer and Distribution of Credit Risk",
+        "date": "2026-09-22",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12977",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/327MD7EA8E880A8D64D06B8AE74D8EDF60F17.PDF"
+      },
+      "file": "RBI_AIFI_TransferAndDistributionOfCreditRisk_2026-09-22.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12978",
+        "title": "Reserve Bank of India (All India Financial Institutions – Concentration Risk Management) Directions, 2025",
+        "entity": "AIFI",
+        "subject": "Concentration Risk Management",
+        "date": "2026-09-22",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12978",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/326MD7CB162D66FB043AFA384B6ED63EFA5D7.PDF"
+      },
+      "file": "RBI_AIFI_ConcentrationRiskManagement_2026-09-22.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12979",
+        "title": "Reserve Bank of India (All India Financial Institutions – Credit Risk Management) Directions, 2025 (Updated as on July 01, 2026)",
+        "entity": "AIFI",
+        "subject": "Credit Risk Management",
+        "date": "2026-07-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12979",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/325MD9D1E9340756A42F183443F73A0B46998.PDF"
+      },
+      "file": "RBI_AIFI_CreditRiskManagement_2026-07-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12980",
+        "title": "Reserve Bank of India (All India Financial Institutions – Credit Information Reporting) Directions, 2025 (Updated as on July 01, 2026)",
+        "entity": "AIFI",
+        "subject": "Credit Information Reporting",
+        "date": "2026-07-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12980",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/324MD7A26BF797952433E8A8D59AA98A79999.PDF"
+      },
+      "file": "RBI_AIFI_CreditInformationReporting_2026-07-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12981",
+        "title": "Reserve Bank of India (All India Financial Institutions – Credit Facilities) Directions, 2025 (Updated as on October 1, 2026)",
+        "entity": "AIFI",
+        "subject": "Credit Facilities",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12981",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/323MDC03F7527B77E43B586042F9F3104C2B7.PDF"
+      },
+      "file": "RBI_AIFI_CreditFacilities_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12982",
+        "title": "Reserve Bank of India (All India Financial Institutions– Resource Raising Norms) Directions, 2025",
+        "entity": "AIFI",
+        "subject": "",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12982",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/322MD52B038D169F34D5C9851D5F02E1C7044.PDF"
+      },
+      "file": "RBI_AIFI_AllIndiaFinancialInstitutions_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12983",
+        "title": "Reserve Bank of India (All India Financial Institutions - Prudential Norms on Capital Adequacy) Directions, 2025 (Updated as on October 07, 2026)",
+        "entity": "AIFI",
+        "subject": "Prudential Norms on Capital Adequacy",
+        "date": "2026-10-07",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12983",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/321MDD26060BC94C943C8B5907F5E328E0F1B.PDF"
+      },
+      "file": "RBI_AIFI_PrudentialNormsOnCapitalAdequacy_2026-10-07.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12984",
+        "title": "Reserve Bank of India (All India Financial Institutions – Undertaking of Financial Services) Directions, 2025 (Updated as on October 05, 2026)",
+        "entity": "AIFI",
+        "subject": "Undertaking of Financial Services",
+        "date": "2026-10-05",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12984",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/320MDC5714911D38A471980DD2D5D9DB3AECD.PDF"
+      },
+      "file": "RBI_AIFI_UndertakingOfFinancialServices_2026-10-05.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12927",
+        "title": "Reserve Bank of India (Asset Reconstruction Companies – Know Your Customer) Directions, 2025 (Updated as on December 29, 2025)",
+        "entity": "ARC",
+        "subject": "Know Your Customer",
+        "date": "2025-12-29",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12927",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/377MDC2C0B12BF5FA4716B1186CBAFBAEE6DC.PDF"
+      },
+      "file": "RBI_ARC_KnowYourCustomer_2025-12-29.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12928",
+        "title": "Reserve Bank of India (Asset Reconstruction Companies – Treatment of Wilful Defaulters and Large Defaulters) Directions, 2025",
+        "entity": "ARC",
+        "subject": "Treatment of Wilful Defaulters and Large Defaulters",
+        "date": "2025-12-29",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12928",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/376MD90C9663D1BA3430989254B93FFC0C975.PDF"
+      },
+      "file": "RBI_ARC_TreatmentOfWilfulDefaultersAndLargeDefaulters_2025-12-29.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12929",
+        "title": "Reserve Bank of India (Asset Reconstruction Companies – Credit Information Reporting) Directions, 2025 (Updated as on July 01, 2026)",
+        "entity": "ARC",
+        "subject": "Credit Information Reporting",
+        "date": "2026-07-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12929",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/375MD4501F9CAB74942A5862702FA20D4F275.PDF"
+      },
+      "file": "RBI_ARC_CreditInformationReporting_2026-07-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12930",
+        "title": "Reserve Bank of India (Asset Reconstruction Companies) Directions, 2025 (Updated as on March 10, 2026)",
+        "entity": "ARC",
+        "subject": "",
+        "date": "2026-03-10",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12930",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/374MD5EB12B213C134165BBC19F6F9B01434A.PDF"
+      },
+      "file": "RBI_ARC_AssetReconstructionCompanies_2026-03-10.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12925",
+        "title": "Reserve Bank of India (Credit Information Companies – Managing Risks in Outsourcing) Directions, 2025",
+        "entity": "CICO",
+        "subject": "Managing Risks in Outsourcing",
+        "date": "2025-11-28",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12925",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/379MD4FB63C400E634A6EA5E9F800150E0643.PDF"
+      },
+      "file": "RBI_CICO_ManagingRisksInOutsourcing_2025-11-28.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "12926",
+        "title": "Reserve Bank of India (Credit Information Companies) Directions, 2025 (Updated as on July 01, 2026)",
+        "entity": "CICO",
+        "subject": "",
+        "date": "2026-07-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12926",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/378MD65D46FCCF0C34491B34505C6E1DACFFE.PDF"
+      },
+      "file": "RBI_CICO_CreditInformationCompanies_2026-07-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13637",
+        "title": "Reserve Bank of India (Commercial Banks – Miscellaneous) Supervisory Directions, 2026 (Updated as on October 01, 2026)",
+        "entity": "CB",
+        "subject": "Miscellaneous (Supervisory)",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13637",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/416MD53D6A6765E6649B6AAABB58C0E4C7EFB.PDF"
+      },
+      "file": "RBI_CB_MiscellaneousSupervisory_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13638",
+        "title": "Reserve Bank of India (Commercial Banks – Supervisory Returns) Directions, 2026",
+        "entity": "CB",
+        "subject": "Supervisory Returns",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13638",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/415MD17AD8787C68848D58600F61E35468861.PDF"
+      },
+      "file": "RBI_CB_SupervisoryReturns_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13639",
+        "title": "Reserve Bank of India (Commercial Banks – Statutory Audit) Directions, 2026 (Updated as on October 01, 2026)",
+        "entity": "CB",
+        "subject": "Statutory Audit",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13639",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/414MDEB929BD427B7443C98B182F2A13E1396.PDF"
+      },
+      "file": "RBI_CB_StatutoryAudit_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13640",
+        "title": "Reserve Bank of India (Commercial Banks - Internal Audit Function) Directions, 2026 (Updated as on October 1, 2026)",
+        "entity": "CB",
+        "subject": "Internal Audit Function",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13640",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/413MD4F9FF319B5954ED1998D65025BDCBFDA.PDF"
+      },
+      "file": "RBI_CB_InternalAuditFunction_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13641",
+        "title": "Reserve Bank of India (Commercial Banks – Fraud Risk Management) Directions, 2026",
+        "entity": "CB",
+        "subject": "Fraud Risk Management",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13641",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/412MD5B6CA712E156413BACDEA9DD5CF5D1EF.PDF"
+      },
+      "file": "RBI_CB_FraudRiskManagement_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13642",
+        "title": "Reserve Bank of India (Commercial Banks – Digital Payment Security Controls) Directions, 2026 (Updated as on October 01, 2026)",
+        "entity": "CB",
+        "subject": "Digital Payment Security Controls",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13642",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/411MD1918998D1AD74F159D57664FB10E053F.PDF"
+      },
+      "file": "RBI_CB_DigitalPaymentSecurityControls_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13643",
+        "title": "Reserve Bank of India (Commercial Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 (Updated as on October 01, 2026)",
+        "entity": "CB",
+        "subject": "Cybersecurity, Technology: Risk, Resilience and Assurance Framework",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13643",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/410MD1C1DD4C43C9C49ED9033D64902636D9C.PDF"
+      },
+      "file": "RBI_CB_CybersecurityTechnologyRiskResilienceAndAssuranceFramework_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13644",
+        "title": "Reserve Bank of India (Commercial Banks – Concurrent Audit) Directions, 2026 (Updated as on October 01, 2026)",
+        "entity": "CB",
+        "subject": "Concurrent Audit",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13644",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/409MD13EB09368FC543A2BEDF3B9E8F2C9A6A.PDF"
+      },
+      "file": "RBI_CB_ConcurrentAudit_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13645",
+        "title": "Reserve Bank of India (Commercial Banks - Compliance Function) Directions, 2026",
+        "entity": "CB",
+        "subject": "Compliance Function",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13645",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/408MD83CAFF1305FB4180A6C3B4E68C88ED09.PDF"
+      },
+      "file": "RBI_CB_ComplianceFunction_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13628",
+        "title": "Reserve Bank of India (Small Finance Banks – Miscellaneous) Supervisory Directions, 2026 (Updated as on October 01, 2026)",
+        "entity": "SFB",
+        "subject": "Miscellaneous (Supervisory)",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13628",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/425MD0436481B095C48CD89101DA2ACCD152E.PDF"
+      },
+      "file": "RBI_SFB_MiscellaneousSupervisory_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13629",
+        "title": "Reserve Bank of India (Small Finance Banks - Supervisory Returns) Directions, 2026",
+        "entity": "SFB",
+        "subject": "Supervisory Returns",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13629",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/424MD2CF5C97A54FA4C2883108496BBEF2D80.PDF"
+      },
+      "file": "RBI_SFB_SupervisoryReturns_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13630",
+        "title": "Reserve Bank of India (Small Finance Banks – Statutory Audit) Directions, 2026 (Updated as on October 01, 2026)",
+        "entity": "SFB",
+        "subject": "Statutory Audit",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13630",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/423MD425FF643D83E4234949863E6681E0BC3.PDF"
+      },
+      "file": "RBI_SFB_StatutoryAudit_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13631",
+        "title": "Reserve Bank of India (Small Finance Banks - Internal Audit Function) Directions, 2026 (Updated as on October 1, 2026)",
+        "entity": "SFB",
+        "subject": "Internal Audit Function",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13631",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/422MD40D63D4AC3564816952B97A16E1AFABD.PDF"
+      },
+      "file": "RBI_SFB_InternalAuditFunction_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13632",
+        "title": "Reserve Bank of India (Small Finance Banks – Fraud Risk Management) Directions, 2026",
+        "entity": "SFB",
+        "subject": "Fraud Risk Management",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13632",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/421MD045AAA3F34354D88B80AB52E2EFBBBA1.PDF"
+      },
+      "file": "RBI_SFB_FraudRiskManagement_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13633",
+        "title": "Reserve Bank of India (Small Finance Banks – Digital Payment Security Controls) Directions, 2026 (Updated as on October 01, 2026)",
+        "entity": "SFB",
+        "subject": "Digital Payment Security Controls",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13633",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/420MD29384D707EBB4C938067734D3B24D278.PDF"
+      },
+      "file": "RBI_SFB_DigitalPaymentSecurityControls_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13634",
+        "title": "Reserve Bank of India (Small Finance Banks - Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 (Updated as on October 01, 2026)",
+        "entity": "SFB",
+        "subject": "Cybersecurity, Technology: Risk, Resilience and Assurance Framework",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13634",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/419MD2FBDBDE1A8C948B79579A76A9BC83E21.PDF"
+      },
+      "file": "RBI_SFB_CybersecurityTechnologyRiskResilienceAndAssuranceFramework_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13635",
+        "title": "Reserve Bank of India (Small Finance Banks – Concurrent Audit) Directions, 2026 (Updated as on October 01, 2026)",
+        "entity": "SFB",
+        "subject": "Concurrent Audit",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13635",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/418MD59AF663B94CE4CA4AED6B0F320D63F27.PDF"
+      },
+      "file": "RBI_SFB_ConcurrentAudit_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13636",
+        "title": "Reserve Bank of India (Small Finance Banks - Compliance Function) Directions, 2026",
+        "entity": "SFB",
+        "subject": "Compliance Function",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13636",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/417MDBF2FB62647A34F518725C7419A522A1A.PDF"
+      },
+      "file": "RBI_SFB_ComplianceFunction_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13619",
+        "title": "Reserve Bank of India (Payments Banks – Miscellaneous) Supervisory Directions, 2026 (Updated as on October 01, 2026)",
+        "entity": "PB",
+        "subject": "Miscellaneous (Supervisory)",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13619",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/434MDB0864F4A89F445818734DA5107794020.PDF"
+      },
+      "file": "RBI_PB_MiscellaneousSupervisory_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13620",
+        "title": "Reserve Bank of India (Payments Banks - Supervisory Returns) Directions, 2026",
+        "entity": "PB",
+        "subject": "Supervisory Returns",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13620",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/433MD144CFE8D6C744FDABF82F09A06E54704.PDF"
+      },
+      "file": "RBI_PB_SupervisoryReturns_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13621",
+        "title": "Reserve Bank of India (Payments Banks – Statutory Audit) Directions, 2026 (Updated as on October 01, 2026)",
+        "entity": "PB",
+        "subject": "Statutory Audit",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13621",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/432MD02061AE612F1453BAD8A821EBECC8F58.PDF"
+      },
+      "file": "RBI_PB_StatutoryAudit_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13622",
+        "title": "Reserve Bank of India (Payments Banks - Internal Audit Function) Directions, 2026 (Updated as on October 1, 2026)",
+        "entity": "PB",
+        "subject": "Internal Audit Function",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13622",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/431MDACE5BE38F43D4579B03E9DF6F96DA7B7.PDF"
+      },
+      "file": "RBI_PB_InternalAuditFunction_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13623",
+        "title": "Reserve Bank of India (Payments Banks – Fraud Risk Management) Directions, 2026",
+        "entity": "PB",
+        "subject": "Fraud Risk Management",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13623",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/430MD8AFE9055BACE46968BC6E8CB3112471B.PDF"
+      },
+      "file": "RBI_PB_FraudRiskManagement_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13624",
+        "title": "Reserve Bank of India (Payments Banks – Digital Payment Security Controls) Directions, 2026 (Updated as on October 01, 2026)",
+        "entity": "PB",
+        "subject": "Digital Payment Security Controls",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13624",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/429MD335484C7D27C4AC58720D636CA735A25.PDF"
+      },
+      "file": "RBI_PB_DigitalPaymentSecurityControls_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13625",
+        "title": "Reserve Bank of India (Payments Banks - Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 (Updated as on October 01, 2026)",
+        "entity": "PB",
+        "subject": "Cybersecurity, Technology: Risk, Resilience and Assurance Framework",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13625",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/428MD47757204F5E54CE99FB1E19E8C458655.PDF"
+      },
+      "file": "RBI_PB_CybersecurityTechnologyRiskResilienceAndAssuranceFramework_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13626",
+        "title": "Reserve Bank of India (Payments Banks – Concurrent Audit) Directions, 2026 (Updated as on October 01, 2026)",
+        "entity": "PB",
+        "subject": "Concurrent Audit",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13626",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/427MD7FCE1B261A9043DC9F6B526DAC24BCF3.PDF"
+      },
+      "file": "RBI_PB_ConcurrentAudit_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13627",
+        "title": "Reserve Bank of India (Payments Banks - Compliance Function) Directions, 2026",
+        "entity": "PB",
+        "subject": "Compliance Function",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13627",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/426MDAC33102EE3FA40DA842AAF54921D76DD.PDF"
+      },
+      "file": "RBI_PB_ComplianceFunction_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13603",
+        "title": "Reserve Bank of India (Local Area Banks – Miscellaneous) Supervisory Directions, 2026 (Updated as on October 01, 2026)",
+        "entity": "LAB",
+        "subject": "Miscellaneous (Supervisory)",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13603",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/450MD9EEAB01F633148768CC03DEEA746654E.PDF"
+      },
+      "file": "RBI_LAB_MiscellaneousSupervisory_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13604",
+        "title": "Reserve Bank of India (Local Area Banks - Supervisory Returns) Directions, 2026",
+        "entity": "LAB",
+        "subject": "Supervisory Returns",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13604",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/449MD116AEA06D1C141EDA717FDD5B72BB988.PDF"
+      },
+      "file": "RBI_LAB_SupervisoryReturns_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13605",
+        "title": "Reserve Bank of India (Local Area Banks – Statutory Audit) Directions, 2026 (Updated as on October 01, 2026)",
+        "entity": "LAB",
+        "subject": "Statutory Audit",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13605",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/448MDEB239D081FB94715A7DA64D5F34CC51D.PDF"
+      },
+      "file": "RBI_LAB_StatutoryAudit_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13606",
+        "title": "Reserve Bank of India (Local Area Banks - Internal Audit Function) Directions, 2026 (Updated as on October 1, 2026)",
+        "entity": "LAB",
+        "subject": "Internal Audit Function",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13606",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/447MDBF165A2602F944F79E739038F8807402.PDF"
+      },
+      "file": "RBI_LAB_InternalAuditFunction_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13607",
+        "title": "Reserve Bank of India (Local Area Banks – Fraud Risk Management) Directions, 2026",
+        "entity": "LAB",
+        "subject": "Fraud Risk Management",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13607",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/446MDF0DB1395806B4600842005FCA98583BE.PDF"
+      },
+      "file": "RBI_LAB_FraudRiskManagement_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13608",
+        "title": "Reserve Bank of India (Local Area Banks – Concurrent Audit) Directions, 2026 (Updated as on October 01, 2026)",
+        "entity": "LAB",
+        "subject": "Concurrent Audit",
+        "date": "2026-10-01",
+        "dateSource": "updated",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13608",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/445MD0C4C20C6998646ABAC1E8634D932999D.PDF"
+      },
+      "file": "RBI_LAB_ConcurrentAudit_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13609",
+        "title": "Reserve Bank of India (Local Area Banks - Compliance Function) Directions, 2026",
+        "entity": "LAB",
+        "subject": "Compliance Function",
+        "date": "2026-10-01",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13609",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/444MDF1F447E6FD10463DAEDCAA55AEBC11ED.PDF"
+      },
+      "file": "RBI_LAB_ComplianceFunction_2026-10-01.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13598",
+        "title": "Reserve Bank of India (Regional Rural Banks - Miscellaneous) Supervisory Directions, 2026",
+        "entity": "RRB",
+        "subject": "Miscellaneous (Supervisory)",
+        "date": "2026-07-31",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13598",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/455MDC05EBF7DB224411BA9BCFB752F1AA5C3.PDF"
+      },
+      "file": "RBI_RRB_MiscellaneousSupervisory_2026-07-31.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13599",
+        "title": "Reserve Bank of India (Regional Rural Banks – Fraud Risk Management) Directions, 2026",
+        "entity": "RRB",
         "subject": "Fraud Risk Management",
         "date": "2026-07-31",
         "dateSource": "listed",
-        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13590",
-        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/463MDC5167A28A3B24A2B856804E201261635.PDF"
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13599",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/454MD3627FA91C182430CB1E49367CA5A9896.PDF"
       },
-      "file": "RBI_NBFC_FraudRiskManagement_2026-07-31.txt"
+      "file": "RBI_RRB_FraudRiskManagement_2026-07-31.txt"
     },
     {
       "kind": "added",
       "entry": {
-        "id": "13591",
-        "title": "Reserve Bank of India (Non-Banking Financial Companies – Digital Payment Security Controls) Directions, 2026",
-        "entity": "NBFC",
+        "id": "13610",
+        "title": "Reserve Bank of India (Urban Co-operative Banks - Miscellaneous) Supervisory Directions, 2026",
+        "entity": "UCB",
+        "subject": "Miscellaneous (Supervisory)",
+        "date": "2026-07-31",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13610",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/443MD40CA627030B44C78A2B73D3CE3BE4E98.PDF"
+      },
+      "file": "RBI_UCB_MiscellaneousSupervisory_2026-07-31.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13611",
+        "title": "Reserve Bank of India (Urban Co-operative Banks - Supervisory Returns) Directions, 2026",
+        "entity": "UCB",
+        "subject": "Supervisory Returns",
+        "date": "2026-07-31",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13611",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/442MD0BA25C6023EF4C10A10B90D638D6B00D.PDF"
+      },
+      "file": "RBI_UCB_SupervisoryReturns_2026-07-31.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13612",
+        "title": "Reserve Bank of India (Urban Co-operative Banks - Statutory Audit) Directions, 2026",
+        "entity": "UCB",
+        "subject": "Statutory Audit",
+        "date": "2026-07-31",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13612",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/441MD53753CC8209F499E84242D70BF5AAB9F.PDF"
+      },
+      "file": "RBI_UCB_StatutoryAudit_2026-07-31.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13613",
+        "title": "Reserve Bank of India (Urban Co-operative Banks - Internal Audit Function) Directions, 2026",
+        "entity": "UCB",
+        "subject": "Internal Audit Function",
+        "date": "2026-07-31",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13613",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/440MDAD4DA76A732549728DFC3DC643051CA0.PDF"
+      },
+      "file": "RBI_UCB_InternalAuditFunction_2026-07-31.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13614",
+        "title": "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026",
+        "entity": "UCB",
+        "subject": "Fraud Risk Management",
+        "date": "2026-07-31",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13614",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/439MD31E8DC47A27C4FE6B43005D22E4F6CB7.PDF"
+      },
+      "file": "RBI_UCB_FraudRiskManagement_2026-07-31.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13615",
+        "title": "Reserve Bank of India (Urban Co-operative Banks – Digital Payment Security Controls) Directions, 2026",
+        "entity": "UCB",
         "subject": "Digital Payment Security Controls",
         "date": "2026-07-31",
         "dateSource": "listed",
-        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13591",
-        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/462MD7323FF342D124FAF9BC3B3F7E4F837A5.PDF"
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13615",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/438MDD999C3E155F8479AA7075B10FAF82870.PDF"
       },
-      "file": "RBI_NBFC_DigitalPaymentSecurityControls_2026-07-31.txt"
+      "file": "RBI_UCB_DigitalPaymentSecurityControls_2026-07-31.txt"
     },
     {
       "kind": "added",
       "entry": {
-        "id": "13592",
-        "title": "Reserve Bank of India (Non-Banking Financial Companies – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026",
-        "entity": "NBFC",
+        "id": "13616",
+        "title": "Reserve Bank of India (Urban Co-operative Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026",
+        "entity": "UCB",
         "subject": "Cybersecurity, Technology: Risk, Resilience and Assurance Framework",
         "date": "2026-07-31",
         "dateSource": "listed",
-        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13592",
-        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/461MD9FAF2CD7550844EE9A70C884DBE4A8A6.PDF"
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13616",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/437MDA9AD9C6F79B74CC8ABD98AAB32B1CD7D.PDF"
       },
-      "file": "RBI_NBFC_CybersecurityTechnologyRiskResilienceAndAssuranceFramework_2026-07-31.txt"
+      "file": "RBI_UCB_CybersecurityTechnologyRiskResilienceAndAssuranceFramework_2026-07-31.txt"
     },
     {
       "kind": "added",
       "entry": {
-        "id": "13593",
-        "title": "Reserve Bank of India (Non-Banking Financial Companies - Compliance Function) Directions, 2026",
-        "entity": "NBFC",
+        "id": "13617",
+        "title": "Reserve Bank of India (Urban Co-operative Banks – Concurrent Audit) Directions, 2026",
+        "entity": "UCB",
+        "subject": "Concurrent Audit",
+        "date": "2026-07-31",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13617",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/436MD1749C7AECBD84DA589A814082520A61A.PDF"
+      },
+      "file": "RBI_UCB_ConcurrentAudit_2026-07-31.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13618",
+        "title": "Reserve Bank of India (Urban Co-operative Banks - Compliance Function) Directions, 2026",
+        "entity": "UCB",
         "subject": "Compliance Function",
         "date": "2026-07-31",
         "dateSource": "listed",
-        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13593",
-        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/460MD930686EC27D04B4AA9DF4A3481CDD465.PDF"
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13618",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/435MD3E78BD10EF6B4B0D8E7A686F5515990E.PDF"
       },
-      "file": "RBI_NBFC_ComplianceFunction_2026-07-31.txt"
+      "file": "RBI_UCB_ComplianceFunction_2026-07-31.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13600",
+        "title": "Reserve Bank of India (Rural Co-operative Banks - Miscellaneous) Supervisory Directions, 2026",
+        "entity": "RCB",
+        "subject": "Miscellaneous (Supervisory)",
+        "date": "2026-07-31",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13600",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/453MD62DE2F74F5754FF89FCE75096ADFA2AF.PDF"
+      },
+      "file": "RBI_RCB_MiscellaneousSupervisory_2026-07-31.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13601",
+        "title": "Reserve Bank of India (Rural Co-operative Banks - Statutory Audit) Directions, 2026",
+        "entity": "RCB",
+        "subject": "Statutory Audit",
+        "date": "2026-07-31",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13601",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/452MD687C391BD41D4A4BA803192EC00E5334.PDF"
+      },
+      "file": "RBI_RCB_StatutoryAudit_2026-07-31.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13602",
+        "title": "Reserve Bank of India (Rural Co-operative Banks – Fraud Risk Management) Directions, 2026",
+        "entity": "RCB",
+        "subject": "Fraud Risk Management",
+        "date": "2026-07-31",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13602",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/451MD722AF863DDEA43F29EA4828F2038670D.PDF"
+      },
+      "file": "RBI_RCB_FraudRiskManagement_2026-07-31.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13594",
+        "title": "Reserve Bank of India (All India Financial Institutions - Miscellaneous) Supervisory Directions, 2026",
+        "entity": "AIFI",
+        "subject": "Miscellaneous (Supervisory)",
+        "date": "2026-07-31",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13594",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/459MD246DBC64D787490CA734181844D21432.PDF"
+      },
+      "file": "RBI_AIFI_MiscellaneousSupervisory_2026-07-31.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13595",
+        "title": "Reserve Bank of India (All India Financial Institutions - Supervisory Returns) Directions, 2026",
+        "entity": "AIFI",
+        "subject": "Supervisory Returns",
+        "date": "2026-07-31",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13595",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/458MD364EFCA1964B4A9D88DBC6F0D774C920.PDF"
+      },
+      "file": "RBI_AIFI_SupervisoryReturns_2026-07-31.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13596",
+        "title": "Reserve Bank of India (All India Financial Institutions – Fraud Risk Management) Directions, 2026",
+        "entity": "AIFI",
+        "subject": "Fraud Risk Management",
+        "date": "2026-07-31",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13596",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/457MDAC203EBBDF604A81958E02BB2C4BB1B1.PDF"
+      },
+      "file": "RBI_AIFI_FraudRiskManagement_2026-07-31.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13597",
+        "title": "Reserve Bank of India (All India Financial Institutions – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026",
+        "entity": "AIFI",
+        "subject": "Cybersecurity, Technology: Risk, Resilience and Assurance Framework",
+        "date": "2026-07-31",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13597",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/456MDC4C94C45185348009970C11F344F27C4.PDF"
+      },
+      "file": "RBI_AIFI_CybersecurityTechnologyRiskResilienceAndAssuranceFramework_2026-07-31.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13584",
+        "title": "Reserve Bank of India (Asset Reconstruction Companies - Supervisory Returns) Directions, 2026",
+        "entity": "ARC",
+        "subject": "Supervisory Returns",
+        "date": "2026-07-31",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13584",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/469MDD14C26A537384DFA85C27DFF81A91765.PDF"
+      },
+      "file": "RBI_ARC_SupervisoryReturns_2026-07-31.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13582",
+        "title": "Reserve Bank of India (Credit Information Companies - Miscellaneous) Supervisory Directions, 2026",
+        "entity": "CICO",
+        "subject": "Miscellaneous (Supervisory)",
+        "date": "2026-07-31",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13582",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/471MD76C394F39ABC4C0998D865E923481A06.PDF"
+      },
+      "file": "RBI_CICO_MiscellaneousSupervisory_2026-07-31.txt"
+    },
+    {
+      "kind": "added",
+      "entry": {
+        "id": "13583",
+        "title": "Reserve Bank of India (Credit Information Companies – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026",
+        "entity": "CICO",
+        "subject": "Cybersecurity, Technology: Risk, Resilience and Assurance Framework",
+        "date": "2026-07-31",
+        "dateSource": "listed",
+        "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13583",
+        "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/470MD9D03D4E25E864955B59B7A17DA164DB9.PDF"
+      },
+      "file": "RBI_CICO_CybersecurityTechnologyRiskResilienceAndAssuranceFramework_2026-07-31.txt"
     }
   ],
-  "notCovered": []
+  "notCovered": [
+    {
+      "id": "13159",
+      "title": "Reserve Bank of India (Commercial Banks - Prudential Norms on Capital Adequacy) Directions, 2025 (Updated as on October 07, 2026)",
+      "entity": "CB",
+      "subject": "Prudential Norms on Capital Adequacy",
+      "date": "2026-10-07",
+      "dateSource": "updated",
+      "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13159",
+      "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/151MD.PDF"
+    },
+    {
+      "id": "13045",
+      "title": "Reserve Bank of India (Regional Rural Banks – Asset Liability Management) Directions, 2025",
+      "entity": "RRB",
+      "subject": "Asset Liability Management",
+      "date": "2026-10-01",
+      "dateSource": "listed",
+      "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13045",
+      "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/261MD.PDF"
+    },
+    {
+      "id": "12994",
+      "title": "Reserve Bank of India (Rural Co-operative Banks – Asset Liability Management) Directions, 2025",
+      "entity": "RCB",
+      "subject": "Asset Liability Management",
+      "date": "2026-10-01",
+      "dateSource": "listed",
+      "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12994",
+      "pdfUrl": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/310MDB3001389A9CC4E929E5C95170219D08C.PDF"
+    }
+  ]
 }

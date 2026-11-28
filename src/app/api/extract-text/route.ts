@@ -1,13 +1,41 @@
 import type { NextRequest } from 'next/server';
+import { generateText } from '../../../lib/llm';
 
-/** Extracts text from an uploaded PDF so it can be checked against a Direction. Text files are read in the browser. */
+export const maxDuration = 60;
+
+const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/heic', 'image/heif'];
+
+/** Reads a flowchart, screen design or photo of a process with Gemini and writes it out as numbered steps. */
+async function imageToSteps(buffer: Buffer, mimeType: string): Promise<string> {
+  const { text } = await generateText(
+    [
+      { inlineData: { data: buffer.toString('base64'), mimeType } },
+      `This image shows a product journey, process flow, flowchart or app screens of an Indian bank, NBFC or other financial company.
+Write it out as a numbered list of steps, one per line, in the order a customer or the process goes through them. Keep every detail shown: amounts, percentages, timings, decisions and branches (write a branch as "If ..., then ..."), who does each step, which account money goes to, what the customer sees, accepts or is asked for, and what data is collected.
+Only describe what the image shows. Do not judge it or add anything. If the image does not show a process, reply with exactly: NO_PROCESS`,
+    ],
+    { thinking: 'low', maxOutputTokens: 8192, role: 'answer' },
+  );
+  return text.trim();
+}
+
+/** Extracts text from an uploaded PDF, or reads the steps off an image. Text files are read in the browser. */
 export async function POST(req: NextRequest) {
   try {
     const form = await req.formData();
     const file = form.get('file');
     if (!(file instanceof File)) return Response.json({ error: 'No file received.' }, { status: 400 });
-    if (file.size > 15 * 1024 * 1024) return Response.json({ error: 'Please upload a PDF under 15 MB.' }, { status: 400 });
+    if (file.size > 15 * 1024 * 1024) return Response.json({ error: 'Please upload a file under 15 MB.' }, { status: 400 });
     const buffer = Buffer.from(await file.arrayBuffer());
+    const mime = file.type || (/\.png$/i.test(file.name) ? 'image/png' : /\.jpe?g$/i.test(file.name) ? 'image/jpeg' : /\.webp$/i.test(file.name) ? 'image/webp' : '');
+    if (IMAGE_TYPES.includes(mime)) {
+      if (file.size > 8 * 1024 * 1024) return Response.json({ error: 'Please upload an image under 8 MB.' }, { status: 400 });
+      const steps = await imageToSteps(buffer, mime);
+      if (!steps || /^NO_PROCESS\b/.test(steps)) {
+        return Response.json({ error: 'RegLens could not find a process in that image. Try a clearer flowchart, or describe the steps.' }, { status: 422 });
+      }
+      return Response.json({ text: steps, chars: steps.length, fromImage: true });
+    }
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const mod = require('pdf-parse');
     const PDFParse = mod.PDFParse || mod.default || mod;

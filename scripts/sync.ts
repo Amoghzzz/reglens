@@ -3,7 +3,11 @@
  *
  *   npm run sync                 check the RBI list and fetch Directions whose text changed
  *   npm run sync -- --dry-run    report only, change nothing
- *   npm run sync -- --add-new    also fetch NBFC-family Directions RegLens does not cover yet (max 5 a run)
+ *   npm run sync -- --add-new    also fetch Directions RegLens does not cover yet (max 5 a run)
+ *   npm run fetch-all            fetch every Master Direction on the RBI site that RegLens does not have yet, for
+ *                                every kind of regulated entity (banks, co-operative banks, NBFCs, ARCs ...).
+ *                                Same as --add-new --max-new=1000. Safe to stop and re-run: it skips what it has.
+ *   --entity=SFB,UCB             only add Directions for these kinds of entity (codes from src/lib/entities.ts)
  *
  * The RBI's PDF server blocks scripts, so Directions are read from their web page on rbi.org.in (same text,
  * no page numbers, annexes excluded) and stored as docs/<name>.txt with a "Source:" first line. A Direction is
@@ -12,7 +16,8 @@
  */
 import fs from 'fs';
 import path from 'path';
-import { BROWSER_HEADERS, fetchRbiList, parseRbiList, similarity, type RbiEntry } from '../src/lib/updates';
+import { BROWSER_HEADERS, fetchAllRbiLists, parseRbiLists, similarity, type RbiEntry } from '../src/lib/updates';
+import { ENTITIES, entityName } from '../src/lib/entities';
 import { changedLines, rbiHtmlToText, splitSourceLine, withSourceLine } from '../src/lib/rbiHtml';
 import { extractCleanContinuousLines, extractPages } from './ingest';
 
@@ -35,15 +40,15 @@ const args = process.argv.slice(2);
 const dryRun = args.includes('--dry-run');
 const addNew = args.includes('--add-new');
 const maxNew = Number(args.find((a) => a.startsWith('--max-new='))?.split('=')[1] ?? 5);
+const onlyEntities = (args.find((a) => a.startsWith('--entity='))?.split('=')[1] ?? '')
+  .split(',')
+  .map((c) => c.trim().toUpperCase())
+  .filter(Boolean);
+// Seconds between page fetches when adding many Directions, to be gentle with the RBI site.
+const PAUSE_MS = 1500;
 
-const ENTITY_NAMES: Record<string, string> = {
-  NBFC: 'Non-Banking Financial Companies',
-  HFC: 'Housing Finance Companies',
-  CIC: 'Core Investment Companies',
-  MGC: 'Mortgage Guarantee Companies',
-  SPD: 'Standalone Primary Dealers',
-  NOFHC: 'Non-Operative Financial Holding Company',
-};
+const ENTITY_NAMES: Record<string, string> = Object.fromEntries(ENTITIES.map((e) => [e.code, e.name]));
+const NBFC_TYPES = ['HFC', 'CIC', 'MGC', 'SPD', 'NOFHC'];
 
 export interface LocalDoc {
   file: string;
@@ -88,14 +93,14 @@ export function matchDoc(entry: RbiEntry, docs: LocalDoc[]): LocalDoc | undefine
   let best: LocalDoc | undefined;
   let bestScore = 0;
   for (const d of docs) {
+    // Single-Direction NBFC types (HFC, CIC ...) have no subject in their RBI title; everything else is matched
+    // by subject within the same kind of entity.
     const score =
       d.entity === entry.entity
-        ? entry.entity === 'NBFC'
+        ? entry.subject
           ? similarity(d.subject, entry.subject)
-          : entry.subject
-            ? similarity(d.subject, entry.subject)
-            : 1
-        : entry.entity === 'NBFC' && d.entity !== 'NBFC'
+          : 1
+        : entry.entity === 'NBFC' && NBFC_TYPES.includes(d.entity)
           ? similarity(d.subject, entry.subject)
           : 0;
     if (score > bestScore) {
@@ -158,7 +163,12 @@ function report(actions: Action[], entries: RbiEntry[], current: number, notCove
   const added = of('added');
   const same = of('same-text');
   const failed = of('failed');
-  lines.push(`Checked ${entries.length} NBFC-family Master Directions on the RBI site. ${current} already match RegLens.`, '');
+  const kinds = new Map<string, number>();
+  for (const e of entries) kinds.set(e.entity, (kinds.get(e.entity) ?? 0) + 1);
+  lines.push(
+    `Checked ${entries.length} Master Directions on the RBI site (${Array.from(kinds, ([k, n]) => `${entityName(k)} ${n}`).join(', ')}). ${current} already match RegLens.`,
+    '',
+  );
   if (updated.length) {
     lines.push('## Updated', '');
     for (const a of updated) {
@@ -202,8 +212,13 @@ function report(actions: Action[], entries: RbiEntry[], current: number, notCove
 
 async function main() {
   console.log(`\nRegLens sync${dryRun ? ' (dry run)' : ''}${addNew ? `, adding up to ${maxNew} new Directions` : ''}\n`);
-  const entries = parseRbiList(await fetchRbiList(45_000));
-  if (!entries.length) throw new Error('No NBFC Master Directions found on the RBI page. Its layout may have changed.');
+  const entries = parseRbiLists(await fetchAllRbiLists(45_000, console.log));
+  if (!entries.length) throw new Error('No Master Directions found on the RBI page. Its layout may have changed.');
+  const perEntity = new Map<string, number>();
+  for (const e of entries) perEntity.set(e.entity, (perEntity.get(e.entity) ?? 0) + 1);
+  console.log(`Found ${entries.length} Master Directions: ${Array.from(perEntity, ([k, n]) => `${k} ${n}`).join(', ')}`);
+  const missingKinds = ENTITIES.filter((e) => !perEntity.has(e.code)).map((e) => e.code);
+  if (missingKinds.length) console.log(`No Directions found on the RBI list for: ${missingKinds.join(', ')}\n`);
 
   const docs = localDocs();
   const verified = readVerified();
@@ -251,7 +266,9 @@ async function main() {
   }
 
   if (addNew) {
-    for (const entry of notCovered.slice(0, maxNew)) {
+    const wanted = notCovered.filter((e) => !onlyEntities.length || onlyEntities.includes(e.entity));
+    for (const [i, entry] of wanted.slice(0, maxNew).entries()) {
+      if (i) await new Promise((r) => setTimeout(r, PAUSE_MS));
       try {
         const text = await fetchDirectionText(entry.url);
         const file = fileNameFor(entry);
@@ -265,7 +282,8 @@ async function main() {
     }
   }
 
-  const stillMissing = addNew ? notCovered.slice(maxNew) : notCovered;
+  const added = new Set(actions.filter((a) => a.kind === 'added').map((a) => a.entry.id));
+  const stillMissing = notCovered.filter((e) => !added.has(e.id));
   const md = report(actions, entries, current, stillMissing);
   fs.mkdirSync(REPORT_DIR, { recursive: true });
   fs.writeFileSync(path.join(REPORT_DIR, 'report.md'), md);

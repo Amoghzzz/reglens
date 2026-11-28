@@ -3,7 +3,7 @@ import os from 'os';
 import path from 'path';
 
 /**
- * Small file-based store for logs and generated results (checklists, evaluation runs).
+ * Small file-based store for logs and generated results (evaluation runs, the update check).
  * Locally this writes to data/runtime/. On hosts with a read-only project folder (such as Vercel)
  * it falls back to the system temp folder, which works but is not permanent.
  */
@@ -62,7 +62,7 @@ export function readJsonl<T>(name: string, limit = 500): T[] {
 
 export function readJson<T>(name: string): T | null {
   // Newest copy first (written on this server), then the copy shipped with the project. On Vercel the
-  // project folder is read-only, so results generated locally (eval run, checklists) are read from the bundle.
+  // project folder is read-only, so results generated locally (eval runs) are read from the bundle.
   const shipped = path.resolve(process.cwd(), 'data/runtime', name);
   for (const full of [filePath(name), shipped]) {
     try {

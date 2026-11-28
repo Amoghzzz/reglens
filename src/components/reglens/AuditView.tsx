@@ -5,6 +5,7 @@ import Link from 'next/link';
 import s from './reglens.module.css';
 import { cx, formatDate } from './format';
 import { SealIcon } from './icons';
+import { entityShort } from '../../lib/entities';
 import { Spinner, downloadCsv } from './tools';
 
 interface Entry {
@@ -13,7 +14,8 @@ interface Entry {
   kind?: string;
   question?: string;
   standaloneQuestion?: string;
-  profile?: { type: string; layer: string; deposits: string };
+  /** Kinds of entity the answer was for (codes). Older entries may instead have an NBFC profile, now ignored. */
+  entities?: string[];
   followUp?: boolean;
   searchMode?: string;
   answer?: string;
@@ -31,11 +33,8 @@ interface Entry {
   feedback: { rating: string; note?: string; at: string }[];
 }
 
-function profileText(p?: Entry['profile']) {
-  if (!p) return '';
-  return [p.type !== 'any' ? p.type.toUpperCase() : '', p.layer !== 'any' ? `${p.layer} layer` : '', p.deposits === 'yes' ? 'deposit-taking' : p.deposits === 'no' ? 'non-deposit' : '']
-    .filter(Boolean)
-    .join(', ');
+function entitiesText(codes?: string[]) {
+  return Array.isArray(codes) ? codes.map(entityShort).join(', ') : '';
 }
 
 /** The audit trail: every question, the answer given, its sources and their versions, and any feedback. */
@@ -60,12 +59,12 @@ export default function AuditView() {
   const exportCsv = () =>
     downloadCsv(
       'RegLens audit log.csv',
-      ['Time', 'Type', 'Question', 'Profile', 'Answer', 'Citations', 'Unverified', 'Claims not fully supported', 'Direction versions', 'Feedback', 'Model', 'Seconds'],
+      ['Time', 'Type', 'Question', 'For', 'Answer', 'Citations', 'Unverified', 'Claims not fully supported', 'Direction versions', 'Feedback', 'Model', 'Seconds'],
       shown.map((e) => [
         e.at,
         e.kind ?? 'question',
         e.question ?? e.document ?? '',
-        profileText(e.profile),
+        entitiesText(e.entities),
         (e.answer ?? (e.summary ? `${e.summary.covered} covered, ${e.summary.partial} partial, ${e.summary.missing} missing` : '')).replace(/\s+/g, ' '),
         (e.citations ?? []).map((c) => `${c.title} para ${c.para}`).join('; '),
         (e.unverifiedCitations ?? []).map((c) => `${c.title} para ${c.para}`).join('; '),
@@ -133,10 +132,10 @@ export default function AuditView() {
                   <span className={s.auditTime}>
                     {formatDate(e.at.slice(0, 10))}, {e.at.slice(11, 16)}
                   </span>
-                  <span className={s.auditQ}>{e.kind === 'gap-check' ? `Policy check: ${e.document}` : e.question}</span>
+                  <span className={s.auditQ}>{e.kind === 'gap-check' || e.kind === 'policy-check' ? `Policy check: ${e.document ?? e.question ?? ''}` : e.question}</span>
                   <span className={s.auditTags}>
                     {e.followUp && <span className={s.metaTag}>Follow-up</span>}
-                    {profileText(e.profile) && <span className={s.metaTag}>{profileText(e.profile)}</span>}
+                    {entitiesText(e.entities) && <span className={s.metaTag}>{entitiesText(e.entities)}</span>}
                     {e.notFoundReason && <span className={s.metaTag}>Not answered</span>}
                     {e.cached && <span className={s.metaTag}>Saved answer</span>}
                     {issues > 0 && <span className={cx(s.appliesTag, s.appliesMaybe)}>{issues} to review</span>}

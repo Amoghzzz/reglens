@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "RegLens – RBI Regulations Assistant for NBFCs",
-  description: "Accurate answers with verifiable paragraph citations from 35 RBI Master Directions for NBFCs.",
+  title: "RegLens – check product journeys against RBI rules",
+  description: "Check a product journey or policy against the RBI Master Directions, and ask questions with paragraph citations.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -3025,3 +3025,106 @@ a.updatesName {
   font-size: 12.5px;
   color: var(--ink-3);
 }
+
+/* "Ask for one kind of entity" chips under an answer that spans several kinds */
+.narrow {
+  margin: 18px 0 4px;
+  padding: 12px 14px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+}
+
+.narrowLabel {
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+
+/* Policy check: steps and their findings */
+.pcExamples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.pcSteps {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+}
+
+.pcStep {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.pcStepHead {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.pcStepNum {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brand);
+  border: 1.5px solid var(--brand-edge);
+}
+
+.pcStepTitle {
+  margin: 2px 0 2px;
+  font-weight: 600;
+  font-size: 15.5px;
+}
+
+.pcStepSummary {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-3);
+  line-height: 1.5;
+}
+
+.pcAsk {
+  border: none;
+  background: none;
+  padding: 2px 4px;
+  font-size: 13px;
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.pcMeets {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+
+.pcMeets summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.pcMeets ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+}
+
+.pcNotChecked {
+  margin-top: 22px;
+}

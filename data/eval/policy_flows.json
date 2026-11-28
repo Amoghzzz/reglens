@@ -1,0 +1,323 @@
+{
+  "about": "Test set for the policy check. Each flow is a short product journey. 'planted' lists rules the flow breaks on purpose: a planted rule counts as caught when the check reports a gap (or 'needs more information') whose text matches 'match' and whose citation is in 'doc' (paragraph in 'paras' if given). Flows marked clean: true are written to follow the rules they touch; any 'gap' reported on them is counted as a false alarm. Gaps on other flows that match no planted rule are listed for review, not scored, since they may be real.",
+  "flows": [
+    {
+      "id": "dl-pool-account",
+      "title": "Personal loan through a partner app, money routed via the app",
+      "entity": "NBFC",
+      "text": "Product: QuickCash instant personal loan, Rs 10,000 to Rs 2 lakh, sourced through our lending service provider (LSP) partner app FinFast.\n1. Customer downloads the FinFast app, enters PAN and mobile number and completes Aadhaar OTP e-KYC.\n2. FinFast pulls a bureau report and our rule engine approves an amount and tenor within 2 minutes.\n3. The app shows the Key Fact Statement with the APR, EMI and all charges. The customer accepts the KFS and e-signs the loan agreement with an OTP.\n4. We transfer the loan amount to FinFast's nodal account, and FinFast credits the customer's bank account within 30 minutes after deducting its platform fee of Rs 499, which the customer pays to FinFast.\n5. EMIs are collected by FinFast through UPI AutoPay into FinFast's collection account and remitted to us every Friday.\n6. The sanction letter, KFS and agreement are emailed to the customer from our registered email address after disbursal.",
+      "planted": [
+        {
+          "id": "disbursal-via-lsp",
+          "doc": "CreditFacilities",
+          "paras": [
+            "10"
+          ],
+          "match": "(nodal|pool|third[- ]party|LSP'?s?) .{0,60}(account)|disburs\\w* .{0,80}(borrower'?s? (own )?bank account|directly)"
+        },
+        {
+          "id": "repayment-via-lsp",
+          "doc": "CreditFacilities",
+          "paras": [
+            "10"
+          ],
+          "match": "(repay|EMI|collect)\\w* .{0,100}(pool|pass-?through|collection account|NBFC'?s? (own )?(bank )?account|directly)|(pool|pass-?through|collection) account"
+        },
+        {
+          "id": "lsp-fee-from-borrower",
+          "doc": "CreditFacilities",
+          "paras": [
+            "10"
+          ],
+          "match": "(fee|charge)\\w* .{0,80}(LSP|FinFast|platform)|platform fee|paid (directly )?by the NBFC"
+        }
+      ]
+    },
+    {
+      "id": "dl-no-cooling-off",
+      "title": "Digital loan with no exit window",
+      "entity": "NBFC",
+      "text": "Product: EasyEMI consumer durable loan offered in our own app at the point of sale.\n1. Customer scans the store QR code, enters basic details and completes video KYC.\n2. Loan is approved on the spot. The KFS is shown on screen and the customer accepts it with an OTP.\n3. The loan amount is paid directly to the merchant's bank account against the invoice for the phone being bought.\n4. Once disbursed the loan cannot be cancelled. If the customer repays the full loan within the first 30 days, a foreclosure fee of 4% of the principal is charged; after 30 days prepayment is free.\n5. EMIs are debited by NACH from the customer's bank account into our bank account.\n6. Complaints can be raised in the app; the grievance officer's name and contact are shown in the app, on our website and in the KFS.",
+      "planted": [
+        {
+          "id": "cooling-off",
+          "doc": "CreditFacilities",
+          "paras": [
+            "11"
+          ],
+          "match": "cooling[- ]off|exit .{0,40}(loan|without (any )?penalty)"
+        }
+      ]
+    },
+    {
+      "id": "dl-phone-permissions",
+      "title": "Loan app that reads contacts and call logs",
+      "entity": "NBFC",
+      "text": "Product: SalaryNow short-term loan for salaried customers, offered in our own app.\n1. On install, the app asks for permission to read contacts, call logs, SMS and photos. We use these to build an alternative credit score; the customer cannot continue without granting them.\n2. Customer completes KYC through DigiLocker and a live selfie.\n3. The app shows a KFS with APR and charges; the customer accepts it and signs digitally.\n4. The loan is credited to the customer's own bank account.\n5. Repayment is by NACH into our bank account on salary day.\n6. If an EMI is missed, our collections team may message people in the customer's contact list to request that they remind the customer.",
+      "planted": [
+        {
+          "id": "phone-resources",
+          "doc": "CreditFacilities",
+          "paras": [
+            "13"
+          ],
+          "match": "contact(s| list)|call logs?|phone resources|media|permission"
+        },
+        {
+          "id": "contacting-contacts",
+          "doc": "ResponsibleBusinessConduct",
+          "paras": [
+            "100"
+          ],
+          "match": "(contact|message|call)\\w* .{0,80}(family|friends|referees|contact list|third part)|privacy of .{0,30}(family|friends)|harass|intimidat"
+        }
+      ]
+    },
+    {
+      "id": "dl-auto-limit",
+      "title": "Credit line that raises its own limit",
+      "entity": "NBFC",
+      "text": "Product: FlexLine revolving credit line in our app, starting limit Rs 25,000.\n1. Customer completes KYC and income checks (age, occupation and monthly income are captured and stored).\n2. A KFS is shown and accepted before the line is activated.\n3. Customer draws money as needed; each drawdown goes to the customer's bank account.\n4. Every six months, if the customer has repaid on time, the system automatically raises the credit limit by 50% and notifies the customer by SMS. The customer can call us to reduce it back.\n5. Repayments are made by UPI into our bank account.",
+      "planted": [
+        {
+          "id": "auto-limit-increase",
+          "doc": "CreditFacilities",
+          "paras": [
+            "8"
+          ],
+          "match": "(automatic|auto)\\w* .{0,40}(increase|raise|enhance)|explicit request|limit .{0,40}(increase|raise)"
+        }
+      ]
+    },
+    {
+      "id": "collections-calls",
+      "title": "Collections calling script",
+      "entity": "NBFC",
+      "text": "Process: early-stage collections for overdue personal loans (1 to 90 days past due).\n1. On day 1 past due, an automated SMS and WhatsApp reminder goes to the borrower showing the overdue amount and the penal charges that apply.\n2. From day 3, our outsourced tele-calling agency calls the borrower. Calling hours are 7:30 a.m. to 9:00 p.m., seven days a week, up to 6 attempts a day.\n3. From day 15, if the borrower does not answer, the agency also calls the referees and family members the borrower listed in the application and tells them about the overdue loan.\n4. From day 30, a field agent visits the borrower's home; the agent carries an ID card issued by the agency.\n5. All calls are recorded and 5% are audited each week.",
+      "planted": [
+        {
+          "id": "calling-hours",
+          "doc": "ResponsibleBusinessConduct",
+          "paras": [
+            "100"
+          ],
+          "match": "8(:00)? ?a\\.?m|7(:00)? ?p\\.?m|calling hours|hours of call|before 8|after 7|persistent"
+        },
+        {
+          "id": "calling-referees",
+          "doc": "ResponsibleBusinessConduct",
+          "paras": [
+            "100"
+          ],
+          "match": "referee|family|friends|privacy"
+        }
+      ]
+    },
+    {
+      "id": "penal-interest",
+      "title": "Late-payment charges added to the interest rate",
+      "entity": "NBFC",
+      "text": "Product: two-wheeler loans to individuals.\n1. The sanction letter says late payment is subject to charges 'as per the schedule of charges on our website'. The loan agreement says the same.\n2. If an EMI is late, the interest rate on the whole outstanding loan goes up by 2% a month (penal interest) until the overdue EMI is paid.\n3. The penal interest is added to the outstanding balance at month end and interest is charged on it from then on.\n4. Reminder SMSes for overdue EMIs state the overdue amount and due date.",
+      "planted": [
+        {
+          "id": "penal-interest-not-charges",
+          "doc": "ResponsibleBusinessConduct",
+          "paras": [
+            "30"
+          ],
+          "match": "penal interest|added to the rate|penal charges"
+        },
+        {
+          "id": "capitalisation",
+          "doc": "ResponsibleBusinessConduct",
+          "paras": [
+            "30"
+          ],
+          "match": "capitali[sz]|interest .{0,40}(on|computed on) .{0,20}(penal|such charges)"
+        },
+        {
+          "id": "disclose-upfront",
+          "doc": "ResponsibleBusinessConduct",
+          "paras": [
+            "30"
+          ],
+          "match": "(website|schedule) .{0,80}(not suffice|reference)|refer\\w* .{0,60}(schedule|website)|only .{0,40}(website|schedule)|(quantum|reason) .{0,60}(disclos|loan agreement|KFS|Key Fact)|disclos\\w* .{0,60}(upfront|loan agreement|KFS|Key Fact)",
+          "also": [
+            {
+              "doc": "ResponsibleBusinessConduct"
+            }
+          ]
+        },
+        {
+          "id": "reminders-state-penal",
+          "doc": "ResponsibleBusinessConduct",
+          "paras": [
+            "30"
+          ],
+          "match": "reminder\\w* .{0,120}penal|penal .{0,120}reminder|(SMS|message)\\w* .{0,80}penal"
+        }
+      ]
+    },
+    {
+      "id": "card-preapproved",
+      "title": "Pre-approved credit cards for existing customers",
+      "entity": "NBFC",
+      "text": "Product: co-branded credit card issued by us, for customers who already have a consumer loan with us.\n1. We select customers with good repayment and issue them a pre-approved card without an application.\n2. The card is couriered to the customer's address with a welcome letter. The card becomes active automatically on its first use; an annual fee of Rs 999 is billed in the first statement.\n3. The Most Important Terms and Conditions are available on our website; the welcome letter gives the link.\n4. Customers who do not want the card can call customer care to close it.",
+      "planted": [
+        {
+          "id": "unsolicited-card",
+          "doc": "CreditCardsIssuanceAndConduct",
+          "paras": [
+            "12"
+          ],
+          "match": "unsolicited|without (an )?application|explicit consent|activat"
+        },
+        {
+          "id": "kfs-mitc",
+          "doc": "CreditCardsIssuanceAndConduct",
+          "paras": [
+            "12"
+          ],
+          "match": "Key Fact Statement|KFS|MITC|Most Important Terms"
+        }
+      ]
+    },
+    {
+      "id": "gold-ltv",
+      "title": "Gold loan valued only at the start",
+      "entity": "NBFC",
+      "text": "Product: bullet-repayment gold loan for personal needs, 12-month tenor, interest and principal repaid together at maturity.\n1. Customer brings gold jewellery to the branch; our appraiser tests purity and weighs it.\n2. For a loan of Rs 3 lakh we lend up to 85% of the value of the gold, calculated on the loan amount disbursed.\n3. The gold value is fixed at the time of disbursal; we do not revalue it during the tenor.\n4. The loan is paid into the customer's bank account, and the customer repays at the branch or by bank transfer into our account.",
+      "planted": [
+        {
+          "id": "ltv-cap",
+          "doc": "CreditFacilities",
+          "paras": [
+            "43"
+          ],
+          "match": "80 ?(per ?cent|%)|LTV|loan[- ]to[- ]value"
+        },
+        {
+          "id": "ltv-ongoing",
+          "doc": "CreditFacilities",
+          "paras": [
+            "44"
+          ],
+          "match": "ongoing|throughout the tenor|reval|monitor"
+        },
+        {
+          "id": "ltv-bullet-maturity",
+          "doc": "CreditFacilities",
+          "paras": [
+            "43"
+          ],
+          "match": "(total )?amount (repayable|payable) at maturity|bullet .{0,60}(maturity|interest)"
+        }
+      ]
+    },
+    {
+      "id": "data-abroad",
+      "title": "Partner stores loan data abroad",
+      "entity": "NBFC",
+      "text": "Process: data handling for loans sourced through our LSP partner LoanKart.\n1. LoanKart collects the borrower's PAN, Aadhaar number, bank statements, salary slips and a fingerprint scan during onboarding, with the borrower's consent on a single 'I agree' screen.\n2. LoanKart stores all of this on its cloud servers in Singapore and keeps it indefinitely to improve its models.\n3. LoanKart shares the borrower's profile with its insurance partners to offer cross-sell products.\n4. We receive the application file through an API and store our copy in our data centre in Mumbai.",
+      "planted": [
+        {
+          "id": "lsp-stores-data",
+          "doc": "CreditFacilities",
+          "paras": [
+            "14"
+          ],
+          "match": "(LSP|LoanKart) .{0,80}(store|retain|keep)|basic minimal data|minimal"
+        },
+        {
+          "id": "data-in-india",
+          "doc": "CreditFacilities",
+          "paras": [
+            "14"
+          ],
+          "match": "India|Singapore|outside India|24 hours|server"
+        },
+        {
+          "id": "biometric",
+          "doc": "CreditFacilities",
+          "paras": [
+            "14"
+          ],
+          "match": "biometric|fingerprint"
+        },
+        {
+          "id": "sharing-consent",
+          "doc": "CreditFacilities",
+          "paras": [
+            "13"
+          ],
+          "match": "(shar|insurance|third part)\\w* .{0,80}consent|consent .{0,80}(shar|third part)|specific data|single .{0,20}(screen|consent)"
+        }
+      ]
+    },
+    {
+      "id": "recovery-agent-unannounced",
+      "title": "Field recovery without telling the borrower who is coming",
+      "entity": "NBFC",
+      "text": "Process: field recovery for digital loans more than 60 days past due.\n1. The case is assigned to one of our empanelled recovery agencies through our collections system.\n2. The agency sends an agent to the borrower's home address. The borrower is not told in advance which agency or agent has been assigned.\n3. If the agency is changed, the new agency starts visiting without any notice to the borrower.\n4. The agent carries the agency's ID card. The list of agencies we use is not published.\n5. Visits take place between 10 a.m. and 6 p.m.",
+      "planted": [
+        {
+          "id": "agent-details-before",
+          "doc": "CreditFacilities",
+          "paras": [
+            "9"
+          ],
+          "match": "(particulars|details) .{0,60}(recovery agent|agent|agency)|before .{0,40}(contact|approach)|email ?/? ?SMS|notif",
+          "also": [
+            {
+              "doc": "ResponsibleBusinessConduct",
+              "paras": [
+                "95"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "agent-authorisation",
+          "doc": "ResponsibleBusinessConduct",
+          "paras": [
+            "95",
+            "96"
+          ],
+          "match": "authori[sz]ation letter|notice .{0,40}(authori|letter)|copy of the notice"
+        },
+        {
+          "id": "agencies-on-website",
+          "doc": "ResponsibleBusinessConduct",
+          "paras": [
+            "97"
+          ],
+          "match": "website|publish|hosted"
+        }
+      ]
+    },
+    {
+      "id": "clean-digital-loan",
+      "title": "Digital personal loan (written to follow the rules)",
+      "entity": "NBFC",
+      "clean": true,
+      "text": "Product: personal loan in our own app, Rs 20,000 to Rs 3 lakh.\n1. The app asks for one-time access to the camera and location, with the customer's explicit consent, only for KYC. It does not access contacts, call logs, files or media.\n2. Customer completes video KYC with our official. We capture age, occupation and income and keep them on record.\n3. Before the agreement is signed, the app shows the Key Fact Statement with the APR, all fees, the cooling-off period and the grievance officer's contact details. The customer accepts it and signs digitally.\n4. The loan is credited directly to the customer's own bank account. No fee is collected by any partner; our sourcing partner is paid by us.\n5. The customer can exit the loan within 3 days by repaying the principal and the proportionate APR with no penalty.\n6. EMIs are debited by NACH directly into our bank account.\n7. The KFS, sanction letter, agreement and privacy policy, digitally signed and on our letterhead, are sent automatically to the customer's verified email and by SMS once the agreement is signed.\n8. All customer data is stored on servers in India.",
+      "planted": []
+    },
+    {
+      "id": "clean-collections",
+      "title": "Collections process (written to follow the rules)",
+      "entity": "NBFC",
+      "clean": true,
+      "text": "Process: collections for overdue personal loans.\n1. Overdue reminders by SMS state the overdue amount and the penal charges that apply.\n2. Calls to the borrower are made only between 9 a.m. and 6 p.m., at most twice a day, and only to the borrower. Agents never contact family, friends or referees about the loan.\n3. Before an agency is assigned, the borrower is sent a notice by SMS and email with the agency's and agent's name and contact details and our own contact details; the same happens if the agency is changed.\n4. Field agents carry a copy of the notice, our authorisation letter (which also gives the agency's and our contact details) and their ID card. The list of agencies we use is kept up to date on our website.\n5. Agents are trained on our code of conduct and sign an undertaking to follow it.",
+      "planted": []
+    },
+    {
+      "id": "clean-gold-loan",
+      "title": "Gold loan (written to follow the rules)",
+      "entity": "NBFC",
+      "clean": true,
+      "text": "Product: gold loan with monthly interest payments, for personal needs.\n1. Customer brings gold jewellery to the branch; purity and weight are assessed by our appraiser in the customer's presence, and the customer receives a copy of the valuation.\n2. For loans up to Rs 2.5 lakh we lend at most 85% of the value of the gold; above Rs 2.5 lakh and up to Rs 5 lakh at most 80%; above Rs 5 lakh at most 75%.\n3. The LTV is recomputed daily against the gold price throughout the loan. If it goes above the limit, the customer is asked to pay down the loan or pledge more gold.\n4. The loan is credited to the customer's bank account and repayments are made into our bank account.",
+      "planted": []
+    }
+  ]
+}

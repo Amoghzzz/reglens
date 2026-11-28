@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       add_new:
-        description: "Also add NBFC Directions RegLens does not cover yet (up to 5 per run)"
+        description: "Also add Directions RegLens does not cover yet (up to 5 per run)"
         type: boolean
         default: false
 

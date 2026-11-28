@@ -1,5 +1,6 @@
 import type { ChunkMetadata, SearchResult } from './search';
 import { citedParagraphs } from './paraList';
+import { entityOfReadableTitle } from './entities';
 
 /** Citation parsing and checking: a citation counts only if a retrieved passage from the SAME Direction contains the cited paragraph. */
 
@@ -23,6 +24,10 @@ export function normTitle(title: string): string {
 }
 
 export function titlesMatch(a: string, b: string): boolean {
+  // The same topic exists once per kind of entity: "KYC Directions for NBFCs" must not match the one for banks.
+  const ea = entityOfReadableTitle(a);
+  const eb = entityOfReadableTitle(b);
+  if (ea && eb && ea !== eb) return false;
   const x = normTitle(a);
   const y = normTitle(b);
   if (!x || !y) return false;

@@ -21,7 +21,9 @@ export interface ResultView {
   score: number;
   vectorScore: number;
   bm25Score: number;
-  via?: 'crossref' | 'profile';
+  via?: 'crossref';
+  /** Other kinds of entity whose Direction has the same paragraph. */
+  alsoIn?: string[];
   chunk: ChunkView;
 }
 
@@ -73,6 +75,8 @@ export type ServerEvent =
       cached?: boolean;
       cutShort?: boolean;
       modelUsed: string;
+      entities?: string[];
+      entitiesCovered?: string[];
     }
   | { type: 'error'; message: string };
 
@@ -85,7 +89,9 @@ export interface Turn {
   supportPending?: boolean;
   cached?: boolean;
   standaloneQuestion?: string;
-  profileLabel?: string;
+  /** Kinds of entity the answer is for (named in the question), and the kinds its passages came from. */
+  entities?: string[];
+  entitiesCovered?: string[];
   isFollowUp?: boolean;
   question: string;
   answer: string;

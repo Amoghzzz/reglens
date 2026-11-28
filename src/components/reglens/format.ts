@@ -1,3 +1,4 @@
+import { entityInfo, entityOfReadableTitle } from '../../lib/entities';
 import type { ChunkView, CitationView, ResultView, SupportVerdict, Turn } from './types';
 import { citedParagraphs } from '../../lib/paraList';
 
@@ -12,10 +13,15 @@ export function docTitleOf(chunk: ChunkView): string {
   return chunk.contextLine.split('>')[0].replace(/[\[\]]/g, '').trim() || chunk.document;
 }
 
-/** "RBI Credit Facilities Directions for NBFCs (...)" -> "Credit Facilities" */
+/**
+ * "RBI Credit Facilities Directions for NBFCs (...)" -> "Credit Facilities". For Directions outside the NBFC group the
+ * kind of entity is kept, since the same topic exists for each: "Know Your Customer (Small Finance Banks)".
+ */
 export function shortTitle(title: string): string {
   const s = title.replace(/^RBI\s+/i, '').replace(/\s+Directions\b.*$/i, '').trim();
-  return s || title;
+  const code = entityOfReadableTitle(title);
+  const info = code ? entityInfo(code) : undefined;
+  return (s || title) + (info && info.family !== 'NBFC' ? ` (${info.name})` : '');
 }
 
 export function paraRange(chunk: ChunkView): string {
