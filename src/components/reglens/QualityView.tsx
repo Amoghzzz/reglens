@@ -5,6 +5,7 @@ import Link from 'next/link';
 import s from './reglens.module.css';
 import { cx } from './format';
 import { SealIcon } from './icons';
+import Footer from './Footer';
 import { Spinner } from './tools';
 
 interface Summary {
@@ -117,6 +118,9 @@ export default function QualityView() {
           </Link>
           <span className={s.badge}>Quality</span>
           <span className={s.spacer} />
+          <Link href="/" className={s.newButton}>
+            ← Back to RegLens
+          </Link>
           <Link href="/audit" className={s.newButton}>
             Audit log
           </Link>
@@ -287,6 +291,7 @@ export default function QualityView() {
           </>
         )}
       </main>
+      <Footer />
     </div>
   );
 }

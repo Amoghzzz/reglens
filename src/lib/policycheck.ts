@@ -96,10 +96,10 @@ async function extractSteps(
 
 Read the DESCRIPTION and return JSON:
 {
-  "product": "<short name of the product or process, under 10 words>",
+  "product": "<short name of the product or process, under 10 words, in sentence case>",
   "entity": "<which kind of RBI-regulated entity runs it, as one code from this list, or \\"\\" if the description does not make it clear: ${entityList()}>",
   "steps": [
-    {"id": 1, "title": "<under 8 words>", "summary": "<what happens in this step, keeping every specific: amounts, percentages, timings, who does what, which account money moves to, what the customer sees or agrees to, what data is collected or shared>", "search": "<a search query, under 30 words, in the formal vocabulary of RBI Master Directions, for the rules that govern this step (for example: disbursal into borrower bank account, pool account, Key Fact Statement, cooling-off period, recovery agents, penal charges, loan-to-value ratio, explicit consent, data storage)>"}
+    {"id": 1, "title": "<under 8 words, in sentence case>", "summary": "<what happens in this step, keeping every specific: amounts, percentages, timings, who does what, which account money moves to, what the customer sees or agrees to, what data is collected or shared>", "search": "<a search query, under 30 words, in the formal vocabulary of RBI Master Directions, for the rules that govern this step (for example: disbursal into borrower bank account, pool account, Key Fact Statement, cooling-off period, recovery agents, penal charges, loan-to-value ratio, explicit consent, data storage)>"}
   ],
   "topics": ["<up to 4 searches for rules that cover the whole product rather than one step, such as grievance redressal, Key Fact Statement, outsourcing to service providers>"]
 }
@@ -177,6 +177,7 @@ interface RawFinding {
 
 /** Step 3: one AI call assesses every step against the excerpts. */
 async function assess(
+  description: string,
   product: string,
   who: string,
   steps: ExtractedStep[],
@@ -206,6 +207,8 @@ For each step, find the requirements in the excerpts that govern what the step d
 - "unclear": the requirement clearly applies to this step and matters, but the description does not say enough to tell whether it is met (for example it does not mention a disclosure the rule requires at this stage). Use this instead of "gap" whenever the description is silent. Raise it only where a reviewer would genuinely need to ask, not for every rule that could touch the step.
 - "meets": the description shows the step follows the requirement.
 
+Before you report a "gap" or "unclear", re-read that step in the full DESCRIPTION below (the step summaries are shortened). If the description already says the thing the requirement asks for (for example that documents are digitally signed and on the lender's letterhead, or that a notice gives the lender's contact details), it is "meets", not a finding.
+
 Rules:
 - Excerpts marked "NOT YET IN FORCE" take effect later: never report a gap against them. If the step would conflict with one, report it as "unclear" and start "issue" with "From <date>:".
 - Use ONLY the excerpts. Never rely on rules you know from elsewhere. If no excerpt covers something the step does, do not report it; list the topic under "notChecked" instead.
@@ -220,6 +223,9 @@ Rules:
 Return JSON:
 {"steps": [{"id": <step id>, "findings": [{"status": "gap" | "unclear", "requirement": "...", "issue": "...", "fix": "...", "chunk": <excerpt number>, "para": "...", "quote": "..."}], "meets": [{"requirement": "...", "chunk": <excerpt number>, "para": "..."}]}], "notChecked": ["<topic, under 12 words>"]}
 
+DESCRIPTION (as the user wrote it):
+${description}
+
 STEPS:
 ${stepText}
 
@@ -230,6 +236,54 @@ ${excerptText}`;
     steps?: { id?: number; findings?: RawFinding[]; meets?: RawFinding[] }[];
     notChecked?: string[];
   }>(prompt, { apiKey, thinking: 'medium', maxOutputTokens: 32768, role: 'answer' });
+}
+
+/**
+ * Step 4: a second, narrow check against false alarms. The assessment sometimes reports something as missing when the
+ * description states it in words the step summary dropped. One AI call reads every finding next to the original
+ * description and names the ones the description already answers explicitly; those are removed. It never adds
+ * findings, and if the call fails every finding is kept.
+ */
+async function findAlreadyMet(description: string, steps: StepResult[], apiKey?: string): Promise<Set<string>> {
+  const items = steps.flatMap((st) => st.findings.map((f, i) => ({ key: `${st.id}.${i}`, step: st.id, f })));
+  if (!items.length) return new Set();
+  const list = items
+    .map((x) => `[${x.key}] Step ${x.step}. Rule: ${x.f.requirement} | Reported problem: ${x.f.issue}`)
+    .join('\n');
+  const prompt = `A reviewer checked the DESCRIPTION of a product journey against RBI rules and reported the FINDINGS below. A few findings may be false alarms: they say something is missing when the description in fact says it is done.
+
+A finding is a false alarm ONLY if the description contains words showing the rule IS followed, for example the finding says documents are not digitally signed and the description says "digitally signed". If the description describes the very practice the finding objects to (for example it says money goes to a partner's account and the finding says it must not), the finding is correct, not a false alarm. If the description is silent or vague, the finding is correct.
+
+For each false alarm, copy the exact words from the DESCRIPTION (at most 25 words, copied character for character) that show the rule is followed.
+
+Return JSON: {"falseAlarms": [{"key": "<finding key>", "evidence": "<exact words from the description>"}]} (an empty list if none).
+
+DESCRIPTION:
+${description}
+
+FINDINGS:
+${list}`;
+  try {
+    const { data } = await generateJson<{ falseAlarms?: { key?: unknown; evidence?: unknown }[] }>(prompt, {
+      apiKey,
+      thinking: 'low',
+      maxOutputTokens: 2048,
+      role: 'helper',
+    });
+    const keys = new Set(items.map((x) => x.key));
+    const text = squash(description);
+    // Only drop a finding when the quoted evidence really is in the description: the model cannot drop one on its say-so.
+    return new Set(
+      (Array.isArray(data.falseAlarms) ? data.falseAlarms : [])
+        .filter((x) => {
+          const ev = squash(String(x?.evidence ?? ''));
+          return keys.has(String(x?.key)) && ev.split(' ').length >= 3 && text.includes(ev);
+        })
+        .map((x) => String(x.key)),
+    );
+  } catch {
+    return new Set();
+  }
 }
 
 const squash = (s: string) => s.toLowerCase().replace(/[^a-z0-9%]+/g, ' ').trim();
@@ -273,7 +327,7 @@ export async function runPolicyCheck(
     throw new Error(`RegLens has not indexed the RBI Directions for ${entityName(detected)} yet, so it cannot check this journey.`);
   }
   const { excerpts, byStep } = await retrieve(extracted.steps, extracted.topics, codes, opts.apiKey);
-  const { data, model } = await assess(extracted.product, who, extracted.steps, excerpts, byStep, opts.apiKey);
+  const { data, model } = await assess(text, extracted.product, who, extracted.steps, excerpts, byStep, opts.apiKey);
 
   let dropped = 0;
   const used = new Set<string>();
@@ -318,6 +372,8 @@ export async function runPolicyCheck(
     return { id: s.id, title: s.title, summary: s.summary, findings, meets };
   });
 
+  const alreadyMet = await findAlreadyMet(text, steps, opts.apiKey);
+  for (const st of steps) st.findings = st.findings.filter((f, i) => !alreadyMet.has(`${st.id}.${i}`));
   const all = steps.flatMap((s) => s.findings);
   const directions = Array.from(new Map(excerpts.map((r) => [r.chunk.document, r.chunk])).values()).map((c) => ({
     document: c.document,

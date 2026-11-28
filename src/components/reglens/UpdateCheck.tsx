@@ -54,21 +54,21 @@ export default function UpdateCheck() {
     <div className={s.updates}>
       <div className={s.updatesHead}>
         <div>
-          <p className={s.updatesTitle}>Is this still current?</p>
+          <p className={s.updatesTitle}>Is this up to date with the RBI site?</p>
           <p className={s.updatesText}>
             {report?.ok
               ? newer.length
-                ? `${newer.length} of ${report.rows.length} Directions have a newer version on the RBI site. Answers from them may be out of date.`
+                ? `${newer.length} of ${report.rows.length} Directions have a newer version on the RBI site, so answers from them may be out of date.`
                 : check.length
-                  ? `${current} of ${report.rows.length} Directions match the RBI site. ${check.length} are listed there under a later date; open them to see whether the text changed.`
-                  : `All ${current} Directions match the latest version on the RBI site.`
-              : 'Compare these versions with the RBI’s Master Directions page.'}
+                  ? `${current} of ${report.rows.length} Directions are the same version as on the RBI site. For ${check.length} more, the RBI site shows a later date; the text may have changed.`
+                  : `All ${current} Directions are the same version as on the RBI site.`
+              : 'RegLens checks the RBI\u2019s Master Directions page every week. You can also check it now.'}
             {report?.ok && <span className={s.updatesWhen}> Checked {niceTime(report.checkedAt)}.</span>}
           </p>
         </div>
         <button type="button" className={s.actionButton} onClick={() => void run()} disabled={busy}>
           {busy ? <Spinner /> : null}
-          {busy ? 'Checking RBI…' : report?.ok ? 'Check again' : 'Check the RBI site'}
+          {busy ? 'Checking the RBI site…' : report?.ok ? 'Check again' : 'Check now'}
         </button>
       </div>
 
@@ -78,13 +78,14 @@ export default function UpdateCheck() {
         <ul className={s.updatesList}>
           {newer.map((r) => (
             <li key={r.document} className={s.updatesItem}>
-              <span className={s.updatesBadgeNew}>Newer on RBI</span>
+              <span className={s.updatesBadgeNew}>Newer version</span>
               <span className={s.updatesName}>{r.shortTitle}</span>
               <span className={s.updatesDates}>
-                RegLens has {niceDate(r.indexedDate)}, RBI has{' '}
+                RBI:{' '}
                 <a href={r.rbi!.url} target="_blank" rel="noreferrer">
                   {niceDate(r.rbi!.date)}
-                </a>
+                </a>{' '}
+                · RegLens: {niceDate(r.indexedDate)}
               </span>
             </li>
           ))}
@@ -95,13 +96,14 @@ export default function UpdateCheck() {
         <ul className={s.updatesList}>
           {check.map((r) => (
             <li key={r.document} className={s.updatesItem}>
-              <span className={s.updatesBadgeCheck}>Check</span>
+              <span className={s.updatesBadgeCheck}>May have changed</span>
               <span className={s.updatesName}>{r.shortTitle}</span>
               <span className={s.updatesDates}>
-                RegLens has {niceDate(r.indexedDate)}, RBI lists it under{' '}
+                RBI site:{' '}
                 <a href={r.rbi!.url} target="_blank" rel="noreferrer">
                   {niceDate(r.rbi!.date)}
-                </a>
+                </a>{' '}
+                · RegLens: {niceDate(r.indexedDate)}
               </span>
             </li>
           ))}

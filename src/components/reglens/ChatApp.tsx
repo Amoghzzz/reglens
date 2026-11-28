@@ -6,8 +6,12 @@ import EmptyState from './EmptyState';
 import SourcePanel from './SourcePanel';
 import TurnView from './TurnView';
 import PolicyCheckView from './PolicyCheckView';
+import Footer from './Footer';
+import { CoverageDialog } from './Coverage';
+import Link from 'next/link';
 import type { PanelState, ServerEvent, Turn } from './types';
-import { cx, friendlyError } from './format';
+import { cx, formatDate, friendlyError } from './format';
+import { useDirections } from './tools';
 import { ArrowIcon, DocCheckIcon, SealIcon, SearchIcon } from './icons';
 
 type View = 'policy' | 'ask';
@@ -24,6 +28,9 @@ function newId() {
 
 export default function ChatApp() {
   const [view, setView] = useState<View>('policy');
+  const [coverageOpen, setCoverageOpen] = useState(false);
+  // Set when a question is asked from a policy check finding, so the Ask view can offer a way back to the results.
+  const [fromPolicy, setFromPolicy] = useState(false);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
@@ -187,6 +194,7 @@ export default function ChatApp() {
     setTurns([]);
     setPanel(null);
     setInput('');
+    setFromPolicy(false);
   };
 
   const started = turns.length > 0;
@@ -199,7 +207,9 @@ export default function ChatApp() {
             <SealIcon className={s.wordmarkSeal} />
             RegLens
           </button>
-          <span className={s.badge}>Beta</span>
+          <span className={s.badge} title="A free demo: answers come from the RBI text, but results may change as RegLens improves">
+            Beta
+          </span>
           <nav className={s.tabs} aria-label="RegLens tools">
             {VIEWS.map(({ id, label, Icon }) => (
               <button
@@ -215,20 +225,45 @@ export default function ChatApp() {
             ))}
           </nav>
           <span className={s.spacer} />
-          {started && view === 'ask' && (
-            <button type="button" className={s.newButton} onClick={reset} disabled={busy}>
-              New question
-            </button>
-          )}
+          <CorpusPill onClick={() => setCoverageOpen(true)} />
+          <nav className={s.topLinks} aria-label="About RegLens">
+            <Link href="/quality">How accurate?</Link>
+            <Link href="/audit">Audit log</Link>
+          </nav>
         </div>
       </header>
 
-      {view === 'policy' && <PolicyCheckView onOpen={openPanel} onAsk={(q) => void ask(q)} />}
+      {/* Both views stay mounted, so a policy check result is still there after asking a follow-up. */}
+      <div hidden={view !== 'policy'}>
+        <PolicyCheckView
+          onOpen={openPanel}
+          onAsk={(q) => {
+            setFromPolicy(true);
+            void ask(q);
+          }}
+          onSwitchToAsk={() => setView('ask')}
+        />
+      </div>
+
+      {view === 'ask' && fromPolicy && (
+        <div className={s.backBar}>
+          <button
+            type="button"
+            className={s.linkButton}
+            onClick={() => {
+              setFromPolicy(false);
+              setView('policy');
+            }}
+          >
+            ← Back to your policy check results
+          </button>
+        </div>
+      )}
 
       {view === 'ask' &&
         (!started ? (
           <main>
-            <EmptyState input={input} setInput={setInput} onAsk={(q) => void ask(q)} busy={busy} />
+            <EmptyState onSwitchToPolicy={() => setView('policy')} input={input} setInput={setInput} onAsk={(q) => void ask(q)} busy={busy} />
           </main>
         ) : (
           <>
@@ -266,13 +301,32 @@ export default function ChatApp() {
                 </button>
               </form>
               <p className={s.composerHint}>
-                Follow-ups use your last two answers as context. Use New question to start fresh.
+                Follow-ups use your last two answers as context.{' '}
+                <button type="button" className={s.composerReset} onClick={reset} disabled={busy}>
+                  Start a new question
+                </button>
               </p>
             </div>
           </>
         ))}
 
+      <Footer />
       <SourcePanel state={panel} onClose={closePanel} />
+      {coverageOpen && <CoverageDialog onClose={() => setCoverageOpen(false)} />}
     </div>
+  );
+}
+
+/** Top-right note of what RegLens searches: the number of Directions indexed and how current they are. */
+function CorpusPill({ onClick }: { onClick: () => void }) {
+  const { directions } = useDirections();
+  if (!directions.length) return null;
+  const today = new Date().toISOString().slice(0, 10);
+  const latest = directions.reduce((m, d) => (d.date <= today && d.date > m ? d.date : m), '');
+  return (
+    <button type="button" className={s.corpusPill} onClick={onClick} title="See every RBI Master Direction RegLens searches">
+      <SealIcon className={s.corpusPillIcon} />
+      {directions.length} RBI Directions{latest ? ` · updated ${formatDate(latest)}` : ''}
+    </button>
   );
 }

@@ -1,5 +1,6 @@
 import { loadSearchIndex, type ChunkMetadata } from './search';
 import { entityName } from './entities';
+import { tidyDirectionTitle } from './titles';
 
 /** The Directions in the search index: one row per document, for the start screen, the update check and the policy check. */
 
@@ -15,7 +16,7 @@ export interface DirectionInfo {
 }
 
 function titleOf(chunk: ChunkMetadata): string {
-  return chunk.contextLine.split('>')[0].replace(/[\[\]]/g, '').trim();
+  return tidyDirectionTitle(chunk.contextLine.split('>')[0].replace(/[\[\]]/g, '').trim());
 }
 
 export function shortTitleOf(title: string): string {

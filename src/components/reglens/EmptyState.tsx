@@ -8,16 +8,17 @@ import { cx, formatDate } from './format';
 import { useDirections } from './tools';
 import { ENTITIES } from '../../lib/entities';
 import { ArrowIcon, BookIcon, ChevronIcon, SealIcon, ShieldIcon } from './icons';
-import UpdateCheck from './UpdateCheck';
+import { CoverageList } from './Coverage';
 
 interface Props {
+  onSwitchToPolicy: () => void;
   input: string;
   setInput: (v: string) => void;
   onAsk: (q: string) => void;
   busy: boolean;
 }
 
-export default function EmptyState({ input, setInput, onAsk, busy }: Props) {
+export default function EmptyState({ onSwitchToPolicy, input, setInput, onAsk, busy }: Props) {
   const [showCoverage, setShowCoverage] = useState(false);
   // The live list from the search index, so Directions added by the RBI sync show up here too.
   const { directions } = useDirections();
@@ -25,7 +26,11 @@ export default function EmptyState({ input, setInput, onAsk, busy }: Props) {
   const groups = ENTITIES.map((e) => ({ entity: e, items: directions.filter((d) => d.entity === e.code) })).filter(
     (g) => g.items.length,
   );
-  const latest = directions.reduce((m, d) => (d.date > m ? d.date : m), '');
+  // Some Directions are issued ahead of the date they take effect (for example 1 Apr 2027). "Updated to" uses the
+  // latest date that has already passed, and those Directions are marked as upcoming in the list.
+  const today = new Date().toISOString().slice(0, 10);
+  const latest = directions.reduce((m, d) => (d.date <= today && d.date > m ? d.date : m), '');
+  const upcoming = directions.filter((d) => d.date > today).length;
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -41,11 +46,15 @@ export default function EmptyState({ input, setInput, onAsk, busy }: Props) {
   return (
     <div className={s.hero}>
       <div className={s.heroInner}>
+        <p className={s.heroEyebrow}>Ask the rules · for banks, NBFCs and co-operative banks</p>
         <h1 className={s.heroTitle}>Ask anything about RBI rules</h1>
         <p className={s.heroLede}>
           Plain-English answers from the RBI&apos;s Master Directions for banks, NBFCs, co-operative banks and other
           regulated entities, with every claim linked to the exact paragraph it came from.
         </p>
+        <button type="button" className={s.heroSwitch} onClick={onSwitchToPolicy}>
+          Reviewing a whole product journey? Use Policy check →
+        </button>
 
         <form className={s.searchBox} onSubmit={submit}>
           <label htmlFor="hero-question" className={s.srOnly}>
@@ -112,38 +121,21 @@ export default function EmptyState({ input, setInput, onAsk, busy }: Props) {
             <span>
               <strong>{directions.length ? `${directions.length} Master Directions` : 'RBI Master Directions'}</strong>
               {groups.length ? ` for ${groups.length} kind${groups.length === 1 ? '' : 's'} of regulated entity` : ''}
-              {latest ? `, latest version ${formatDate(latest)}` : ''}
+              {latest ? `, newest version ${formatDate(latest)}` : ''}
+              {upcoming ? ` (${upcoming} upcoming)` : ''}
             </span>
             <span className={s.coverageAction}>
               {showCoverage ? 'Hide list' : 'See all'}
               <ChevronIcon className={cx(s.coverageChevron, showCoverage && s.coverageChevronOpen)} />
             </span>
           </button>
-          {showCoverage && (
-            <div className={s.coverageBody}>
-              {groups.map(({ entity, items }) => (
-                <div key={entity.code}>
-                  <h2 className={s.coverageGroup}>
-                    {entity.name} ({items.length})
-                  </h2>
-                  <ul className={s.coverageList}>
-                    {items.map((d) => (
-                      <li key={d.document} className={s.coverageItem}>
-                        <span>{d.shortTitle.replace(/\s+for\s+.*$/i, '')}</span>
-                        <span className={s.coverageDate}>{formatDate(d.date)}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-              <UpdateCheck />
-            </div>
-          )}
+          {showCoverage && <CoverageList />}
         </section>
 
         <p className={s.heroNote}>
-          Information only, not legal advice. <Link href="/quality">How accurate is RegLens?</Link>{' '}
-          <Link href="/audit">Audit log</Link>
+          Questions are sent to Google&apos;s Gemini AI to answer, and each question and answer is listed in the public{' '}
+          <Link href="/audit">audit log</Link>, so don&apos;t include confidential details. Information only, not legal
+          advice.
         </p>
       </div>
     </div>

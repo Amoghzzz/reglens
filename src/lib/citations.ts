@@ -1,6 +1,7 @@
 import type { ChunkMetadata, SearchResult } from './search';
 import { citedParagraphs } from './paraList';
 import { entityOfReadableTitle } from './entities';
+import { tidyDirectionTitle } from './titles';
 
 /** Citation parsing and checking: a citation counts only if a retrieved passage from the SAME Direction contains the cited paragraph. */
 
@@ -35,7 +36,7 @@ export function titlesMatch(a: string, b: string): boolean {
 }
 
 export function chunkTitle(chunk: ChunkMetadata): string {
-  return chunk.contextLine.split('>')[0].replace(/[\[\]]/g, '').trim();
+  return tidyDirectionTitle(chunk.contextLine.split('>')[0].replace(/[\[\]]/g, '').trim());
 }
 
 /** True if the chunk contains numbered paragraph `para` (e.g. "61" or "13A"), either in metadata or as a line starting "61." */

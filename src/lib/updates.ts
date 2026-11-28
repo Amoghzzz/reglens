@@ -184,7 +184,10 @@ export function compare(entries: RbiEntry[]): Pick<UpdateReport, 'rows' | 'notIn
 }
 
 export function cachedReport(): UpdateReport | null {
-  return readJson<UpdateReport>(CACHE);
+  // An old saved check describes an older set of Directions and an older RBI page, so it is not shown.
+  const r = readJson<UpdateReport>(CACHE);
+  if (!r?.checkedAt || Date.now() - new Date(r.checkedAt).getTime() > 7 * 24 * 60 * 60 * 1000) return null;
+  return r;
 }
 
 /** Fetches the RBI Master Directions page with a browser-like request. */

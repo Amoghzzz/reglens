@@ -187,7 +187,7 @@ export default function TurnView({ turn, onOpen, onAsk }: Props) {
 
   return (
     <section className={s.turn} aria-busy={turn.status === 'streaming'}>
-      <h2 className={s.question}>{turn.question}</h2>
+      <h2 className={s.question} title={turn.question}>{turn.question}</h2>
       {(turn.isFollowUp || forLabel) && (
         <p className={s.context}>
           {turn.isFollowUp && turn.standaloneQuestion && turn.standaloneQuestion !== turn.question && (

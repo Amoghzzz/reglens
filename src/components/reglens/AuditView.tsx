@@ -5,6 +5,7 @@ import Link from 'next/link';
 import s from './reglens.module.css';
 import { cx, formatDate } from './format';
 import { SealIcon } from './icons';
+import Footer from './Footer';
 import { entityShort } from '../../lib/entities';
 import { Spinner, downloadCsv } from './tools';
 
@@ -86,6 +87,9 @@ export default function AuditView() {
           </Link>
           <span className={s.badge}>Audit log</span>
           <span className={s.spacer} />
+          <Link href="/" className={s.newButton}>
+            ← Back to RegLens
+          </Link>
           <Link href="/quality" className={s.newButton}>
             Quality
           </Link>
@@ -185,6 +189,7 @@ export default function AuditView() {
           })}
         </ul>
       </main>
+      <Footer />
     </div>
   );
 }

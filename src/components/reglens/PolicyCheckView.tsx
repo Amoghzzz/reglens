@@ -5,8 +5,12 @@ import s from './reglens.module.css';
 import type { ChunkView, PanelState } from './types';
 import { cx, formatDate } from './format';
 import { Spinner, downloadCsv, openSource, useDirections } from './tools';
-import { ENTITIES, entityName, type EntityGroup } from '../../lib/entities';
+import Link from 'next/link';
+import { ENTITIES } from '../../lib/entities';
+import { sentenceCase } from '../../lib/titles';
+import { SealIcon } from './icons';
 import { printPolicyReport } from './exportPolicy';
+import { POLICY_EXAMPLES as EXAMPLES } from '../../lib/policyExamples';
 
 /* Shapes returned by /api/policy-check (see src/lib/policycheck.ts). */
 export interface FindingView {
@@ -46,68 +50,100 @@ export interface PolicyResponse {
   chunks: Record<string, ChunkView>;
 }
 
-const STATUS_LABEL = { gap: 'Gap', unclear: 'Needs more detail' } as const;
-const STATUS_CLASS = { gap: 'missing', unclear: 'partial' } as const;
+const STATUS_LABEL = { gap: 'Gap', unclear: 'Open question' } as const;
 
-const EXAMPLES: { label: string; entity: string; text: string }[] = [
-  {
-    label: 'Digital personal loan via a partner app',
-    entity: 'NBFC',
-    text: `Product: QuickCash instant personal loan, Rs 10,000 to Rs 2 lakh, sourced through our partner app FinFast (our lending service provider).
-1. Customer downloads the FinFast app, enters PAN and mobile number and completes Aadhaar OTP e-KYC. The app asks for access to contacts and SMS to speed up approval.
-2. Our rule engine approves an amount and tenor within 2 minutes.
-3. The app shows the Key Fact Statement with the APR, EMI and all charges. The customer accepts it and e-signs the agreement with an OTP.
-4. We transfer the loan to FinFast's nodal account, and FinFast credits the customer's bank account after deducting its platform fee of Rs 499.
-5. Once disbursed, the loan cannot be cancelled.
-6. EMIs are collected by FinFast through UPI AutoPay and remitted to us every Friday.`,
-  },
-  {
-    label: 'Collections calling process',
-    entity: 'NBFC',
-    text: `Process: collections for overdue personal loans.
-1. On day 1 past due, an SMS reminder shows the overdue amount.
-2. From day 3, our tele-calling agency calls the borrower between 7:30 a.m. and 9:00 p.m., up to 6 times a day.
-3. From day 15, the agency also calls the referees and family members listed in the application.
-4. From day 30, a field agent visits the borrower's home carrying the agency's ID card. The borrower is not told in advance which agency has been assigned.`,
-  },
+const HOW = [
+  { title: 'Describe or upload your journey', text: 'Type the steps, or upload a PDF or a picture of the flowchart.' },
+  { title: 'RegLens finds the rules for each step', text: 'It searches the RBI Master Directions for your kind of entity.' },
+  { title: 'You get gaps and open questions', text: 'Each one says what to change and cites the exact paragraph.' },
 ];
 
-const GROUPS: EntityGroup[] = ['Banks', 'Co-operative banks', 'NBFCs', 'Other institutions'];
+
+const COMMON = ['NBFC', 'CB', 'SFB', 'UCB', 'HFC'];
+
+interface SampleInfo {
+  id: string;
+  label: string;
+  runAt: string;
+}
+
+interface Proof {
+  run: number;
+  planted: number;
+  caughtPct: number | null;
+  falseAlarms: number;
+  cleanFlows: number;
+}
 
 /**
  * The policy check: describe or upload a product journey, process or policy, and RegLens checks each step against the
  * RBI Directions for the entity that runs it, showing gaps and open questions with the paragraph each comes from.
  */
-export default function PolicyCheckView({ onOpen, onAsk }: { onOpen: (p: PanelState) => void; onAsk: (q: string) => void }) {
+export default function PolicyCheckView({
+  onOpen,
+  onAsk,
+  onSwitchToAsk,
+}: {
+  onOpen: (p: PanelState) => void;
+  onAsk: (q: string) => void;
+  onSwitchToAsk: () => void;
+}) {
   const { directions } = useDirections();
   const [entity, setEntity] = useState('');
   const [text, setText] = useState('');
   const [fileName, setFileName] = useState('');
   const [reading, setReading] = useState(false);
   const [running, setRunning] = useState(false);
-  const [stage, setStage] = useState(0);
+  const [elapsed, setElapsed] = useState(0);
   const [error, setError] = useState('');
+  const [quotaHit, setQuotaHit] = useState(false);
   const [result, setResult] = useState<PolicyResponse | null>(null);
+  const [sample, setSample] = useState<SampleInfo | null>(null);
+  const [samples, setSamples] = useState<SampleInfo[]>([]);
+  const [proof, setProof] = useState<Proof | null>(null);
+  const [formOpen, setFormOpen] = useState(true);
   const [show, setShow] = useState<'issues' | 'all'>('issues');
   const fileRef = useRef<HTMLInputElement>(null);
+  const resultsRef = useRef<HTMLElement>(null);
+
+  // Saved sample reports and the latest test results, for the "see a sample" buttons and the proof line.
+  useEffect(() => {
+    fetch('/api/policy-sample')
+      .then((r) => r.json())
+      .then((j) => setSamples(Array.isArray(j.available) ? j.available : []))
+      .catch(() => {});
+    fetch('/api/quality')
+      .then((r) => r.json())
+      .then((j) => {
+        const p = j?.policy?.summary;
+        if (p?.run && p.planted) setProof(p);
+      })
+      .catch(() => {});
+  }, []);
+
+  // Bring the result into view when it arrives.
+  useEffect(() => {
+    if (result) resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [result]);
 
   const indexed = useMemo(() => {
     const m = new Map<string, number>();
     for (const d of directions) m.set(d.entity, (m.get(d.entity) ?? 0) + 1);
     return m;
   }, [directions]);
+  // Until the list of indexed Directions has loaded, show every kind of entity.
+  const available = ENTITIES.filter((e) => !directions.length || indexed.get(e.code));
+  const common = available.filter((e) => COMMON.includes(e.code));
+  const others = available.filter((e) => !COMMON.includes(e.code));
 
-  // Honest progress: the server does three things in order; this only shows which is likely under way.
+  // Honest progress: a timer, and which of the server's three stages is probably under way.
   useEffect(() => {
     if (!running) return;
-    setStage(0);
-    const t1 = setTimeout(() => setStage(1), 6000);
-    const t2 = setTimeout(() => setStage(2), 14000);
-    return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
-    };
+    setElapsed(0);
+    const t = setInterval(() => setElapsed((v) => v + 1), 1000);
+    return () => clearInterval(t);
   }, [running]);
+  const stage = elapsed < 6 ? 0 : elapsed < 14 ? 1 : 2;
 
   const onFile = async (file: File | undefined) => {
     if (!file) return;
@@ -138,9 +174,17 @@ export default function PolicyCheckView({ onOpen, onAsk }: { onOpen: (p: PanelSt
     }
   };
 
+  const showResult = (data: PolicyResponse, from: SampleInfo | null) => {
+    setResult(data);
+    setSample(from);
+    setShow('issues');
+    setFormOpen(false);
+  };
+
   const run = async () => {
     setRunning(true);
     setError('');
+    setQuotaHit(false);
     setResult(null);
     try {
       const res = await fetch('/api/policy-check', {
@@ -149,9 +193,11 @@ export default function PolicyCheckView({ onOpen, onAsk }: { onOpen: (p: PanelSt
         body: JSON.stringify({ text, entity }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data?.error || 'Could not run the check.');
-      setResult(data);
-      setShow('issues');
+      if (!res.ok) {
+        if (data?.quota) setQuotaHit(true);
+        throw new Error(data?.error || 'Could not run the check.');
+      }
+      showResult(data, null);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not run the check.');
     } finally {
@@ -159,288 +205,514 @@ export default function PolicyCheckView({ onOpen, onAsk }: { onOpen: (p: PanelSt
     }
   };
 
+  const openSample = async (info: SampleInfo) => {
+    setError('');
+    setQuotaHit(false);
+    try {
+      const res = await fetch(`/api/policy-sample?id=${encodeURIComponent(info.id)}`);
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.error || 'Could not load the sample report.');
+      const ex = EXAMPLES.find((e) => e.id === info.id);
+      if (ex) {
+        setText(ex.text);
+        setEntity(ex.entity);
+        setFileName('');
+      }
+      showResult(data.response, info);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not load the sample report.');
+    }
+  };
+
+  const startOver = () => {
+    setResult(null);
+    setSample(null);
+    setText('');
+    setEntity('');
+    setFileName('');
+    setFormOpen(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const steps = result?.steps ?? [];
   const shownSteps = show === 'all' ? steps : steps.filter((st) => st.findings.length);
-  const stagesText = ['Splitting the description into steps', 'Finding the RBI rules for each step', 'Checking each step against the rules'];
+  const topFixes = steps.flatMap((st) => st.findings.filter((f) => f.status === 'gap').map((f) => ({ st, f }))).slice(0, 3);
+  const stagesText = ['Splitting the journey into steps', 'Finding the RBI rules for each step', 'Checking each step against the rules'];
+  const firstSample = samples[0];
+
+  const jumpTo = (id: number) => {
+    setShow('issues');
+    requestAnimationFrame(() => document.getElementById(`pc-step-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  };
 
   return (
-    <main className={s.toolWide}>
-      <header className={s.toolHeadWide}>
-        <div>
-          <h1 className={s.toolTitle}>Check a journey against RBI rules</h1>
-          <p className={s.toolLede}>
-            Describe a product journey, process or policy step by step, or upload it as a PDF or a picture of the flow.
-            RegLens finds the RBI requirements that apply to each step, across every Direction for your kind of
-            entity, and shows where the flow conflicts with them and what it doesn&apos;t say enough about. Every point
-            links to the paragraph it comes from.
-          </p>
-        </div>
-      </header>
-
-      <div className={s.gapForm}>
-        <label className={s.field}>
-          <span className={s.fieldLabel}>1. Who runs this product?</span>
-          <select className={s.select} value={entity} onChange={(e) => setEntity(e.target.value)}>
-            <option value="">Work it out from the description</option>
-            {GROUPS.map((g) => (
-              <optgroup key={g} label={g}>
-                {ENTITIES.filter((e) => e.group === g).map((e) => (
-                  <option key={e.code} value={e.code} disabled={directions.length > 0 && !indexed.get(e.code)}>
-                    {e.name}
-                    {directions.length > 0 && !indexed.get(e.code) ? ' (not indexed yet)' : ''}
-                  </option>
-                ))}
-              </optgroup>
-            ))}
-          </select>
-        </label>
-
-        <div className={s.field}>
-          <span className={s.fieldLabel}>2. Describe the journey, or upload it</span>
-          <textarea
-            className={s.policyInput}
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            placeholder={'1. Customer opens the app and completes video KYC\n2. The app shows the Key Fact Statement ...\n3. The loan is credited to ...'}
-            rows={12}
-          />
-          <div className={s.uploadRow}>
-            <input
-              ref={fileRef}
-              type="file"
-              accept=".pdf,.txt,.md,.png,.jpg,.jpeg,.webp,application/pdf,text/plain,image/png,image/jpeg,image/webp"
-              className={s.srOnly}
-              onChange={(e) => void onFile(e.target.files?.[0])}
-              id="policy-file"
-            />
-            <button type="button" className={s.actionButton} onClick={() => fileRef.current?.click()} disabled={reading}>
-              {reading ? 'Reading file' : 'Upload a file or image'}
-            </button>
-            <span className={s.uploadNote}>
-              {fileName ? `${fileName}. ` : ''}
-              {text ? `${text.length.toLocaleString('en-IN')} characters` : 'PDF, PNG, JPG or text, up to 15 MB'}
-            </span>
-          </div>
-          <div className={s.pcExamples}>
-            <span className={s.uploadNote}>Or try an example:</span>
-            {EXAMPLES.map((ex) => (
-              <button
-                key={ex.label}
-                type="button"
-                className={s.filterChip}
-                onClick={() => {
-                  setText(ex.text);
-                  setEntity(ex.entity);
-                  setFileName('');
-                }}
-              >
-                {ex.label}
-              </button>
-            ))}
-          </div>
-          <p className={s.privacyNote}>
-            What you enter is sent to Google&apos;s Gemini AI to run the check. Don&apos;t upload confidential documents to
-            this demo.
-          </p>
-        </div>
-
-        <div className={s.gapRun}>
-          <button
-            type="button"
-            className={s.primaryButton}
-            onClick={() => void run()}
-            disabled={text.trim().length < 80 || running || reading}
-          >
-            {running ? 'Checking' : 'Check the journey'}
-          </button>
-        </div>
-      </div>
-
-      {error && <p className={s.toolError}>{error}</p>}
-      {running && (
-        <div className={s.toolLoading}>
-          <Spinner />
-          <div>
-            <p className={s.toolLoadingTitle}>{stagesText[stage]}</p>
-            <p>This usually takes 30 to 90 seconds.</p>
-          </div>
-        </div>
-      )}
-
-      {result && (
-        <section className={s.gapResults}>
-          <h2 className={s.toolHeadTitle}>{result.product || 'Your journey'}</h2>
-          <p className={s.uploadNote}>
-            {result.entity
-              ? `Checked against the Directions for ${result.entityName}${result.entitySource === 'detected' ? ' (worked out from your description; choose another above if that is wrong)' : ''}.`
-              : 'The description did not say who runs the product, so RegLens checked the Directions for every kind of entity.'}
-          </p>
-          <div className={s.gapSummary}>
-            <div className={s.gapBar} aria-hidden="true">
-              <span className={s.gapMissing} style={{ flex: result.counts.gaps }} />
-              <span className={s.gapPartial} style={{ flex: result.counts.unclear }} />
-              <span className={s.gapCovered} style={{ flex: result.counts.stepsWithoutFindings }} />
-            </div>
-            <p className={s.gapCounts}>
-              <strong>{result.counts.gaps}</strong> gap{result.counts.gaps === 1 ? '' : 's'},{' '}
-              <strong>{result.counts.unclear}</strong> point{result.counts.unclear === 1 ? '' : 's'} that need more detail,
-              across {steps.length} steps. {result.counts.stepsWithoutFindings} step
-              {result.counts.stepsWithoutFindings === 1 ? '' : 's'} had no gaps against the {result.directions.length}{' '}
-              Directions checked.
+    <>
+      <div className={cx(s.pcBand, result && s.pcBandCompact)}>
+        <div className={s.pcBandInner}>
+          <header className={s.pcHero}>
+            <p className={s.pcEyebrow}>Policy check · for product and compliance teams</p>
+            <h1 className={s.pcTitle}>Check a product journey against RBI rules</h1>
+            <p className={s.pcLede}>
+              For banks, NBFCs and co-operative banks in India. Paste a loan, card or collections journey and RegLens
+              finds the RBI Master Directions that govern each step, flags the gaps and tells you what to change, citing
+              the exact paragraph.
             </p>
-            {result.counts.gaps === 0 && (
-              <p className={s.actionHint}>
-                No gaps found against the Directions RegLens read. That is not the same as being compliant: it only
-                covers the rules in those Directions, as far as your description shows.
-              </p>
-            )}
-            {result.truncated && <p className={s.actionHint}>The description was long, so only the first part was checked.</p>}
-          </div>
+            <div className={s.pcHeroActions}>
+              {firstSample && (
+                <button type="button" className={s.pcGhostButton} onClick={() => void openSample(firstSample)}>
+                  See an example report
+                </button>
+              )}
+              <button type="button" className={s.pcTextLink} onClick={onSwitchToAsk}>
+                Have one question instead? Ask the rules →
+              </button>
+            </div>
+          </header>
 
-          <div className={s.filterRow}>
-            <button type="button" className={cx(s.filterChip, show === 'issues' && s.filterChipActive)} onClick={() => setShow('issues')}>
-              Steps with gaps or questions ({steps.filter((st) => st.findings.length).length})
-            </button>
-            <button type="button" className={cx(s.filterChip, show === 'all' && s.filterChipActive)} onClick={() => setShow('all')}>
-              All steps ({steps.length})
-            </button>
-            <button type="button" className={s.actionButton} onClick={() => printPolicyReport(result)}>
-              Save as PDF report
-            </button>
-            <button
-              type="button"
-              className={s.actionButton}
-              onClick={() =>
-                downloadCsv(
-                  `RegLens policy check - ${result.product || 'journey'}.csv`,
-                  ['Step', 'Step title', 'Status', 'Requirement', 'Issue', 'What to do', 'Direction', 'Paragraph', 'Quote', 'Citation checked'],
-                  steps.flatMap((st) =>
-                    st.findings.map((f) => [
-                      st.id,
-                      st.title,
-                      STATUS_LABEL[f.status],
-                      f.requirement,
-                      f.issue,
-                      f.fix,
-                      f.title,
-                      f.para,
-                      f.quote,
-                      f.verified ? 'yes' : 'no',
-                    ]),
-                  ),
-                )
-              }
-            >
-              Download as spreadsheet
-            </button>
-          </div>
-
-          {shownSteps.length === 0 && <p className={s.toolEmptyNote}>No gaps or open questions in any step.</p>}
-          <ol className={s.pcSteps}>
-            {shownSteps.map((st) => (
-              <li key={st.id} className={s.pcStep}>
-                <div className={s.pcStepHead}>
-                  <span className={s.pcStepNum}>{st.id}</span>
-                  <div>
-                    <p className={s.pcStepTitle}>{st.title}</p>
-                    <p className={s.pcStepSummary}>{st.summary}</p>
-                  </div>
+          <ol className={s.pcHow} aria-label="How it works">
+            {HOW.map((h, i) => (
+              <li key={h.title} className={s.pcHowItem}>
+                <span className={s.pcHowNum}>{i + 1}</span>
+                <div>
+                  <p className={s.pcHowTitle}>{h.title}</p>
+                  <p className={s.pcHowText}>{h.text}</p>
                 </div>
-                {st.findings.length > 0 && (
-                  <ul className={s.obligations}>
-                    {st.findings.map((f, i) => (
-                      <li key={i} className={cx(s.gapItem, s[`gap_${STATUS_CLASS[f.status]}`])}>
-                        <span className={cx(s.gapStatus, s[`gapStatus_${STATUS_CLASS[f.status]}`])}>{STATUS_LABEL[f.status]}</span>
-                        <div className={s.obligationBody}>
-                          <p className={s.obligationText}>{f.issue}</p>
-                          <p className={s.obligationDetail}>
-                            <strong>RBI requirement:</strong> {f.requirement}
-                          </p>
-                          {f.fix && <p className={s.gapNote}>{f.fix}</p>}
-                          {f.quote && <blockquote className={s.gapEvidence}>{f.quote}</blockquote>}
-                          <div className={s.obligationMeta}>
-                            <CiteButton
-                              title={f.title}
-                              para={f.para}
-                              verified={f.verified}
-                              onClick={() => openSource(onOpen, result.chunks, f.chunkId, f.para)}
-                            />
-                            <button type="button" className={s.pcAsk} onClick={() => onAsk(askFor(f, result))}>
-                              Ask about this rule
-                            </button>
-                          </div>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {st.meets.length > 0 && (
-                  <details className={s.pcMeets}>
-                    <summary>
-                      {st.meets.length} requirement{st.meets.length === 1 ? '' : 's'} this step meets, as described
-                    </summary>
-                    <ul>
-                      {st.meets.map((m, i) => (
-                        <li key={i}>
-                          {m.requirement}{' '}
-                          <CiteButton
-                            title={m.title}
-                            para={m.para}
-                            verified={m.verified}
-                            onClick={() => openSource(onOpen, result.chunks, m.chunkId, m.para)}
-                          />
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-                )}
-                {!st.findings.length && !st.meets.length && (
-                  <p className={s.toolEmptyNote}>No RBI requirement in the Directions read was found for this step.</p>
-                )}
               </li>
             ))}
           </ol>
+        </div>
+      </div>
 
-          {result.notChecked.length > 0 && (
-            <div className={s.pcNotChecked}>
-              <h3 className={s.subhead}>Not checked</h3>
-              <p className={s.uploadNote}>
-                The flow touches these topics, but the Directions RegLens read did not cover them. Check them separately.
+      <main className={cx(s.toolWide, s.pcMain)}>
+        {!formOpen && result ? (
+          <div className={cx(s.pcCard, s.pcCollapsed)}>
+            <div>
+              <p className={s.pcCollapsedLabel}>{sample ? 'Example journey' : 'Your journey'}</p>
+              <p className={s.pcCollapsedText}>
+                {sentenceCase(result.product || 'Untitled journey')}
+                {result.entityName ? ` · ${result.entityName}` : ''}
               </p>
-              <ul className={s.bullets}>
-                {result.notChecked.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
             </div>
-          )}
+            <div className={s.pcCollapsedActions}>
+              <button type="button" className={s.actionButton} onClick={() => setFormOpen(true)}>
+                Edit journey
+              </button>
+              <button type="button" className={s.actionButton} onClick={startOver}>
+                New check
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className={cx(s.pcGrid, (result || running) && s.pcGridSingle)}>
+            <section className={s.pcCard} aria-labelledby="pc-form-title">
+              <h2 id="pc-form-title" className={s.pcCardTitle}>
+                Your journey
+              </h2>
 
-          <details className={s.pcMeets}>
-            <summary>The {result.directions.length} Directions RegLens read for this check</summary>
-            <ul>
-              {result.directions.map((d) => (
-                <li key={d.document}>
-                  {d.title.replace(/\s*\(.*\)$/, '')} <span className={s.uploadNote}>(version {formatDate(d.date)})</span>
+              <label className={s.field}>
+                <span className={s.fieldLabel}>Who runs this product?</span>
+                <span className={s.pcHelp}>The rules differ for banks, NBFCs and co-operative banks. Not sure? Leave it and RegLens works it out.</span>
+                <select className={s.select} value={entity} onChange={(e) => setEntity(e.target.value)}>
+                  <option value="">Work it out from the description</option>
+                  <optgroup label="Most common">
+                    {common.map((e) => (
+                      <option key={e.code} value={e.code}>
+                        {e.name}
+                      </option>
+                    ))}
+                  </optgroup>
+                  {others.length > 0 && (
+                    <optgroup label="Other regulated entities">
+                      {others.map((e) => (
+                        <option key={e.code} value={e.code}>
+                          {e.name}
+                        </option>
+                      ))}
+                    </optgroup>
+                  )}
+                </select>
+              </label>
+
+              <div className={s.field}>
+                <label htmlFor="pc-text" className={s.fieldLabel}>
+                  Journey steps
+                </label>
+                <span className={s.pcHelp}>
+                  One step per line. Say what the customer sees and agrees to, what you do, and where money and data go.
+                </span>
+                <textarea
+                  id="pc-text"
+                  className={s.policyInput}
+                  value={text}
+                  onChange={(e) => setText(e.target.value)}
+                  placeholder={'1. Customer opens the app and completes video KYC\n2. The app shows the Key Fact Statement with the APR and all fees\n3. The loan is credited to the customer\'s own bank account\n...'}
+                  rows={10}
+                />
+                <div className={s.pcExamples}>
+                  <span className={s.uploadNote}>Or start from an example:</span>
+                  {EXAMPLES.map((ex) => (
+                    <button
+                      key={ex.id}
+                      type="button"
+                      className={s.filterChip}
+                      onClick={() => {
+                        setText(ex.text);
+                        setEntity(ex.entity);
+                        setFileName('');
+                      }}
+                    >
+                      {ex.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className={s.pcActions}>
+                <input
+                  ref={fileRef}
+                  type="file"
+                  accept=".pdf,.txt,.md,.png,.jpg,.jpeg,.webp,application/pdf,text/plain,image/png,image/jpeg,image/webp"
+                  className={s.srOnly}
+                  onChange={(e) => void onFile(e.target.files?.[0])}
+                  id="policy-file"
+                />
+                <button type="button" className={s.actionButton} onClick={() => fileRef.current?.click()} disabled={reading}>
+                  {reading ? <Spinner /> : null}
+                  {reading ? 'Reading file' : 'Upload PDF or flowchart'}
+                </button>
+                <button
+                  type="button"
+                  className={s.primaryButton}
+                  onClick={() => void run()}
+                  disabled={text.trim().length < 80 || running || reading}
+                >
+                  {running ? <Spinner /> : null}
+                  {running ? 'Checking' : 'Check against RBI rules'}
+                </button>
+              </div>
+              <p className={s.uploadNote}>
+                {fileName ? `${fileName}. ` : 'PDF, PNG, JPG or text up to 15 MB, or type the steps. '}
+                {text.trim().length > 0 && text.trim().length < 80
+                  ? 'Add a little more detail: a few steps at least.'
+                  : text
+                    ? `${text.length.toLocaleString('en-IN')} characters.`
+                    : ''}
+              </p>
+              {proof && (
+                <p className={s.pcProof}>
+                  <SealIcon className={s.pcProofIcon} />
+                  <span>
+                    In testing on {proof.run} sample journeys, RegLens caught {proof.caughtPct}% of {proof.planted} planted
+                    rule breaks, with {proof.falseAlarms} false alarm{proof.falseAlarms === 1 ? '' : 's'} on{' '}
+                    {proof.cleanFlows} rule-following journeys. <Link href="/quality">See how it&apos;s tested</Link>
+                  </span>
+                </p>
+              )}
+              <p className={s.pcPrivacy}>
+                Your journey is sent to Google&apos;s Gemini AI to run the check and is not saved. RegLens keeps a short{' '}
+                <Link href="/audit">audit log</Link> of each check: the product name it gives the journey, the number of
+                findings and the paragraphs cited. This is a free demo, so avoid pasting confidential details.
+              </p>
+            </section>
+
+            {!result && !running && (
+              <aside className={cx(s.pcCard, s.pcGuide)} aria-label="How to read the results">
+                <p className={s.pcCardTitle}>How to read the results</p>
+                <ul className={s.pcLegend}>
+                  <li>
+                    <span className={cx(s.pfBadge, s.pfBadgeGap)}>Gap</span>
+                    <p>The journey, as you describe it, does something an RBI rule forbids or does it differently. Each gap says what to change.</p>
+                  </li>
+                  <li>
+                    <span className={cx(s.pfBadge, s.pfBadgeOpen)}>Open question</span>
+                    <p>A rule applies to the step, but your description doesn&apos;t say enough to tell whether it is met. Each one says what to confirm.</p>
+                  </li>
+                  <li>
+                    <span className={s.citeChip}>Direction, para</span>
+                    <p>Every point names the Master Direction and paragraph it relies on. Click it to read the RBI text.</p>
+                  </li>
+                  <li>
+                    <span className={s.pcLegendIcon}>PDF · CSV</span>
+                    <p>Save the review as a PDF report or download a spreadsheet to share with your compliance team.</p>
+                  </li>
+                </ul>
+                {samples.length > 0 && (
+                  <div className={s.pcSampleLinks}>
+                    <p className={s.pcGuideNote}>See a finished report for one of the example journeys:</p>
+                    {samples.map((x) => (
+                      <button key={x.id} type="button" className={s.pcSampleButton} onClick={() => void openSample(x)}>
+                        {x.label}
+                        <span>→</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+                <p className={s.pcGuideNote}>
+                  &ldquo;No gaps found&rdquo; only covers the Directions RegLens read and what your description says. It is a
+                  first review, not a confirmation of compliance.
+                </p>
+              </aside>
+            )}
+          </div>
+        )}
+
+        {error && (
+          <div className={s.pcError} role="alert">
+            <p>
+              {quotaHit
+                ? 'The free demo has used up its AI allowance for now. The limit resets every day; please try again later.'
+                : error}
+            </p>
+            {quotaHit && samples.length > 0 && (
+              <div className={s.pcErrorActions}>
+                <span>Meanwhile, see a finished report for one of the example journeys:</span>
+                {samples.map((x) => (
+                  <button key={x.id} type="button" className={s.actionButton} onClick={() => void openSample(x)}>
+                    {x.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {running && (
+          <div className={s.pcProgress} role="status" aria-live="polite">
+            <div className={s.pcProgressBar}>
+              <span style={{ width: `${Math.min(95, (elapsed / 60) * 100)}%` }} />
+            </div>
+            <ol className={s.pcStages}>
+              {stagesText.map((t, i) => (
+                <li key={t} className={cx(i < stage && s.pcStageDone, i === stage && s.pcStageNow)}>
+                  {i < stage ? '✓' : i === stage ? <Spinner /> : '·'} {t}
                 </li>
               ))}
-            </ul>
-          </details>
+            </ol>
+            <p className={s.uploadNote}>
+              {elapsed}s · a check usually takes 30 to 90 seconds. You can stay on this page; the result appears here.
+            </p>
+          </div>
+        )}
 
-          <p className={s.disclaimer}>
-            AI-assisted review. Every point cites the paragraph it relies on, and citations are checked against the RBI
-            text; a point marked &quot;not matched&quot; could not be. Treat this as a first review, not an audit opinion or a
-            confirmation of compliance. Information only, not legal advice.
-            {result.dropped > 0 ? ` ${result.dropped} point${result.dropped === 1 ? '' : 's'} without a usable citation were left out.` : ''}
-          </p>
-        </section>
-      )}
-    </main>
+        {result && (
+          <section className={s.pcResults} ref={resultsRef}>
+            {sample && (
+              <p className={s.pcSampleBanner}>
+                Example report: RegLens&apos;s check of the built-in &ldquo;{sample.label}&rdquo; example journey, run on{' '}
+                {formatDate(sample.runAt.slice(0, 10))}. Your own checks run live and are not saved.
+              </p>
+            )}
+            <div className={s.pcResultsHead}>
+              <div>
+                <p className={s.pcEyebrow}>Result</p>
+                <h2 className={s.pcResultsTitle}>{sentenceCase(result.product || 'Your journey')}</h2>
+                <p className={s.uploadNote}>
+                  {result.entity
+                    ? `Checked against the Directions for ${result.entityName}${result.entitySource === 'detected' ? ' (worked out from your description; choose another under Edit journey if that is wrong)' : ''}.`
+                    : 'The description did not say who runs the product, so RegLens checked the Directions for every kind of entity.'}
+                </p>
+              </div>
+              <div className={s.pcExport}>
+                <button type="button" className={s.actionButton} onClick={() => printPolicyReport(result)} title="Opens your browser's print window; choose Save as PDF">
+                  Save as PDF
+                </button>
+                <button
+                  type="button"
+                  className={s.actionButton}
+                  onClick={() =>
+                    downloadCsv(
+                      `RegLens policy check - ${result.product || 'journey'}.csv`,
+                      ['Step', 'Step title', 'Status', 'Requirement', 'Issue', 'What to do', 'Direction', 'Paragraph', 'Quote', 'Citation checked'],
+                      steps.flatMap((st) =>
+                        st.findings.map((f) => [
+                          st.id,
+                          st.title,
+                          STATUS_LABEL[f.status],
+                          f.requirement,
+                          f.issue,
+                          f.fix,
+                          f.title,
+                          f.para,
+                          f.quote,
+                          f.verified ? 'yes' : 'no',
+                        ]),
+                      ),
+                    )
+                  }
+                >
+                  Download CSV
+                </button>
+              </div>
+            </div>
+
+            <div className={s.pcStats}>
+              <div className={s.pcStat}>
+                <span className={s.pcStatLabel}>Steps checked</span>
+                <strong className={s.pcStatValue}>{steps.length}</strong>
+              </div>
+              <div className={s.pcStat}>
+                <span className={s.pcStatLabel}>Gaps</span>
+                <strong className={cx(s.pcStatValue, result.counts.gaps > 0 && s.pcRed)}>{result.counts.gaps}</strong>
+              </div>
+              <div className={s.pcStat}>
+                <span className={s.pcStatLabel}>Open questions</span>
+                <strong className={cx(s.pcStatValue, result.counts.unclear > 0 && s.pcAmber)}>{result.counts.unclear}</strong>
+              </div>
+              <div className={s.pcStat}>
+                <span className={s.pcStatLabel}>Directions read</span>
+                <strong className={s.pcStatValue}>{result.directions.length}</strong>
+              </div>
+            </div>
+
+            {topFixes.length > 0 && (
+              <div className={s.pcTopFixes}>
+                <p className={s.pcCardTitle}>Fix these first</p>
+                <ol>
+                  {topFixes.map(({ st, f }, i) => (
+                    <li key={i}>
+                      <button type="button" onClick={() => jumpTo(st.id)}>
+                        <span className={s.pfStep}>Step {st.id}</span>
+                        <span>{f.fix || f.issue}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+
+            <p className={s.pcScope}>
+              {result.counts.gaps === 0
+                ? 'No gaps found against the Directions RegLens read. That is not the same as being compliant: it only covers the rules in those Directions, as far as your description shows.'
+                : 'A gap means the journey as described conflicts with a rule. An open question means the description does not say enough to tell. Neither replaces a compliance review.'}
+              {result.truncated ? ' The description was long, so only the first part was checked.' : ''}
+            </p>
+
+            <div className={s.filterRow}>
+              <button type="button" className={cx(s.filterChip, show === 'issues' && s.filterChipActive)} onClick={() => setShow('issues')}>
+                Steps with findings ({steps.filter((st) => st.findings.length).length})
+              </button>
+              <button type="button" className={cx(s.filterChip, show === 'all' && s.filterChipActive)} onClick={() => setShow('all')}>
+                All steps ({steps.length})
+              </button>
+            </div>
+
+            {shownSteps.length === 0 && <p className={s.toolEmptyNote}>No gaps or open questions in any step.</p>}
+            <ol className={s.pcTimeline}>
+              {shownSteps.map((st) => {
+                const state = st.findings.some((f) => f.status === 'gap') ? 'gap' : st.findings.length ? 'open' : 'clear';
+                return (
+                  <li key={st.id} id={`pc-step-${st.id}`} className={s.pcTlStep}>
+                    <span className={cx(s.pcTlDot, s[`pcTlDot_${state}`])}>{st.id}</span>
+                    <div className={s.pcTlBody}>
+                      <div className={s.pcTlHead}>
+                        <p className={s.pcStepTitle}>{sentenceCase(st.title)}</p>
+                        {state === 'clear' && <span className={s.pcClear}>No gaps found</span>}
+                      </div>
+                      <p className={s.pcStepSummary}>{st.summary}</p>
+                      {st.findings.length > 0 && (
+                        <ul className={s.pfList}>
+                          {st.findings.map((f, i) => (
+                            <li key={i} className={cx(s.pf, f.status === 'gap' ? s.pfGap : s.pfOpen)}>
+                              <div className={s.pfHead}>
+                                <span className={cx(s.pfBadge, f.status === 'gap' ? s.pfBadgeGap : s.pfBadgeOpen)}>
+                                  {STATUS_LABEL[f.status]}
+                                </span>
+                                <CiteButton
+                                  title={f.title}
+                                  para={f.para}
+                                  verified={f.verified}
+                                  onClick={() => openSource(onOpen, result.chunks, f.chunkId, f.para)}
+                                />
+                              </div>
+                              <p className={s.pfIssue}>{f.issue}</p>
+                              {f.fix && (
+                                <p className={s.pfFix}>
+                                  <span>{f.status === 'gap' ? 'What to change:' : 'What to confirm:'}</span> {f.fix}
+                                </p>
+                              )}
+                              <details className={s.pfRule}>
+                                <summary>Show the rule</summary>
+                                <p className={s.pfText}>{f.requirement}</p>
+                                {f.quote && <blockquote className={s.pfQuote}>&ldquo;{f.quote}&rdquo;</blockquote>}
+                                <button type="button" className={s.pcAsk} onClick={() => onAsk(askFor(f, result))}>
+                                  Ask a follow-up about this rule
+                                </button>
+                              </details>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {st.meets.length > 0 && (
+                        <details className={s.pcMeets}>
+                          <summary>
+                            {st.meets.length} requirement{st.meets.length === 1 ? '' : 's'} this step meets, as described
+                          </summary>
+                          <ul>
+                            {st.meets.map((m, i) => (
+                              <li key={i}>
+                                {m.requirement}{' '}
+                                <CiteButton
+                                  title={m.title}
+                                  para={m.para}
+                                  verified={m.verified}
+                                  onClick={() => openSource(onOpen, result.chunks, m.chunkId, m.para)}
+                                />
+                              </li>
+                            ))}
+                          </ul>
+                        </details>
+                      )}
+                      {!st.findings.length && !st.meets.length && (
+                        <p className={s.toolEmptyNote}>No RBI requirement in the Directions read was found for this step.</p>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+
+            {result.notChecked.length > 0 && (
+              <div className={s.pcNotChecked}>
+                <h3 className={s.subhead}>Not checked</h3>
+                <p className={s.uploadNote}>
+                  The flow touches these topics, but the Directions RegLens read did not cover them. Check them separately.
+                </p>
+                <ul className={s.bullets}>
+                  {result.notChecked.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <details className={s.pcMeets}>
+              <summary>The {result.directions.length} Directions RegLens read for this check</summary>
+              <ul>
+                {result.directions.map((d) => (
+                  <li key={d.document}>
+                    {d.title.replace(/\s*\(.*\)$/, '')} <span className={s.uploadNote}>(version {formatDate(d.date)})</span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+
+            <p className={s.disclaimer}>
+              AI-assisted review. Every point cites the paragraph it relies on, and RegLens checks each citation against the
+              RBI text; a citation marked &quot;paragraph unconfirmed&quot; could not be matched, so open it to check. Treat
+              this as a first review, not an audit opinion or a confirmation of compliance. Information only, not legal
+              advice.
+              {result.dropped > 0 ? ` ${result.dropped} point${result.dropped === 1 ? '' : 's'} without a usable citation were left out.` : ''}
+            </p>
+          </section>
+        )}
+      </main>
+    </>
   );
 }
 
 function askFor(f: FindingView, r: PolicyResponse): string {
   const who = r.entityName ? ` for ${r.entityName}` : '';
-  return `What exactly does the RBI require${who} on this: ${f.requirement}`.slice(0, 480);
+  return `Explain this RBI rule${who}, with its exceptions: ${f.requirement}`.slice(0, 480);
 }
 
 function CiteButton({ title, para, verified, onClick }: { title: string; para: string; verified: boolean; onClick: () => void }) {
@@ -451,10 +723,10 @@ function CiteButton({ title, para, verified, onClick }: { title: string; para: s
       type="button"
       className={cx(s.citeChip, !verified && s.citeChipWarn)}
       onClick={onClick}
-      title={verified ? 'Open the source paragraph' : 'This paragraph number could not be matched in the passage; open it to check'}
+      title={verified ? 'Open the source paragraph' : 'The paragraph number could not be confirmed in the passage; open it to check'}
     >
       {label}
-      {verified ? '' : ' (not matched)'}
+      {verified ? '' : ' · paragraph unconfirmed'}
     </button>
   );
 }

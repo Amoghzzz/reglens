@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import ChatApp from '../components/reglens/ChatApp';
-import { sans, serif } from './fonts';
+import { mono, sans, serif } from './fonts';
 
 export const metadata: Metadata = {
   title: 'RegLens: check journeys against RBI rules, with verified citations',
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <div className={`${serif.variable} ${sans.variable}`}>
+    <div className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
       <ChatApp />
     </div>
   );
