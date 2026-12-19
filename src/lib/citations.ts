@@ -122,8 +122,15 @@ export function paragraphText(chunk: ChunkMetadata, para: string, maxChars = 180
     if (on && (nextPara.test(line) || stop.test(line))) break;
     if (on) out.push(line);
   }
-  const text = (out.length ? out : lines).join('\n').trim();
-  return text.length > maxChars ? `${text.slice(0, maxChars)}…` : text;
+  let text = (out.length ? out : lines).join('\n').trim();
+  // A citation to a sub-point ("10(9)", "44(6)", "29(ii)"): keep the paragraph's opening (its context) and jump to
+  // that sub-point, so a long list of definitions or conditions doesn't hide the very item being cited.
+  const sub = para.match(/^\d+[A-Za-z]?\s*\(([0-9]+|[ivxlc]+|[a-z])\)/i)?.[1];
+  if (sub) {
+    const at = text.search(new RegExp(`(^|\\s)\\(${sub.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\)`, 'i'));
+    if (at > 300) text = `${text.slice(0, 300).trim()}\n…\n${text.slice(at).trim()}`;
+  }
+  return text.length > maxChars ? `${text.slice(0, maxChars)}… [shortened]` : text;
 }
 
 /** Splits an answer into cited statements: each sentence or bullet together with the citations it carries. */

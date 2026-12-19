@@ -29,9 +29,13 @@ interface Props {
   turn: Turn;
   onOpen: (state: PanelState) => void;
   onAsk: (question: string) => void;
+  onSwitchToPolicy?: () => void;
 }
 
-export default function TurnView({ turn, onOpen, onAsk }: Props) {
+/** The server's message when every AI model has used its free daily allowance (see DailyLimitError in lib/llm). */
+const isDailyLimit = (msg?: string) => !!msg && /free AI limit is used up/i.test(msg);
+
+export default function TurnView({ turn, onOpen, onAsk, onSwitchToPolicy }: Props) {
   const [active, setActive] = useState<number | null>(null);
   const done = turn.status === 'done';
   const forLabel = turn.entities?.length ? turn.entities.map(entityName).join(', ') : '';
@@ -268,7 +272,20 @@ export default function TurnView({ turn, onOpen, onAsk }: Props) {
       )}
 
       {/* Body */}
-      {turn.status === 'error' ? (
+      {turn.status === 'error' && isDailyLimit(turn.error) ? (
+        <div className={s.notice} role="status">
+          <p className={s.noticeTitle}>Today&apos;s free limit is used up</p>
+          <p className={s.noticeBody}>
+            {turn.error} RegLens runs on a free AI plan with a daily allowance, and it has been used up for today.
+            {onSwitchToPolicy ? ' Meanwhile, the example policy-check reports still open instantly.' : ''}
+          </p>
+          {onSwitchToPolicy && (
+            <button type="button" className={s.retryButton} onClick={onSwitchToPolicy}>
+              See example reports
+            </button>
+          )}
+        </div>
+      ) : turn.status === 'error' ? (
         <div className={cx(s.notice, s.noticeError)} role="alert">
           <p className={s.noticeTitle}>RegLens couldn&apos;t answer this</p>
           <p className={s.noticeBody}>{turn.error}</p>

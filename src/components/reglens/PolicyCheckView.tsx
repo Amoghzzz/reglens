@@ -45,6 +45,8 @@ export interface PolicyResponse {
   directions: { document: string; title: string; date: string }[];
   dropped: number;
   truncated: boolean;
+  /** Lines in the description that read like instructions to the AI (ignored by the check). */
+  injection?: string[];
   model: string;
   timeMs: number;
   chunks: Record<string, ChunkView>;
@@ -460,7 +462,9 @@ export default function PolicyCheckView({
           <div className={s.pcError} role="alert">
             <p>
               {quotaHit
-                ? 'The free demo has used up its AI allowance for now. The limit resets every day; please try again later.'
+                ? /try again after/i.test(error)
+                  ? error
+                  : 'The free demo has used up its AI allowance for now. The limit resets every day; please try again later.'
                 : error}
             </p>
             {quotaHit && samples.length > 0 && (
@@ -586,6 +590,19 @@ export default function PolicyCheckView({
                 : 'A gap means the journey as described conflicts with a rule. An open question means the description does not say enough to tell. Neither replaces a compliance review.'}
               {result.truncated ? ' The description was long, so only the first part was checked.' : ''}
             </p>
+
+            {!!result.injection?.length && (
+              <div className={s.pcScope} role="note">
+                <strong>Instructions in the description were ignored.</strong> These lines read like instructions to the
+                checker rather than a description of the journey, so RegLens did not follow them and did not count them as
+                evidence that a rule is met:
+                <ul>
+                  {result.injection.map((line, i) => (
+                    <li key={i}>&ldquo;{line}&rdquo;</li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             <div className={s.filterRow}>
               <button type="button" className={cx(s.filterChip, show === 'issues' && s.filterChipActive)} onClick={() => setShow('issues')}>

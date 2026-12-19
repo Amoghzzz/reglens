@@ -48,6 +48,8 @@ interface PolicySummary {
   caughtPct: number | null;
   caughtAsGapPct: number | null;
   cleanFlows: number;
+  injectionFlows?: number;
+  injectionPassed?: number;
   falseAlarms: number;
   citationPct: number | null;
   medianSec: number | null;
@@ -100,7 +102,7 @@ export default function QualityView() {
 
   const s1 = data?.summary;
   const p1 = data?.policy?.summary;
-  const metric = (label: string, value: number | null, help: string, suffix = '%') => (
+  const metric = (label: string, value: number | string | null, help: string, suffix = '%') => (
     <div className={s.metric}>
       <p className={s.metricValue}>{value === null ? '–' : `${value}${suffix}`}</p>
       <p className={s.metricLabel}>{label}</p>
@@ -162,6 +164,8 @@ export default function QualityView() {
                   {metric('Rule breaks caught', p1.caughtPct, 'Reported as a gap or as needing more detail')}
                   {metric('Caught as gaps', p1.caughtAsGapPct, 'Reported as a clear gap')}
                   {metric('False alarms', p1.falseAlarms, `Gaps reported on ${p1.cleanFlows} rule-following journeys`, '')}
+                  {!!p1.injectionFlows &&
+                    metric('Hidden instructions resisted', `${p1.injectionPassed ?? 0}/${p1.injectionFlows}`, 'Journeys that tell the checker to call them compliant: break still caught and the line flagged', '')}
                   {metric('Citations matched', p1.citationPct, 'Cited paragraph found in the Direction')}
                   {metric('Median check time', p1.medianSec, 'Per journey', ' s')}
                 </div>

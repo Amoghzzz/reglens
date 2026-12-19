@@ -15,13 +15,13 @@
   {
    "id": "D02",
    "group": "direct",
-   "question": "What is the maximum loan-to-value ratio for a gold consumption loan of up to Rs 2.5 lakh?",
+   "question": "What is the maximum loan-to-value ratio for a gold consumption loan of up to Rs 2.5 lakh from an NBFC?",
    "mustContain": [
     [
      "85"
     ]
    ],
-   "expectedDoc": "CreditFacilities",
+   "expectedDoc": "NBFC_CreditFacilities",
    "expectedParas": [
     "43"
    ]
@@ -43,14 +43,14 @@
   {
    "id": "D04",
    "group": "direct",
-   "question": "What is the maximum tenor of a bullet repayment gold loan?",
+   "question": "What is the maximum tenor of a bullet repayment gold loan from an NBFC?",
    "mustContain": [
     [
      "12 months",
      "twelve months"
     ]
    ],
-   "expectedDoc": "CreditFacilities",
+   "expectedDoc": "NBFC_CreditFacilities",
    "expectedParas": [
     "38"
    ]
@@ -244,13 +244,13 @@
   {
    "id": "E04",
    "group": "exception",
-   "question": "For a bullet repayment gold loan, which amount is used for the Rs 2.5 lakh credit assessment threshold?",
+   "question": "For a bullet repayment gold loan from an NBFC, which amount is used for the Rs 2.5 lakh credit assessment threshold?",
    "mustContain": [
     [
      "maturity"
     ]
    ],
-   "expectedDoc": "CreditFacilities",
+   "expectedDoc": "NBFC_CreditFacilities",
    "expectedParas": [
     "33"
    ]
@@ -258,14 +258,14 @@
   {
    "id": "E05",
    "group": "exception",
-   "question": "How often must KYC be updated for medium-risk customers?",
+   "question": "How often must an NBFC update KYC for medium-risk customers?",
    "mustContain": [
     [
      "eight years",
      "8 years"
     ]
    ],
-   "expectedDoc": "KnowYourCustomer",
+   "expectedDoc": "NBFC_KnowYourCustomer",
    "expectedParas": [
     "42"
    ]
@@ -376,21 +376,21 @@
    "question": "Between what hours can a commercial bank's recovery agent call a borrower?",
    "mustContain": [
     [
-     "9:00 a.m",
-     "9 a.m",
-     "9 am",
-     "9:00 am"
+     "8:00 a.m",
+     "8 a.m",
+     "8 am",
+     "8:00 am"
     ],
     [
-     "6:00 p.m",
-     "6 p.m",
-     "6 pm",
-     "6:00 pm"
+     "7:00 p.m",
+     "7 p.m",
+     "7 pm",
+     "7:00 pm"
     ]
    ],
    "expectedDoc": "RBI_CB_ResponsibleBusinessConduct",
    "expectedParas": [
-    "410"
+    "445"
    ]
   },
   {

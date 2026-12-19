@@ -51,6 +51,7 @@ ${f.quote ? `<blockquote>${esc(f.quote)}</blockquote>` : ''}
 <h1>${esc(sentenceCase(r.product || 'Product journey'))}</h1></header>
 <p class="counts"><strong>${r.counts.gaps}</strong> gaps and <strong>${r.counts.unclear}</strong> open questions across ${r.steps.length} steps, checked against ${r.directions.length} Directions.</p>
 ${steps}
+${r.injection?.length ? `<h2>Instructions ignored</h2><p>These lines in the description read like instructions to the checker, so they were not followed or counted as evidence: ${r.injection.map((l) => `&ldquo;${esc(l)}&rdquo;`).join('; ')}.</p>` : ''}
 ${r.notChecked.length ? `<h2>Not checked</h2><p>The flow touches these topics, but the Directions read did not cover them: ${r.notChecked.map(esc).join('; ')}.</p>` : ''}
 <h2>Directions read</h2><p class="src">${r.directions.map((d) => `${esc(d.title.replace(/\s*\(.*\)$/, ''))} (version ${esc(formatDate(d.date))})`).join('; ')}</p>
 <footer>AI-assisted first review by RegLens. Each point cites the paragraph it relies on, checked against the RBI text. Finding no gaps is not confirmation of compliance: it covers only the Directions read, as far as the description shows. Information only, not legal advice.</footer>

@@ -270,7 +270,7 @@ export default function ChatApp() {
             <main className={s.thread}>
               {turns.map((t, i) => (
                 <div key={t.id} ref={i === turns.length - 1 ? latestRef : undefined} style={{ scrollMarginTop: 72 }}>
-                  <TurnView turn={t} onOpen={openPanel} onAsk={(q) => void ask(q)} />
+                  <TurnView turn={t} onOpen={openPanel} onAsk={(q) => void ask(q)} onSwitchToPolicy={() => setView('policy')} />
                 </div>
               ))}
             </main>

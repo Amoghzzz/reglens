@@ -1,5 +1,6 @@
 import type { NextRequest } from 'next/server';
 import { runPolicyCheck } from '../../../lib/policycheck';
+import { DailyLimitError } from '../../../lib/llm';
 import { chunksById } from '../../../lib/library';
 import fs from 'fs';
 import path from 'path';
@@ -44,7 +45,7 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Could not run the check.';
     // The free Gemini tier has daily limits; tell the page so it can offer a saved sample report instead.
-    const quota = /429|quota|RESOURCE_EXHAUSTED|rate limit/i.test(message);
+    const quota = err instanceof DailyLimitError || /429|quota|RESOURCE_EXHAUSTED|rate limit/i.test(message);
     return Response.json({ error: message, quota }, { status: quota ? 429 : 500 });
   }
 }

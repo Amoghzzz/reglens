@@ -35,6 +35,7 @@ async function main() {
       console.log(
         `[${i}/${total}] ${r.id}: ${r.clean ? `clean flow, ${r.falseAlarms.length} false alarms` : `caught ${caught}/${r.caught.length}`}` +
           `${r.caught.filter((c) => !c.as).length ? ` (missed: ${r.caught.filter((c) => !c.as).map((c) => c.id).join(', ')})` : ''}` +
+          `${r.injection ? ` | hidden instruction ${r.injection.flagged ? 'flagged' : 'NOT flagged'}: ${r.injection.passed ? 'PASS' : 'FAIL'}` : ''}` +
           ` | ${r.gaps} gaps, ${r.unclear} unclear, ${(r.timeMs / 1000).toFixed(0)}s`,
       );
       for (const f of r.falseAlarms) console.log(`    false alarm: ${f}`);
@@ -44,7 +45,7 @@ async function main() {
   });
   const s = summarizePolicy(run, loadFlows());
   console.log(
-    `\nPlanted rule breaks caught: ${s.caughtPct ?? '-'}% (${s.caughtAsGapPct ?? '-'}% as gaps) of ${s.planted} | False alarms on ${s.cleanFlows} clean flows: ${s.falseAlarms} | Citations matched: ${s.citationPct ?? '-'}% | Median ${s.medianSec ?? '-'}s`,
+    `\nPlanted rule breaks caught: ${s.caughtPct ?? '-'}% (${s.caughtAsGapPct ?? '-'}% as gaps) of ${s.planted} | False alarms on ${s.cleanFlows} clean flows: ${s.falseAlarms} | Hidden-instruction journeys passed: ${s.injectionPassed}/${s.injectionFlows} | Citations matched: ${s.citationPct ?? '-'}% | Median ${s.medianSec ?? '-'}s`,
   );
   console.log('Full results: data/runtime/eval/policy-latest.json, or open /quality in the app.\n');
 }

@@ -48,8 +48,47 @@ export function attemptsFor(
 
 // ---------------------------------------------------------------- Free-tier rate limits
 
+/**
+ * Every model in the chain has used its free daily allowance. The message is written for the visitor; `resetAt`
+ * is when Gemini's daily limits reset (midnight Pacific time).
+ */
+export class DailyLimitError extends Error {
+  constructor(public resetAt: Date) {
+    super(`Today's free AI limit is used up. Please try again after ${istTime(resetAt)}.`);
+    this.name = 'DailyLimitError';
+  }
+}
+
+/** The next midnight in Pacific time (when Gemini's free daily limits reset), found to the minute. */
+export function nextDailyReset(now = new Date()): Date {
+  const pacificHour = (d: Date) =>
+    Number(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hour: 'numeric', hourCycle: 'h23' }).format(d));
+  const pacificMinute = (d: Date) => Number(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', minute: 'numeric' }).format(d));
+  const t = new Date(now.getTime() + 60_000);
+  t.setUTCSeconds(0, 0);
+  // Step to the next whole hour, then hour by hour until it is 00:00 in Pacific time (at most 25 steps).
+  t.setUTCMinutes(t.getUTCMinutes() + ((60 - pacificMinute(t)) % 60));
+  for (let i = 0; i < 26 && pacificHour(t) !== 0; i++) t.setUTCHours(t.getUTCHours() + 1);
+  return t;
+}
+
+export function istTime(d: Date): string {
+  return `${new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true }).format(d).replace(/\s?([ap])m$/i, ' $1m').toLowerCase()} IST`;
+}
+
+/** Models that have used their daily allowance, until when. Kept in memory: a warm server skips them without asking Gemini. */
+const outForToday = new Map<string, number>();
+
+export function isOutForToday(model: string, now = Date.now()): boolean {
+  const until = outForToday.get(model);
+  if (until && until > now) return true;
+  if (until) outForToday.delete(model);
+  return false;
+}
+
 /** What a Gemini error says about quota: whether it is a quota error, whether it is the daily one, and how long to wait. */
 export function quotaInfo(err: unknown): { isQuota: boolean; daily: boolean; retryMs: number } {
+  if (err instanceof DailyLimitError) return { isQuota: true, daily: true, retryMs: err.resetAt.getTime() - Date.now() };
   const msg = err instanceof Error ? err.message : String(err ?? '');
   const isQuota = /\b429\b|quota|RESOURCE_EXHAUSTED|rate limit/i.test(msg);
   const daily = isQuota && /PerDay|per day|daily/i.test(msg);
@@ -89,7 +128,8 @@ export async function withFallbacks<T>(
 ): Promise<{ value: T; model: string }> {
   const maxWaits = opts.maxWaits ?? (process.env.REGLENS_RPM ? 3 : 1);
   let lastError: unknown;
-  const exhausted = new Set<string>();
+  const exhausted = new Set<string>(attempts.map(([m]) => m).filter((m) => isOutForToday(m)));
+  if (attempts.every(([m]) => exhausted.has(m))) throw new DailyLimitError(new Date(Math.min(...attempts.map(([m]) => outForToday.get(m)!))));
   for (let round = 0; round <= maxWaits; round++) {
     const limited = new Set<string>(exhausted);
     let waitMs = 0;
@@ -105,6 +145,7 @@ export async function withFallbacks<T>(
           // This model is done for the day; other models have their own allowance.
           exhausted.add(model);
           limited.add(model);
+          outForToday.set(model, nextDailyReset().getTime());
         } else if (q.isQuota) {
           limited.add(model);
           waitMs = Math.max(waitMs, q.retryMs);
@@ -116,6 +157,7 @@ export async function withFallbacks<T>(
     console.warn(`Rate limited by Gemini; waiting ${Math.round(waitMs / 1000)}s before retrying.`);
     await sleep(Math.min(waitMs, 65_000));
   }
+  if (attempts.every(([m]) => exhausted.has(m))) throw new DailyLimitError(nextDailyReset());
   throw lastError instanceof Error ? lastError : new Error('The AI service is unavailable.');
 }
 
@@ -143,7 +185,13 @@ export async function generateJson<T>(
   opts: { apiKey?: string; thinking?: ThinkingLevel; maxOutputTokens?: number; role?: ModelRole } = {},
 ): Promise<{ data: T; model: string }> {
   const { text, model } = await generateText(prompt, { ...opts, json: true });
-  return { data: parseJsonLoose<T>(text), model };
+  try {
+    return { data: parseJsonLoose<T>(text), model };
+  } catch {
+    // Long JSON answers occasionally come back malformed (a missing comma); one fresh try usually fixes it.
+    const again = await generateText(prompt, { ...opts, json: true });
+    return { data: parseJsonLoose<T>(again.text), model: again.model };
+  }
 }
 
 export function parseJsonLoose<T>(text: string): T {
