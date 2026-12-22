@@ -58,7 +58,7 @@ export function CoverageDialog({ onClose }: { onClose: () => void }) {
           </button>
         </div>
         <p className={s.uploadNote}>
-          The RBI Master Directions RegLens searches, by kind of regulated entity, with the version date of each. A weekly job
+          The RBI Master Directions RegLens searches, by kind of regulated entity, with the version date of each. A daily job
           checks the RBI site for newer versions.
         </p>
         <CoverageList />

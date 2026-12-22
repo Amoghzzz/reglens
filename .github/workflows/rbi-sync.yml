@@ -1,10 +1,12 @@
-# Weekly: check the RBI Master Directions page, download Directions whose text changed, rebuild the search
+# Daily: check the RBI Master Directions page, download Directions whose text changed, rebuild the search
 # index for them, and open a pull request. Nothing reaches the live site until the pull request is merged.
+# Embedding runs on the free Gemini tier. If a run hits the daily embedding limit, its progress (data/index.json)
+# is kept in the Actions cache and the next day's run carries on from there instead of starting again.
 name: RBI sync
 
 on:
   schedule:
-    - cron: "17 3 * * 1" # Mondays 03:17 UTC (08:47 IST)
+    - cron: "17 3 * * *" # every day 03:17 UTC (08:47 IST); a day with no RBI changes ends after the check
   workflow_dispatch:
     inputs:
       add_new:
@@ -38,14 +40,39 @@ jobs:
         id: sync
         run: npm run sync -- ${{ inputs.add_new && '--add-new' || '' }}
 
-      - name: Rebuild the search index for changed documents
+      - name: Restore embedding progress from earlier runs
         if: steps.sync.outputs.changed == 'true'
-        run: npm run ingest
+        uses: actions/cache/restore@v4
+        with:
+          path: data/index.json
+          key: rbi-sync-index-${{ github.run_id }}
+          restore-keys: rbi-sync-index-
+
+      - name: Rebuild the search index for changed documents
+        id: ingest
+        if: steps.sync.outputs.changed == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set +e
+          npm run ingest
+          code=$?
+          if [ "$code" -eq 2 ]; then
+            echo "partial=true" >> "$GITHUB_OUTPUT"
+            echo "::warning title=Embedding paused::The free daily embedding limit was reached. Progress is saved; tomorrow's run continues from here and opens the pull request when every changed Direction is embedded."
+            exit 0
+          fi
+          exit $code
+
+      - name: Save embedding progress for the next run
+        if: always() && steps.sync.outputs.changed == 'true' && hashFiles('data/index.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: data/index.json
+          key: rbi-sync-index-${{ github.run_id }}
 
       - name: Open a pull request
-        if: steps.sync.outputs.changed == 'true'
+        if: steps.sync.outputs.changed == 'true' && steps.ingest.outputs.partial != 'true'
         uses: peter-evans/create-pull-request@v7
         with:
           branch: rbi-sync

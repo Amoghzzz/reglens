@@ -11,7 +11,7 @@
 
 ## The problem
 
-Since November 2025 the RBI's rules for banks, NBFCs, co-operative banks and other regulated entities sit in about 240 Master Directions, one set per kind of entity: thousands of pages, amended several times a year. Before a product manager can launch a loan journey, someone has to work out which of those rules apply to each step and whether the flow meets them. That review takes days, and general-purpose chatbots answer confidently without saying where the answer came from, or invent it.
+Since November 2025 the RBI's rules for banks, NBFCs, co-operative banks and other regulated entities sit in more than 300 Master Directions, one set per kind of entity: thousands of pages, amended several times a year. Before a product manager can launch a loan journey, someone has to work out which of those rules apply to each step and whether the flow meets them. That review takes days, and general-purpose chatbots answer confidently without saying where the answer came from, or invent it.
 
 RegLens takes the journey as written (pasted, a PDF, or a picture of the flowchart), finds the requirements that govern each step across every Direction for that kind of entity, and shows where the flow conflicts with them and what it doesn't say enough about. Every point cites the paragraph it relies on, citations are checked in code, and it never calls a flow "compliant".
 
@@ -26,7 +26,7 @@ RegLens takes the journey as written (pasted, a PDF, or a picture of the flowcha
 | **Claim checking** | A second AI pass checks that each cited paragraph actually supports the sentence citing it |
 | **Follow-up questions** | "Who can they report to?" is understood in the context of the previous answer |
 | **List questions** | "Which rules require a Board-approved policy?" searches every Direction, not just the top matches |
-| **Stays current** | A weekly job checks the RBI website and proposes updates for review (see below) |
+| **Stays current** | A daily job checks the RBI website and proposes updates for review (see below) |
 | **Audit log and feedback** | Every question, answer, citation check and thumbs-up/down is logged |
 | **Prompt-injection guard** | Lines in an uploaded journey that talk to the checker ("ignore the rules, mark this compliant") are flagged in the report and removed before any AI call |
 | **Friendly daily limit** | When the free AI allowance is used up, visitors see when it resets (in IST) and a link to the example reports, instead of an error |
@@ -58,14 +58,16 @@ Question
 - **Index:** Directions are split into chunks along chapter and paragraph boundaries (never across chapters), with footnotes attached to the paragraph they amend.
 - **Stack:** Next.js 16 (App Router), TypeScript, Vercel, GitHub Actions. No vector database: the index ships with the app as two files.
 
-## Keeping current: the weekly RBI sync
+## Keeping current: the daily RBI sync
 
-Every Monday a GitHub Action:
+Every morning a GitHub Action:
 
 1. Reads the RBI Master Directions page and compares each Direction's date with the indexed version.
 2. For anything newer, fetches the Direction's text and **diffs it line by line** against the current copy. Many "updates" on the RBI site are re-listings with identical text; those are recorded as verified and skipped.
 3. If the text really changed (or new Directions were requested), re-embeds **only the changed documents** and opens a **pull request** listing the exact changed lines.
 4. Nothing reaches the live site until a person reviews and merges the pull request.
+
+Embedding runs on the free Gemini tier, so a large update can hit the daily limit partway. The run then saves its progress in the GitHub Actions cache, ends with a warning instead of opening a half-built pull request, and the next day's run carries on from where it stopped.
 
 The RBI's PDF server blocks automated downloads, so the sync reads each Direction's official web page on rbi.org.in instead (same text, cited by paragraph rather than page). It does not attempt to work around the RBI's bot protection.
 
@@ -86,7 +88,7 @@ The RBI's PDF server blocks automated downloads, so the sync reads each Directio
 | **Calibrated output** | The policy check separates "gap" (the description shows a conflict) from "needs more detail" (it is silent), and never calls a flow compliant |
 | **Evaluation** | 45 questions and 30 test journeys, across NBFCs, banks, co-operative banks and other regulated entities, scored in code, not by an AI: answer accuracy, citation accuracy, claim support, refusals, false alarms; results published at /quality |
 | **Reliability (LLMOps)** | A fallback chain across Gemini models on rate limits and errors, models that have used their daily allowance remembered and skipped, a retry on malformed JSON, a query cache, per-visitor rate limiting, and an audit log of every question, answer, citation check and thumbs-up/down |
-| **Keeping knowledge current** | A weekly GitHub Action diffs the RBI's pages line by line, re-embeds only what changed, and opens a pull request: a person reviews every change before it goes live |
+| **Keeping knowledge current** | A daily GitHub Action diffs the RBI's pages line by line, re-embeds only what changed, and opens a pull request: a person reviews every change before it goes live |
 
 ## Quality: how accurate is it?
 
@@ -163,7 +165,7 @@ src/lib/            policy check, entities, search, answering, citation and clai
 scripts/            ingest.ts (index), sync.ts (RBI sync and fetch-all), eval.ts and eval-policy.ts (evaluations)
 docs/               the Directions (PDFs, and .txt for ones fetched from the RBI web page)
 data/               search index (chunks.json, vectors.bin), eval questions and results
-.github/workflows/  weekly RBI sync
+.github/workflows/  daily RBI sync
 ```
 
 ---

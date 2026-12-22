@@ -326,7 +326,7 @@ function CorpusPill({ onClick }: { onClick: () => void }) {
   return (
     <button type="button" className={s.corpusPill} onClick={onClick} title="See every RBI Master Direction RegLens searches">
       <SealIcon className={s.corpusPillIcon} />
-      {directions.length} RBI Directions{latest ? ` · updated ${formatDate(latest)}` : ''}
+      {directions.length} RBI Directions{latest ? ` · newest from ${formatDate(latest)}` : ''}
     </button>
   );
 }
