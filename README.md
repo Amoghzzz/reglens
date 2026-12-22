@@ -147,7 +147,7 @@ npm run dev                                      # http://localhost:3000
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Start the app |
-| `npm run eval` | Run the 29-question evaluation (`-- --fresh` to start over, or list question IDs) |
+| `npm run eval` | Run the 45-question evaluation (`-- --fresh` to start over, or list question IDs) |
 | `npm run eval:policy` | Run the policy check test set (`-- --fresh`, or list journey IDs) |
 | `npm run fetch-all` | Fetch every Master Direction on the RBI site that RegLens does not have yet, for every kind of entity (`-- --entity=SFB,UCB` for some). Then run `npm run ingest` |
 | `npm run sync -- --dry-run` | Check the RBI site for changed or new Directions without changing anything |
