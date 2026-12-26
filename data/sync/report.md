@@ -1,283 +1,112 @@
-# RBI sync, 2026-11-14
+# RBI sync, 2026-12-26
 
-Checked 316 Master Directions on the RBI site (Commercial Banks 45, Small Finance Banks 41, Payments Banks 28, Non-Banking Financial Companies 40, Credit Information Companies 5, Local Area Banks 33, Regional Rural Banks 26, Urban Co-operative Banks 36, Rural Co-operative Banks 29, All India Financial Institutions 23, Non-Operative Financial Holding Companies 1, Mortgage Guarantee Companies 1, Core Investment Companies 1, Standalone Primary Dealers 1, Housing Finance Companies 1, Asset Reconstruction Companies 5). 45 already match RegLens.
+Checked 316 Master Directions on the RBI site (Commercial Banks 45, Small Finance Banks 41, Payments Banks 28, Non-Banking Financial Companies 40, Credit Information Companies 5, Local Area Banks 33, Regional Rural Banks 26, Urban Co-operative Banks 36, Rural Co-operative Banks 29, All India Financial Institutions 23, Non-Operative Financial Holding Companies 1, Mortgage Guarantee Companies 1, Core Investment Companies 1, Standalone Primary Dealers 1, Housing Finance Companies 1, Asset Reconstruction Companies 5). 277 already match RegLens.
 
-## Added
+## Updated
 
-- **Internal Ombudsman** (2026-01-14, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13271))
-- **Internal Ombudsman** (2026-01-14, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13272))
-- **Internal Ombudsman** (2026-01-14, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13273))
-- **Internal Ombudsman** (2026-01-14, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13276))
-- **Credit Valuation Adjustment Framework** (2026-10-07, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13729))
-- **Minimum Capital Requirements for Market Risk** (2026-09-21, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13705))
-- **Capital Charge for Credit Risk - Standardised Approach** (2026-04-27, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13399))
-- **Asset Classification, Provisioning and Income Recognition** (2027-04-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13400))
-- **Prudential Norms on Declaration of Dividend and Remittances of Profits** (2026-03-10, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13319))
-- **Miscellaneous** (2026-10-19, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13136))
-- **Forthcoming Instructions** (2026-10-19, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13137))
-- **Climate Finance and Management of Climate Change Risks** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13138))
-- **Managing Risks in Outsourcing** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13139))
-- **Responsible Business Conduct** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13140))
-- **Know Your Customer** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13141))
-- **Financial Statements: Presentation and Disclosures** (2026-07-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13143))
-- **Treatment of Wilful Defaulters and Large Defaulters** (2026-07-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13144))
-- **Resolution of Stressed Assets** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13145))
-- **Income Recognition, Asset Classification and Provisioning** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13146))
-- **Asset Liability Management** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13147))
-- **Classification, Valuation and Operation of Investment Portfolio** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13148))
-- **Interest Rates on Advances** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13149))
-- **Securitisation Transactions** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13150))
-- **Transfer and Distribution of Credit Risk** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13151))
-- **Concentration Risk Management** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13152))
-- **Credit Risk Management** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13153))
-- **Credit Information Reporting** (2026-07-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13154))
-- **Credit Cards and Debit Cards: Issuance and Conduct** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13155))
-- **Credit Facilities** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13156))
-- **Interest Rate on Deposits** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13157))
-- **Resource Raising Norms** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13158))
-- **Cash Reserve Ratio and Statutory Liquidity Ratio** (2026-10-09, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13160))
-- **Governance** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13161))
-- **Undertaking of Financial Services** (2026-10-05, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13162))
-- **Digital Banking Channels Authorisation** (2026-10-05, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13163))
-- **Branch Authorisation** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13164))
-- **Voluntary Amalgamation** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13165))
-- **Acquisition and Holding of Shares or Voting Rights** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13166))
-- **Prudential Norms on Declaration of Dividend** (2026-03-10, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13328))
-- **Miscellaneous** (2026-10-19, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13105))
-- **Climate Finance and Management of Climate Change Risks** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13106))
-- **Managing Risks in Outsourcing** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13107))
-- **Responsible Business Conduct** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13108))
-- **Know Your Customer** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13109))
-- **Financial Statements: Presentation and Disclosures** (2026-07-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13111))
-- **Treatment of Wilful Defaulters and Large Defaulters** (2026-07-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13112))
-- **Resolution of Stressed Assets** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13113))
-- **Income Recognition, Asset Classification and Provisioning** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13114))
-- **Asset Liability Management** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13115))
-- **Classification, Valuation and Operation of Investment Portfolio** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13116))
-- **Interest Rates on Advances** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13117))
-- **Securitisation Transactions** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13118))
-- **Transfer and Distribution of Credit Risk** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13119))
-- **Concentration Risk Management** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13120))
-- **Credit Risk Management** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13121))
-- **Credit Information Reporting** (2026-07-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13122))
-- **Credit Cards and Debit Cards: Issuance and Conduct** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13123))
-- **Credit Facilities** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13124))
-- **Interest Rate on Deposits** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13125))
-- **Resource Raising Norms** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13126))
-- **Prudential Norms on Capital Adequacy** (2026-10-07, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13127))
-- **Cash Reserve Ratio and Statutory Liquidity Ratio** (2026-10-09, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13128))
-- **Governance** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13129))
-- **Undertaking of Financial Services** (2026-10-05, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13130))
-- **Digital Banking Channels Authorisation** (2026-10-05, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13131))
-- **Branch Authorisation** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13132))
-- **Voluntary Amalgamation** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13133))
-- **Acquisition and Holding of Shares or Voting Rights** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13134))
-- **Licensing** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13135))
-- **Prudential Norms on Declaration of Dividend** (2026-03-10, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13321))
-- **Miscellaneous** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13087))
-- **Managing Risks in Outsourcing** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13088))
-- **Responsible Business Conduct** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13089))
-- **Know Your Customer** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13090))
-- **Financial Statements: Presentation and Disclosures** (2026-04-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13092))
-- **Asset Liability Management** (2026-04-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13093))
-- **Classification, Valuation and Operation of Investment Portfolio** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13094))
-- **Debit Cards: Issuance and Conduct** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13095))
-- **Interest Rate on Deposits** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13096))
-- **Prudential Norms on Capital Adequacy** (2026-10-07, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13097))
-- **Cash Reserve Ratio and Statutory Liquidity Ratio** (2026-10-09, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13098))
-- **Governance** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13099))
-- **Undertaking of Financial Services** (2025-12-05, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13100))
-- **Digital Banking Channels Authorisation** (2025-12-05, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13101))
-- **Branch Authorisation** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13102))
-- **Voluntary Amalgamation** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13103))
-- **Acquisition and Holding of Shares or Voting Rights** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13104))
-- **Prudential Norms on Declaration of Dividend** (2026-03-10, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13324))
-- **Miscellaneous** (2026-10-05, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13061))
-- **Managing Risks in Outsourcing** (2026-10-05, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13062))
-- **Responsible Business Conduct** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13063))
-- **Know Your Customer** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13064))
-- **Financial Statements: Presentation and Disclosures** (2026-05-18, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13066))
-- **Treatment of Wilful Defaulters and Large Defaulters** (2026-05-18, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13067))
-- **Resolution of Stressed Assets** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13068))
-- **Income Recognition, Asset Classification and Provisioning** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13069))
-- **Asset Liability Management** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13070))
-- **Classification, Valuation and Operation of Investment Portfolio** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13071))
-- **Interest Rates on Advances** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13072))
-- **Transfer and Distribution of Credit Risk** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13073))
-- **Concentration Risk Management** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13074))
-- **Credit Risk Management** (2026-07-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13075))
-- **Credit Information Reporting** (2026-07-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13076))
-- **Debit Cards: Issuance and Conduct** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13077))
-- **Credit Facilities** (2026-04-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13078))
-- **Interest Rate on Deposits** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13079))
-- **Prudential Norms on Capital Adequacy** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13080))
-- **Cash Reserve Ratio and Statutory Liquidity Ratio** (2026-10-09, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13081))
-- **Governance** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13082))
-- **Digital Banking Channels Authorisation** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13083))
-- **Branch Authorisation** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13084))
-- **Voluntary Amalgamation** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13085))
-- **Acquisition and Holding of Shares or Voting Rights** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13086))
-- **Prudential Norms on Declaration of Dividend** (2026-03-10, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13327))
-- **Miscellaneous** (2025-11-28, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13038))
-- **Responsible Business Conduct** (2026-07-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13039))
-- **Know Your Customer** (2026-09-18, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13040))
-- **Financial Statements: Presentation and Disclosures** (2026-04-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13041))
-- **Treatment of Wilful Defaulters and Large Defaulters** (2026-04-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13042))
-- **Resolution of Stressed Assets** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13043))
-- **Income Recognition, Asset Classification and Provisioning** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13044))
-- **Classification, Valuation and Operation of Investment Portfolio** (2026-05-18, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13046))
-- **Interest Rates on Advances** (2026-05-18, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13047))
-- **Transfer and Distribution of Credit Risk** (2026-05-18, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13048))
-- **Concentration Risk Management** (2026-05-18, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13049))
-- **Credit Risk Management** (2026-07-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13050))
-- **Credit Information Reporting** (2026-07-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13051))
-- **Credit Cards and Debit Cards: Issuance and Conduct** (2026-07-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13052))
-- **Credit Facilities** (2026-04-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13053))
-- **Interest Rate on Deposits** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13054))
-- **Prudential Norms on Capital Adequacy** (2026-06-16, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13055))
-- **Cash Reserve Ratio and Statutory Liquidity Ratio** (2026-10-09, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13056))
-- **Governance** (2026-10-09, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13057))
-- **Undertaking of Financial Services** (2026-10-05, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13058))
-- **Digital Banking Channels Authorisation** (2026-10-05, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13059))
-- **Branch Authorisation** (2026-10-05, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13060))
-- **Miscellaneous** (2025-11-28, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13011))
-- **Managing Risks in Outsourcing** (2025-11-28, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13012))
-- **Responsible Business Conduct** (2026-07-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13013))
-- **Know Your Customer** (2026-09-18, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13014))
-- **Prudential Norms on Declaration of Dividends** (2026-09-18, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13015))
-- **Financial Statements: Presentation and Disclosures** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13016))
-- **Treatment of Wilful Defaulters and Large Defaulters** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13017))
-- **Resolution of Stressed Assets** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13018))
-- **Income Recognition, Asset Classification and Provisioning** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13019))
-- **Asset Liability Management** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13020))
-- **Classification, Valuation and Operation of Investment Portfolio** (2026-09-02, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13021))
-- **Interest Rates on Advances** (2026-09-02, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13022))
-- **Transfer and Distribution of Credit Risk** (2026-09-02, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13023))
-- **Concentration Risk Management** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13024))
-- **Credit Risk Management** (2026-07-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13025))
-- **Credit Information Reporting** (2026-07-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13026))
-- **Credit Cards and Debit Cards: Issuance and Conduct** (2026-07-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13027))
-- **Credit Facilities** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13028))
-- **Interest Rate on Deposits** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13029))
-- **Prudential Norms on Capital Adequacy** (2026-06-16, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13030))
-- **Cash Reserve Ratio and Statutory Liquidity Ratio** (2026-10-09, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13031))
-- **Governance** (2026-05-25, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13032))
-- **Undertaking of Financial Services** (2026-10-05, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13033))
-- **Digital Banking Channels Authorisation** (2026-10-05, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13034))
-- **Voluntary Amalgamation** (2026-10-05, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13036))
-- **Licensing, Scheduling and Regulatory Classification** (2026-10-05, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13203))
-- **Branch Authorisation** (2026-10-05, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13204))
-- **Branch Authorisation** (2025-11-28, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13205))
-- **Miscellaneous** (2025-11-28, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13202))
-- **Managing Risks in Outsourcing** (2025-11-28, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12986))
-- **Responsible Business Conduct** (2026-07-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12987))
-- **Know Your Customer** (2026-09-18, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12988))
-- **Prudential Norms on Declaration of Dividends** (2026-09-18, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12989))
-- **Financial Statements: Presentation and Disclosures** (2026-04-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12990))
-- **Treatment of Wilful Defaulters and Large Defaulters** (2026-04-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12991))
-- **Resolution of Stressed Assets** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12992))
-- **Income Recognition, Asset Classification and Provisioning** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12993))
-- **Classification, Valuation and Operation of Investment Portfolio** (2026-05-18, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12995))
-- **Interest Rates on Advances** (2026-05-18, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12996))
-- **Transfer and Distribution of Credit Risk** (2026-05-18, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12997))
-- **Concentration Risk Management** (2026-05-18, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12998))
-- **Credit Risk Management** (2026-07-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12999))
-- **Credit Information Reporting** (2026-07-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13000))
-- **Debit Cards: Issuance and Conduct** (2026-07-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13001))
-- **Credit Facilities** (2026-04-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13002))
-- **Interest Rate on Deposits** (2026-08-25, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13003))
-- **Prudential Norms on Capital Adequacy** (2026-05-15, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13004))
-- **Cash Reserve Ratio and Statutory Liquidity Ratio** (2026-10-09, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13005))
-- **Governance** (2026-05-25, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13006))
-- **Undertaking of Financial Services** (2026-10-05, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13007))
-- **Digital Banking Channels Authorisation** (2026-10-05, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13008))
-- **Voluntary Amalgamation** (2026-10-05, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13010))
-- **Miscellaneous** (2025-11-28, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12966))
-- **Managing Risks in Outsourcing** (2025-11-28, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12967))
-- **Responsible Business Conduct** (2026-07-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12968))
-- **Know Your Customer** (2025-12-29, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12969))
-- **Financial Statements: Presentation and Disclosures** (2026-04-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12970))
-- **Treatment of Wilful Defaulters and Large Defaulters** (2026-04-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12971))
-- **Resolution of Stressed Assets** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12972))
-- **Income Recognition, Asset Classification and Provisioning** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12973))
-- **Asset Liability Management** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12974))
-- **Classification, Valuation and Operation of Investment Portfolio** (2026-09-22, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12975))
-- **Securitisation Transactions** (2026-09-22, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12976))
-- **Transfer and Distribution of Credit Risk** (2026-09-22, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12977))
-- **Concentration Risk Management** (2026-09-22, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12978))
-- **Credit Risk Management** (2026-07-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12979))
-- **Credit Information Reporting** (2026-07-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12980))
-- **Credit Facilities** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12981))
-- **Reserve Bank of India (All India Financial Institutions– Resource Raising Norms) Directions, 2025** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12982))
-- **Prudential Norms on Capital Adequacy** (2026-10-07, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12983))
-- **Undertaking of Financial Services** (2026-10-05, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12984))
-- **Know Your Customer** (2025-12-29, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12927))
-- **Treatment of Wilful Defaulters and Large Defaulters** (2025-12-29, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12928))
-- **Credit Information Reporting** (2026-07-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12929))
-- **Reserve Bank of India (Asset Reconstruction Companies) Directions, 2025 (Updated as on March 10, 2026)** (2026-03-10, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12930))
-- **Managing Risks in Outsourcing** (2025-11-28, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12925))
-- **Reserve Bank of India (Credit Information Companies) Directions, 2025 (Updated as on July 01, 2026)** (2026-07-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12926))
-- **Miscellaneous (Supervisory)** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13637))
-- **Supervisory Returns** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13638))
-- **Statutory Audit** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13639))
-- **Internal Audit Function** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13640))
-- **Fraud Risk Management** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13641))
-- **Digital Payment Security Controls** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13642))
-- **Cybersecurity, Technology: Risk, Resilience and Assurance Framework** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13643))
-- **Concurrent Audit** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13644))
-- **Compliance Function** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13645))
-- **Miscellaneous (Supervisory)** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13628))
-- **Supervisory Returns** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13629))
-- **Statutory Audit** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13630))
-- **Internal Audit Function** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13631))
-- **Fraud Risk Management** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13632))
-- **Digital Payment Security Controls** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13633))
-- **Cybersecurity, Technology: Risk, Resilience and Assurance Framework** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13634))
-- **Concurrent Audit** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13635))
-- **Compliance Function** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13636))
-- **Miscellaneous (Supervisory)** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13619))
-- **Supervisory Returns** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13620))
-- **Statutory Audit** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13621))
-- **Internal Audit Function** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13622))
-- **Fraud Risk Management** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13623))
-- **Digital Payment Security Controls** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13624))
-- **Cybersecurity, Technology: Risk, Resilience and Assurance Framework** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13625))
-- **Concurrent Audit** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13626))
-- **Compliance Function** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13627))
-- **Miscellaneous (Supervisory)** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13603))
-- **Supervisory Returns** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13604))
-- **Statutory Audit** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13605))
-- **Internal Audit Function** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13606))
-- **Fraud Risk Management** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13607))
-- **Concurrent Audit** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13608))
-- **Compliance Function** (2026-10-01, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13609))
-- **Miscellaneous (Supervisory)** (2026-07-31, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13598))
-- **Fraud Risk Management** (2026-07-31, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13599))
-- **Miscellaneous (Supervisory)** (2026-07-31, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13610))
-- **Supervisory Returns** (2026-07-31, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13611))
-- **Statutory Audit** (2026-07-31, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13612))
-- **Internal Audit Function** (2026-07-31, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13613))
-- **Fraud Risk Management** (2026-07-31, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13614))
-- **Digital Payment Security Controls** (2026-07-31, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13615))
-- **Cybersecurity, Technology: Risk, Resilience and Assurance Framework** (2026-07-31, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13616))
-- **Concurrent Audit** (2026-07-31, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13617))
-- **Compliance Function** (2026-07-31, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13618))
-- **Miscellaneous (Supervisory)** (2026-07-31, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13600))
-- **Statutory Audit** (2026-07-31, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13601))
-- **Fraud Risk Management** (2026-07-31, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13602))
-- **Miscellaneous (Supervisory)** (2026-07-31, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13594))
-- **Supervisory Returns** (2026-07-31, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13595))
-- **Fraud Risk Management** (2026-07-31, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13596))
-- **Cybersecurity, Technology: Risk, Resilience and Assurance Framework** (2026-07-31, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13597))
-- **Supervisory Returns** (2026-07-31, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13584))
-- **Miscellaneous (Supervisory)** (2026-07-31, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13582))
-- **Cybersecurity, Technology: Risk, Resilience and Assurance Framework** (2026-07-31, [RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13583))
+- **Know Your Customer**: 2026-10-01 → 2026-11-27, 23 changed or new lines ([RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13141))
+  - "Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025 (Updated as on November 27, 2026)"
+  - "(via) 'Debit Hold' means not allowing any debit from a bank account, or an amount placed under hold."
+  - "(viia) 'Highly Suspicious account' means a money mule account or a bank account used on one's own behalf, knowingly or unknowingly, to receive, layer or transfer proceeds of an offence specified in the Schedule to the Ac…"
+  - "Explanation: All accounts involving suspicious transaction(s) are not necessarily highly suspicious accounts. It is only those accounts which, (i) given the nature of the suspicious transaction, the bank wishes to place …"
+  - "(viib) 'Highly suspicious transaction' means a suspicious transaction, which given the nature of the transaction, the bank wishes to place a debit hold on its own accord due to its own assessment that such debit hold wou…"
+  - …and 18 more
+- **Cash Reserve Ratio And Statutory Liquidity Ratio**: 2026-10-09 → 2026-11-27, 2 changed or new lines ([RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13160))
+  - "Reserve Bank of India (Commercial Banks – Cash Reserve Ratio and Statutory Liquidity Ratio) Directions, 2025 (Updated as on November 27, 2026)"
+  - "10. Every scheduled bank shall maintain minimum CRR of not less than 99 percent of the required CRR on all days during the reporting fortnight till November 30, 2026, and 90 percent from the fortnight beginning December …"
+- **Undertaking Of Financial Services**: 2026-10-05 → 2026-12-07, 1 changed or new lines ([RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13162))
+  - "Reserve Bank of India (Commercial Banks – Undertaking of Financial Services) Directions, 2025 (Updated as on December 07, 2026)"
+- **Know Your Customer**: 2026-10-01 → 2026-11-27, 92 changed or new lines ([RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13109))
+  - "Reserve Bank of India (Small Finance Banks – Know Your Customer) Directions, 2025 (Updated as on November 27, 2026)"
+  - "(via) ‘Debit Hold’ means not allowing any debit from a bank account, or an amount placed under hold."
+  - "(viia) ‘Highly Suspicious account’ means a money mule account or a bank account used on one’s own behalf, knowingly or unknowingly, to receive, layer or transfer proceeds of an offence specified in the Schedule to the Ac…"
+  - "Explanation: All accounts involving suspicious transaction(s) are not necessarily highly suspicious accounts. It is only those accounts which, (i) given the nature of the suspicious transaction, the bank wishes to place …"
+  - "(viib) ‘Highly suspicious transaction’ means a suspicious transaction, which given the nature of the transaction, the bank wishes to place a debit hold on its own accord due to its own assessment that such debit hold wou…"
+  - …and 87 more
+- **Cash Reserve Ratio And Statutory Liquidity Ratio**: 2026-10-09 → 2026-11-27, 2 changed or new lines ([RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13128))
+  - "Reserve Bank of India (Small Finance Banks – Cash Reserve Ratio and Statutory Liquidity Ratio) Directions, 2025 (Updated as on November 27, 2026)"
+  - "10. Every SFB shall maintain minimum CRR of not less than 99 percent of the required CRR on all days during the reporting fortnight till November 30, 2026, and 90 percent from the fortnight beginning December 01, 2026, i…"
+- **Undertaking Of Financial Services**: 2026-10-05 → 2026-12-07, 1 changed or new lines ([RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13130))
+  - "Reserve Bank of India (Small Finance Banks – Undertaking of Financial Services) Directions, 2025 (Updated as on December 07, 2026)"
+- **Know Your Customer**: 2026-10-01 → 2026-11-27, 61 changed or new lines ([RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13090))
+  - "Reserve Bank of India (Payments Banks – Know Your Customer) Directions, 2025 (Updated as on November 27, 2026)"
+  - "(via) ‘ Debit Hold’ means not allowing any debit from a bank account, or an amount placed under hold."
+  - "(vii) ‘FATCA’ means Foreign Account Tax Compliance Act of the United States of America (USA) which, inter alia, requires foreign financial institutions to report about financial accounts held by U.S. taxpayers or foreign…"
+  - "(viia) ‘Highly Suspicious account’ means a money mule account or a bank account used on one’s own behalf, knowingly or unknowingly, to receive, layer or transfer proceeds of an offence specified in the Schedule to the Ac…"
+  - "Explanation: All accounts involving suspicious transaction(s) are not necessarily highly suspicious accounts. It is only those accounts which, (i) given the nature of the suspicious transaction, the bank wishes to place …"
+  - …and 56 more
+- **Cash Reserve Ratio And Statutory Liquidity Ratio**: 2026-10-09 → 2026-11-27, 2 changed or new lines ([RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13098))
+  - "Reserve Bank of India (Payments Banks – Cash Reserve Ratio and Statutory Liquidity Ratio) Directions, 2025 (Updated as on November 27, 2026)"
+  - "10. ,Every PB shall maintain minimum CRR of not less than 99 percent of the required CRR on all days during the reporting fortnight till November 30, 2026, and 90 percent from the fortnight beginning December 01, 2026, i…"
+- **Miscellaneous**: 2026-10-05 → 2026-12-07, 1 changed or new lines ([RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13061))
+  - "Reserve Bank of India (Local Area Banks – Miscellaneous) Directions, 2025 (Updated as on December 07, 2026)"
+- **Know Your Customer**: 2026-10-01 → 2026-11-27, 23 changed or new lines ([RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13064))
+  - "Reserve Bank of India (Local Area Banks – Know Your Customer) Directions, 2025 (Updated as on November 27, 2026)"
+  - "(via) ‘Debit Hold’ means not allowing any debit from a bank account, or an amount placed under hold."
+  - "(viia) ‘Highly Suspicious account’ means a money mule account or a bank account used on one’s own behalf, knowingly or unknowingly, to receive, layer or transfer proceeds of an offence specified in the Schedule to the Ac…"
+  - "Explanation: All accounts involving suspicious transaction(s) are not necessarily highly suspicious accounts. It is only those accounts which, (i) given the nature of the suspicious transaction, the bank wishes to place …"
+  - "(viib) ‘Highly suspicious transaction’ means a suspicious transaction, which given the nature of the transaction, the bank wishes to place a debit hold on its own accord due to its own assessment that such debit hold wou…"
+  - …and 18 more
+- **Cash Reserve Ratio And Statutory Liquidity Ratio**: 2026-10-09 → 2026-11-27, 2 changed or new lines ([RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13081))
+  - "Reserve Bank of India (Local Area Banks – Cash Reserve Ratio and Statutory Liquidity Ratio) Directions, 2025 (Updated as on November 27, 2026)"
+  - ",,8B. Every scheduled bank shall maintain minimum CRR of not less than 99 percent of the required CRR on all days during the reporting fortnight till November 30, 2026, and 90 percent from the fortnight beginning Decembe…"
+- **Know Your Customer**: 2026-09-18 → 2026-11-27, 23 changed or new lines ([RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13040))
+  - "Reserve Bank of India (Regional Rural Banks – Know Your Customer) Directions, 2025 (Updated as on November 27, 2026)"
+  - "(via) ‘Debit Hold’ not allowing any debit from a bank account, or an amount placed under hold."
+  - "(viia) ‘Highly Suspicious account’ means a money mule account or a bank account used on one’s own behalf, knowingly or unknowingly, to receive, layer or transfer proceeds of an offence specified in the Schedule to the Ac…"
+  - "Explanation: All accounts involving suspicious transaction(s) are not necessarily highly suspicious accounts. It is only those accounts which, (i) given the nature of the suspicious transaction, the bank wishes to place …"
+  - "(viib) ‘Highly suspicious transaction’ means a suspicious transaction, which given the nature of the transaction, the bank wishes to place a debit hold on its own accord due to its own assessment that such debit hold wou…"
+  - …and 18 more
+- **Cash Reserve Ratio And Statutory Liquidity Ratio**: 2026-10-09 → 2026-11-27, 2 changed or new lines ([RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13056))
+  - "Reserve Bank of India (Regional Rural Banks – Cash Reserve Ratio and Statutory Liquidity Ratio) Directions, 2025 (Updated as on November 27, 2026)"
+  - "10. ,Every scheduled bank shall maintain minimum CRR of not less than 99 percent of the required CRR on all days during the reporting fortnight till November 30, 2026, and 90 percent from the fortnight beginning December…"
+- **Undertaking Of Financial Services**: 2026-10-05 → 2026-12-07, 1 changed or new lines ([RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13058))
+  - "Reserve Bank of India (Regional Rural Banks – Undertaking of Financial Services) Directions, 2025 (Updated as on December 07, 2026)"
+- **Licensing Scheduling And Regulatory Classification**: 2026-10-05 → 2026-11-30, 67 changed or new lines ([RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13772))
+  - "Reserve Bank of India (Urban Co-operative Banks – Licensing, Scheduling and Regulatory Classification) Guidelines, 2026"
+  - "4. Procedure for Decisions and Appeal"
+  - "5. Conditions to be fulfilled by the society"
+  - "1.1 In light of the deteriorating financial health of the urban co-operative banking sector, it was decided in June 2004 to consider issuance of fresh licenses only after a comprehensive policy on Urban Co-operative Bank…"
+  - "1.2 In view of the above developments, the Reserve Bank had published a discussion paper on licensing of UCBs on January 13, 2026 for stakeholder consultation. The comments / suggestions received were comprehensively exa…"
+  - …and 62 more
+- **Know Your Customer**: 2026-09-18 → 2026-11-27, 23 changed or new lines ([RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13014))
+  - "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (Updated as on November 27, 2026)"
+  - "(via) ‘Debit Hold’ means not allowing any debit from a bank account, or an amount placed under hold."
+  - "(viia) ‘Highly Suspicious account’ means a money mule account or a bank account used on one’s own behalf, knowingly or unknowingly, to receive, layer or transfer proceeds of an offence specified in the Schedule to the Ac…"
+  - "Explanation: All accounts involving suspicious transaction(s) are not necessarily highly suspicious accounts. It is only those accounts which, (i) given the nature of the suspicious transaction, the bank wishes to place …"
+  - "(viib) ‘Highly suspicious transaction’ means a suspicious transaction, which given the nature of the transaction, the bank wishes to place a debit hold on its own accord due to its own assessment that such debit hold wou…"
+  - …and 18 more
+- **Cash Reserve Ratio And Statutory Liquidity Ratio**: 2026-10-09 → 2026-11-27, 2 changed or new lines ([RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13031))
+  - "Reserve Bank of India (Urban Co-operative Banks – Cash Reserve Ratio and Statutory Liquidity Ratio) Directions, 2025 (Updated as on November 27, 2026)"
+  - "11. ,Every scheduled bank shall maintain minimum CRR of not less than 99 percent of the required CRR on all days during the reporting fortnight till November 30, 2026, and 90 percent from the fortnight beginning December…"
+- **Undertaking Of Financial Services**: 2026-10-05 → 2026-12-07, 1 changed or new lines ([RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13033))
+  - "Reserve Bank of India (Urban Co-operative Banks – Undertaking of Financial Services) Directions, 2025 (Updated as on December 07, 2026)"
+- **Cash Reserve Ratio And Statutory Liquidity Ratio**: 2026-10-09 → 2026-11-27, 2 changed or new lines ([RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13005))
+  - "Reserve Bank of India (Rural Co-operative Banks – Cash Reserve Ratio and Statutory Liquidity Ratio) Directions, 2025 (Updated as on November 27, 2026)"
+  - "11. Every scheduled bank shall maintain minimum CRR of not less than 99 percent of the required CRR on all days during the reporting fortnight till November 30, 2026, and 90 percent from the fortnight beginning December …"
+- **Undertaking Of Financial Services**: 2026-10-05 → 2026-12-07, 1 changed or new lines ([RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13007))
+  - "Reserve Bank of India (Rural Co-operative Banks – Undertaking of Financial Services) Directions, 2025 (Updated as on December 07, 2026)"
+- **Undertaking Of Financial Services**: 2026-10-05 → 2026-12-07, 1 changed or new lines ([RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12984))
+  - "Reserve Bank of India (All India Financial Institutions – Undertaking of Financial Services) Directions, 2025 (Updated as on December 07, 2026)"
+- **Undertaking Of Financial Services**: 2026-10-05 → 2026-12-07, 1 changed or new lines ([RBI page](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12961))
+  - "Reserve Bank of India (Non-Banking Financial Companies – Undertaking of Financial Services) Directions, 2025 (Updated as on December 07, 2026)"
 
-## Could not check
+## Listed under a later date, text unchanged
 
-- Prudential Norms on Capital Adequacy: the page has too little Direction text (1 words, 0 paragraphs)
-- Asset Liability Management: the page has too little Direction text (3092 words, 0 paragraphs)
-- Asset Liability Management: the page has too little Direction text (3399 words, 0 paragraphs)
+- Digital Banking Channels Authorisation (RBI lists 2026-12-07; RegLens has 2026-10-05)
+- Digital Banking Channels Authorisation (RBI lists 2026-12-07; RegLens has 2026-10-05)
+- Managing Risks In Outsourcing (RBI lists 2026-12-07; RegLens has 2026-10-05)
+- Governance (RBI lists 2026-11-27; RegLens has 2026-10-09)
+- Digital Banking Channels Authorisation (RBI lists 2026-12-07; RegLens has 2026-10-05)
+- Branch Authorisation (RBI lists 2026-12-07; RegLens has 2026-10-05)
+- Prudential Norms On Declaration Of Dividends (RBI lists 2026-11-27; RegLens has 2026-09-18)
+- Digital Banking Channels Authorisation (RBI lists 2026-12-07; RegLens has 2026-10-05)
+- Voluntary Amalgamation (RBI lists 2026-12-07; RegLens has 2026-10-05)
+- Branch Authorisation (RBI lists 2026-12-07; RegLens has 2026-10-05)
+- Branch Authorisation (RBI lists 2026-12-07; RegLens has 2025-11-28)
+- Miscellaneous (RBI lists 2026-12-07; RegLens has 2025-11-28)
+- Digital Banking Channels Authorisation (RBI lists 2026-12-07; RegLens has 2026-10-05)
+- Voluntary Amalgamation (RBI lists 2026-12-07; RegLens has 2026-10-05)
 
 ## On the RBI site but not in RegLens (3)
 
